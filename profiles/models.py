@@ -1,4 +1,10 @@
+from django.contrib.auth.models import AbstractUser
 from django.db import models
+
+from django.conf import settings
+
+class User(AbstractUser):
+    email = models.EmailField(max_length = 100, unique = True)
 
 class BaseProfile(models.Model):
     first_name = models.CharField(max_length=100)
@@ -23,6 +29,12 @@ class CoachProfile(BaseProfile):
         ('YOUTH_COACH', 'Youth Coach'),
         ('OTHER_COACH', 'Other Coach'),
     )
+
+    user = models.OneToOneField(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name='coach_profile',
+    )
     specialty = models.CharField(max_length = 50, choices = SPECIALTY_CHOICES)
     athletes = models.ManyToManyField(
         'AthleteProfile',
@@ -31,6 +43,10 @@ class CoachProfile(BaseProfile):
     )
 
 class AthleteProfile(BaseProfile):
-
+    user = models.OneToOneField(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name='athlete_profile',
+    )
     main_competition_category = models.CharField(max_length = 100, blank=True)
     other_competition_categories = models.CharField(max_length = 100, blank = True)

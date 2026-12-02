@@ -1,13 +1,51 @@
 from django import forms
+from django.contrib.auth import get_user_model
 from django.utils import timezone
+from django.contrib.auth.forms import UserCreationForm
 
 from profiles.models import AthleteProfile, CoachProfile
+
+User = get_user_model()
+class RegistrationForm(UserCreationForm):
+    email = forms.EmailField()
+    role = forms.ChoiceField(
+        choices=[
+            ('athlete', 'Athlete'),
+            ('coach', 'Coach'),
+        ],
+        widget=forms.Select(),
+    )
+    class Meta:
+        model = User
+        fields = ('username', 'email', 'role' ,'password1', 'password2')
+        widgets = {
+            'username': forms.TextInput(attrs={'placeholder': "Username"}),
+        }
+        labels = {
+            'username': 'Username',
+            'email': 'Email address',
+        }
+
+    def clean_email(self):
+        email = self.cleaned_data.get('email').strip()
+        if User.objects.filter(email__iexact=email).exists():
+            raise forms.ValidationError('User with this email already exists!')
+        return email
 
 
 class AthleteProfileForm(forms.ModelForm):
     class Meta:
         model = AthleteProfile
-        fields = '__all__'
+        fields = (
+            'first_name',
+            'last_name',
+            'profile_pic',
+            'email',
+            'date_of_birth',
+            'sport',
+            'main_competition_category',
+            'other_competition_categories',
+        )
         widgets = {
             'first_name': forms.TextInput(attrs={'placeholder': "Athlete's first name"}),
             'last_name': forms.TextInput(attrs={'placeholder': "Athlete's last name"}),
@@ -58,7 +96,7 @@ class AthleteProfileForm(forms.ModelForm):
         return date_of_birth
 
     def clean(self):
-        cleaned_data = super(AthleteProfileForm, self).clean()
+        cleaned_data = super().clean()
 
         if cleaned_data.get('first_name') and cleaned_data.get('last_name') and cleaned_data.get('first_name') == cleaned_data.get('last_name') :
             raise forms.ValidationError('Please, enter valid names.')
@@ -67,7 +105,16 @@ class AthleteProfileForm(forms.ModelForm):
 class CoachProfileForm(forms.ModelForm):
     class Meta:
         model = CoachProfile
-        fields = '__all__'
+        fields = (
+            'first_name',
+            'last_name',
+            'profile_pic',
+            'email',
+            'date_of_birth',
+            'sport',
+            'specialty',
+            #'athletes',
+        )
         widgets = {
             'first_name': forms.TextInput(attrs={'placeholder': "Coach's first name"}),
             'last_name': forms.TextInput(attrs={'placeholder': "Coach's last name"}),
@@ -75,7 +122,7 @@ class CoachProfileForm(forms.ModelForm):
             'date_of_birth': forms.DateInput(attrs={'type': 'date'}),
             'sport': forms.TextInput(attrs={'placeholder': "Primary sport"}),
             'specialty': forms.Select(attrs={'placeholder': "Specialty"}),
-            'athletes': forms.CheckboxSelectMultiple(attrs={'placeholder': "Athletes"}),
+            #'athletes': forms.CheckboxSelectMultiple(attrs={'placeholder': "Athletes"}),
         }
         labels = {
             'first_name': 'First Name',
@@ -85,12 +132,12 @@ class CoachProfileForm(forms.ModelForm):
             'date_of_birth': 'Date of Birth',
             'sport': 'Sport',
             'specialty': 'Specialty',
-            'athletes': 'Athletes',
+            #'athletes': 'Athletes',
         }
         help_texts = {
             'profile_pic': 'Upload a profile picture (optional).',
             'specialty': 'Select your primary areas of expertise.',#make a specialty model :(
-            'athletes' : 'Select the athletes you are working with.',
+            #'athletes' : 'Select the athletes you are working with.',
         }
         error_messages = {
             'first_name': {
@@ -118,7 +165,7 @@ class CoachProfileForm(forms.ModelForm):
     def clean_date_of_birth(self):
         date_of_birth = self.cleaned_data.get('date_of_birth')
         if date_of_birth:
-            today = timezone.now()
+            today = timezone.localdate()
             age = today.year - date_of_birth.year
             if (today.month, today.day) < (date_of_birth.month, date_of_birth.day):
                 age-=1
@@ -127,7 +174,7 @@ class CoachProfileForm(forms.ModelForm):
         return date_of_birth
 
     def clean(self):
-        cleaned_data = super(CoachProfileForm, self).clean()
+        cleaned_data = super().clean()
         if cleaned_data.get('first_name') and cleaned_data.get('last_name') and cleaned_data.get('first_name') == cleaned_data.get('last_name'):
             raise forms.ValidationError('Please, enter valid names.')
         return cleaned_data
