@@ -27,7 +27,7 @@ class RegistrationForm(UserCreationForm):
         }
 
     def clean_email(self):
-        email = self.cleaned_data.get('email').strip()
+        email = self.cleaned_data.get('email').strip().lower()
         if User.objects.filter(email__iexact=email).exists():
             raise forms.ValidationError('User with this email already exists!')
         return email
@@ -40,7 +40,6 @@ class AthleteProfileForm(forms.ModelForm):
             'first_name',
             'last_name',
             'profile_pic',
-            'email',
             'date_of_birth',
             'sport',
             'main_competition_category',
@@ -50,7 +49,6 @@ class AthleteProfileForm(forms.ModelForm):
             'first_name': forms.TextInput(attrs={'placeholder': "Athlete's first name"}),
             'last_name': forms.TextInput(attrs={'placeholder': "Athlete's last name"}),
             'profile_pic': forms.FileInput(attrs={'placeholder': "Upload a profile picture"}),
-            'email': forms.EmailInput(attrs={'placeholder': "Email address"}),
             'date_of_birth': forms.DateInput(attrs={'type': 'date'}),
             'sport': forms.TextInput(attrs={'placeholder': "Primary sport"}),
             'main_competition_category': forms.TextInput(attrs={'placeholder': "Main competition category"}),
@@ -60,7 +58,6 @@ class AthleteProfileForm(forms.ModelForm):
             'first_name': 'First Name',
             'last_name': 'Last Name',
             'profile_pic': 'Profile Picture',
-            'email': 'Email Address',
             'date_of_birth': 'Date of Birth',
             'sport': 'Sport',
             'main_competition_category': 'Main Competition Category',
@@ -76,10 +73,6 @@ class AthleteProfileForm(forms.ModelForm):
             },
             'last_name': {
                 'required':'Please, enter your last name.',
-            },
-            'email': {
-                'invalid':'Please, enter a valid email address.',
-                'required': 'Please, enter an email address.',
             },
             'date_of_birth': {
                 'required':'Please, enter date of birth.',
@@ -109,7 +102,6 @@ class CoachProfileForm(forms.ModelForm):
             'first_name',
             'last_name',
             'profile_pic',
-            'email',
             'date_of_birth',
             'sport',
             'specialty',
@@ -118,7 +110,6 @@ class CoachProfileForm(forms.ModelForm):
         widgets = {
             'first_name': forms.TextInput(attrs={'placeholder': "Coach's first name"}),
             'last_name': forms.TextInput(attrs={'placeholder': "Coach's last name"}),
-            'email': forms.EmailInput(attrs={'placeholder': "Email address"}),
             'date_of_birth': forms.DateInput(attrs={'type': 'date'}),
             'sport': forms.TextInput(attrs={'placeholder': "Primary sport"}),
             'specialty': forms.Select(attrs={'placeholder': "Specialty"}),
@@ -128,7 +119,6 @@ class CoachProfileForm(forms.ModelForm):
             'first_name': 'First Name',
             'last_name': 'Last Name',
             'profile_pic': 'Profile Picture',
-            'email': 'Email Address',
             'date_of_birth': 'Date of Birth',
             'sport': 'Sport',
             'specialty': 'Specialty',
@@ -145,11 +135,6 @@ class CoachProfileForm(forms.ModelForm):
             },
             'last_name': {
                 'required': 'Please, enter your last name.',
-            },
-            'email': {
-                'invalid': 'Please, enter a valid email address.',
-                'required': 'Please, enter an email address.',
-                'unique': 'This email address is already in use.',
             },
             'date_of_birth': {
                 'required': 'Please, enter date of birth.',

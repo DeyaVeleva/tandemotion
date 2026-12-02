@@ -1,11 +1,15 @@
-from django.shortcuts import render
+from django.core.exceptions import ValidationError
+from django.shortcuts import render, redirect
 from django.urls import reverse_lazy
 from django.views.generic import DetailView, ListView, CreateView, UpdateView, DeleteView
-
-from profiles.forms import AthleteProfileForm, CoachProfileForm
+from profiles.forms import AthleteProfileForm, CoachProfileForm, RegistrationForm
 from profiles.models import AthleteProfile, CoachProfile
+from django.contrib.auth import get_user_model, login, logout
+from django.contrib.auth.models import Group
+from django.contrib.auth.decorators import login_required
 
 
+ModelUser = get_user_model()
 def home_page_view(request):
 
     return render(request, 'home-page/home.html')
@@ -127,3 +131,49 @@ class CoachProfileDeleteView(DeleteView):
         context['cancel_url_name'] = 'coach-details'
         context['is_coach'] = True
         return context
+
+def register_view(request):
+    if request.method == 'POST':
+        form = RegistrationForm(request.POST)
+        if form.is_valid():
+            role = form.cleaned_data['role']
+            user = form.save()
+            group, created = Group.objects.get_or_create(name=role.capitalize())
+            user.groups.add(group)
+            login(request, user)
+            return redirect('complete-profile')
+    else:
+        form = RegistrationForm()
+
+    return render(
+        request,
+        'registration/register.html',
+          {'form': form, 'submit_label': 'Create Account'}
+    )
+
+@login_required
+def complete_profile_view(request):
+    if request.user.groups.filter(name='Coach').exists():
+        form_class = CoachProfileForm
+        redirect_url_name = 'coach-details'
+    elif request.user.groups.filter(name='Athlete').exists():
+        form_class = AthleteProfileForm
+        redirect_url_name ='athlete-details'
+    else:
+        return redirect('home')
+    if request.method == 'POST':
+        form = form_class(request.POST, request.FILES)
+        if form.is_valid():
+            profile = form.save(commit=False)
+            profile.user = request.user
+            profile.email = request.user.email
+            profile.save()
+            return redirect(redirect_url_name, pk=profile.pk)
+    else:
+        form = form_class()
+
+    return render(
+        request,
+        'profiles/profile_form.html',
+        {'form': form, 'submit_label': 'Complete Profile', }
+    )

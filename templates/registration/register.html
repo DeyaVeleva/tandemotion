@@ -1,0 +1,31 @@
+{% extends "shared/base.html" %}
+
+{% block title %}Create Account | TandeMotion{% endblock %}
+
+{% block content %}
+<section class="page-layout">
+    <div class="content-container">
+
+        <div class="content-panel form-card">
+            <header class="form-header">
+                <p class="profile-label">TandeMotion / Account</p>
+
+                <h1 class="page-title">Create Your Account</h1>
+
+                <p class="page-description">
+                    Join TandeMotion and start your journey.
+                    Choose whether you want to register as an athlete or a coach.
+                </p>
+            </header>
+
+            <form method="post" class="profile-form">
+
+                {% include "shared/_form.html" %}
+                
+            </form>
+
+        </div>
+
+    </div>
+</section>
+{% endblock %}
