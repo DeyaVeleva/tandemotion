@@ -25,3 +25,7 @@ class Training(models.Model):
     class Meta:
         ordering = ['-start']
 
+class TrainingType(models.Model):
+    title = models.CharField(max_length=100, unique=True)
+    def __str__(self):
+        return self.title

@@ -32,7 +32,14 @@ class RegistrationForm(UserCreationForm):
             raise forms.ValidationError('User with this email already exists!')
         return email
 
-
+class AddRoleForm(forms.Form):
+    role = forms.ChoiceField(
+        choices=[
+            ('Athlete', 'Athlete'),
+            ('Coach', 'Coach'),
+        ],
+        label = 'Choose a role',
+    )
 class AthleteProfileForm(forms.ModelForm):
     class Meta:
         model = AthleteProfile

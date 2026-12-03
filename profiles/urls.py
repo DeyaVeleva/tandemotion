@@ -1,11 +1,22 @@
+from django.contrib.auth.views import LogoutView
 from django.urls import path, include
 from profiles.views import home_page_view, AthleteProfileDetailView, CoachProfileDetailView, AthleteProfileListView, \
     CoachProfileListView, AthleteProfileCreateView, CoachProfileCreateView, AthleteProfileUpdateView, \
-    CoachProfileUpdateView, AthleteProfileDeleteView, CoachProfileDeleteView, register_view, complete_profile_view
+    CoachProfileUpdateView, AthleteProfileDeleteView, CoachProfileDeleteView, register_view, complete_profile_view, \
+    add_role_view, AthleteDashboardView, CoachDashboardView
+from django.contrib.auth import views as auth_views
 
 urlpatterns = [
     path('register/', register_view, name='register'),
     path('complete-profile/', complete_profile_view, name='complete-profile'),
+    path('add-role/',  add_role_view, name='add-role'),
+    path('login/', auth_views.LoginView.as_view(
+        template_name='registration/login.html'
+    ), name='login'),
+    path('logout/', LogoutView.as_view(), name='logout'),
+
+    path('dashboard/athlete/', AthleteDashboardView.as_view(), name='athlete-profile-dashboard'),
+    path('dashboard/coach/', CoachDashboardView.as_view(), name='coach-profile-dashboard'),
     path('athletes/', include([
         path('', AthleteProfileListView.as_view(), name = 'athletes-list' ),
         path('<int:pk>/', AthleteProfileDetailView.as_view(), name="athlete-details"),

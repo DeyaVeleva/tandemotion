@@ -1,15 +1,14 @@
-from django.core.exceptions import ValidationError
+from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.shortcuts import render, redirect
 from django.urls import reverse_lazy
-from django.views.generic import DetailView, ListView, CreateView, UpdateView, DeleteView
-from profiles.forms import AthleteProfileForm, CoachProfileForm, RegistrationForm
+from django.views.generic import DetailView, ListView, CreateView, UpdateView, DeleteView, TemplateView
+from profiles.forms import AthleteProfileForm, CoachProfileForm, RegistrationForm, AddRoleForm
 from profiles.models import AthleteProfile, CoachProfile
-from django.contrib.auth import get_user_model, login, logout
+from django.contrib.auth import login
 from django.contrib.auth.models import Group
 from django.contrib.auth.decorators import login_required
 
 
-ModelUser = get_user_model()
 def home_page_view(request):
 
     return render(request, 'home-page/home.html')
@@ -42,21 +41,36 @@ class AthleteProfileListView(ListView):
 
         return context
 
-class AthleteProfileCreateView(CreateView):
+class AthleteProfileCreateView(LoginRequiredMixin, UserPassesTestMixin, CreateView):
     model = AthleteProfile
     form_class = AthleteProfileForm
     template_name = 'profiles/profile_form.html'
     success_url = reverse_lazy('athletes-list')
+
+    def test_func(self):
+        return (
+            self.request.user.groups.filter(name='Athlete').exists()
+            and not hasattr(self.request.user, 'athlete_profile')
+        )
+
+    def form_valid(self, form):
+        form.instance.user = self.request.user
+        form.instance.save()
+        return super().form_valid(form)
+
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['is_coach'] = False
         return context
 
 
-class AthleteProfileUpdateView(UpdateView):
+class AthleteProfileUpdateView(LoginRequiredMixin, UpdateView):
     model = AthleteProfile
     form_class = AthleteProfileForm
     template_name = 'profiles/profile_form.html'
+
+    def get_queryset(self):
+        return super().get_queryset().filter(user=self.request.user)
     def get_success_url(self):
         return reverse_lazy('athlete-details', kwargs={'pk': self.object.pk})
     def get_context_data(self, **kwargs):
@@ -64,10 +78,12 @@ class AthleteProfileUpdateView(UpdateView):
         context['is_coach'] = False
         return context
 
-class AthleteProfileDeleteView(DeleteView):
+class AthleteProfileDeleteView(LoginRequiredMixin, DeleteView):
     model = AthleteProfile
     template_name = 'shared/confirm_delete.html'
     success_url = reverse_lazy('athletes-list')
+    def get_queryset(self):
+        return super().get_queryset().filter(user=self.request.user)
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['cancel_url_name'] = 'athlete-details'
@@ -101,20 +117,33 @@ class CoachProfileDetailView(DetailView):
         context['is_coach'] = True
         return context
 
-class CoachProfileCreateView(CreateView):
+class CoachProfileCreateView( LoginRequiredMixin, UserPassesTestMixin, CreateView):
     model = CoachProfile
     form_class = CoachProfileForm
     template_name = 'profiles/profile_form.html'
     success_url = reverse_lazy('coaches-list')
+    def test_func(self):
+        return (
+            self.request.user.groups.filter(name='Coach').exists()
+            and not hasattr(self.request.user, 'coach_profile')
+        )
+
+    def form_valid(self, form):
+        form.instance.user = self.request.user
+        form.instance.save()
+        return super().form_valid(form)
+
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['is_coach'] = True
         return context
 
-class CoachProfileUpdateView(UpdateView):
+class CoachProfileUpdateView(LoginRequiredMixin, UpdateView):
     model = CoachProfile
     form_class = CoachProfileForm
     template_name = 'profiles/profile_form.html'
+    def get_queryset(self):
+        return super().get_queryset().filter(user=self.request.user)
     def get_success_url(self):
         return reverse_lazy('coach-details', kwargs={'pk': self.object.pk})
     def get_context_data(self, **kwargs):
@@ -122,10 +151,12 @@ class CoachProfileUpdateView(UpdateView):
         context['is_coach'] = True
         return context
 
-class CoachProfileDeleteView(DeleteView):
+class CoachProfileDeleteView(LoginRequiredMixin, DeleteView):
     model = CoachProfile
     template_name = 'shared/confirm_delete.html'
     success_url = reverse_lazy('coaches-list')
+    def get_queryset(self):
+        return super().get_queryset().filter(user=self.request.user)
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['cancel_url_name'] = 'coach-details'
@@ -153,17 +184,39 @@ def register_view(request):
 
 @login_required
 def complete_profile_view(request):
-    if request.user.groups.filter(name='Coach').exists():
+    submit_label = 'Complete Profile'
+    has_coach_profile = hasattr(request.user, 'coach_profile')
+    has_athlete_profile = hasattr(request.user, 'athlete_profile')
+    has_coach_role = request.user.groups.filter(name='Coach').exists()
+    has_athlete_role = request.user.groups.filter(name='Athlete').exists()
+    if ((not has_athlete_role and not has_coach_role)
+        or (has_athlete_profile and not has_coach_role)
+        or (not has_athlete_role and has_coach_profile)):
+        form_class = AddRoleForm
+        submit_label = 'Choose Role'
+
+    elif not has_coach_profile and has_coach_role:
         form_class = CoachProfileForm
         redirect_url_name = 'coach-details'
-    elif request.user.groups.filter(name='Athlete').exists():
+    elif not has_athlete_profile and has_athlete_role:
         form_class = AthleteProfileForm
         redirect_url_name ='athlete-details'
     else:
         return redirect('home')
+
+    print('Athlete role:', has_athlete_role)
+    print('Coach role:', has_coach_role)
+    print('Athlete profile:', has_athlete_profile)
+    print('Coach profile:', has_coach_profile)
     if request.method == 'POST':
         form = form_class(request.POST, request.FILES)
         if form.is_valid():
+            if form_class == AddRoleForm:
+                role = form.cleaned_data['role']
+                if not request.user.groups.filter(name=role).exists():
+                    group, created = Group.objects.get_or_create(name=role)
+                    request.user.groups.add(group)
+                return redirect('complete-profile')
             profile = form.save(commit=False)
             profile.user = request.user
             profile.email = request.user.email
@@ -175,5 +228,42 @@ def complete_profile_view(request):
     return render(
         request,
         'profiles/profile_form.html',
-        {'form': form, 'submit_label': 'Complete Profile', }
+        {'form': form, 'submit_label': submit_label, }
     )
+
+@login_required
+def add_role_view(request):
+    if request.method == 'POST':
+        form = AddRoleForm(request.POST)
+
+        if form.is_valid():
+            role = form.cleaned_data['role']
+            if request.user.groups.filter(name=role.capitalize()).exists():
+                form.add_error('role', 'Role already exists')
+            else:
+                group, created = Group.objects.get_or_create(name=role.capitalize())
+                request.user.groups.add(group)
+                return redirect('complete-profile')
+
+    else:
+        form = AddRoleForm()
+
+    return render(
+        request,
+        'profiles/profile_form.html',
+        {'form': form, 'submit_label': 'Add Role'}
+    )
+
+class AthleteDashboardView(LoginRequiredMixin, TemplateView):
+    template_name = 'profiles/athlete_dashboard.html'
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['athlete'] = self.request.user.athlete_profile
+        return context
+
+class CoachDashboardView(LoginRequiredMixin, TemplateView):
+    template_name = 'profiles/coach_dashboard.html'
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['coach'] = self.request.user.coach_profile
+        return context

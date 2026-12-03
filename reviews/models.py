@@ -53,7 +53,10 @@ class AthleteReflection(BaseReview):
 
 
 
-
+class CoachFeedback(BaseReview):
+    feedback = models.TextField()
+    author = models.ForeignKey(CoachProfile, on_delete=models.CASCADE)
+    to_athlete= models.ForeignKey(AthleteProfile , on_delete=models.CASCADE)
 
 
 

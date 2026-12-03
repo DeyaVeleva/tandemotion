@@ -1,0 +1,80 @@
+
+{% extends "shared/base.html" %}
+
+{% block title %}Coach Dashboard | TandeMotion{% endblock %}
+
+{% block content %}
+<section class="page-layout">
+    <div class="content-container">
+
+        <header class="page-header">
+            <p class="profile-label">TandeMotion / Coach Area</p>
+            <h1 class="page-title">
+                Welcome, {{ coach.first_name }}!
+            </h1>
+            <p class="page-description">
+                Manage your athletes, training sessions and coaching activities.
+            </p>
+        </header>
+
+        <div class="dashboard-grid">
+
+            <a href="{% url 'athletes-list' %}" class="dashboard-card">
+                <span class="dashboard-card-icon">🏃</span>
+                <h2>My Athletes</h2>
+                <p>View and manage your athletes.</p>
+            </a>
+
+            <a href="{% url 'training-list' %}" class="dashboard-card">
+                <span class="dashboard-card-icon">📅</span>
+                <h2>Trainings</h2>
+                <p>View and organise training sessions.</p>
+            </a>
+
+            <a href="{% url 'training-create' %}" class="dashboard-card">
+                <span class="dashboard-card-icon">➕</span>
+                <h2>Add Training</h2>
+                <p>Create a new training session.</p>
+            </a>
+
+            <a href="{% url 'competition-list' %}" class="dashboard-card">
+                <span class="dashboard-card-icon">🏆</span>
+                <h2>Competitions</h2>
+                <p>Manage competitions and events.</p>
+            </a>
+
+            <a href="#" class="dashboard-card">
+                <span class="dashboard-card-icon">📋</span>
+                <h2>Assignments</h2>
+                <p>Manage assignments and monitor completion.</p>
+            </a>
+
+            <a href="#" class="dashboard-card">
+                <span class="dashboard-card-icon">📝</span>
+                <h2>Athlete Reflections</h2>
+                <p>Review reflections submitted by your athletes.</p>
+            </a>
+
+            <a href="#" class="dashboard-card">
+                <span class="dashboard-card-icon">💬</span>
+                <h2>Feedback</h2>
+                <p>Write and manage feedback for your athletes.</p>
+            </a>
+
+            <a href="#" class="dashboard-card">
+                <span class="dashboard-card-icon">✉️</span>
+                <h2>Messages</h2>
+                <p>View your inbox and sent messages.</p>
+            </a>
+
+            <a href="{% url 'coach-details' coach.pk %}" class="dashboard-card">
+                <span class="dashboard-card-icon">👤</span>
+                <h2>My Profile</h2>
+                <p>View your coach profile and personal information.</p>
+            </a>
+
+        </div>
+
+    </div>
+</section>
+{% endblock %}

@@ -2,7 +2,7 @@ from django.utils import timezone
 
 from django import forms
 
-from trainings.models import Training
+from trainings.models import Training, TrainingType
 
 
 class TrainingForm(forms.ModelForm):
@@ -70,3 +70,22 @@ class TrainingForm(forms.ModelForm):
     def __str__(self):
         return f"{self.title} - {self.start} : {self.finish}"
 
+class TrainingTypeForm(forms.ModelForm):
+    class Meta:
+        model = TrainingType
+        fields = '__all__'
+        widgets = {
+            'title': forms.TextInput(attrs={'placeholder': 'Training Type'}),
+        }
+        labels = {
+            'title': 'Type of Training',
+        }
+        help_texts = {
+            'title': 'Enter a training type.',
+        }
+        error_messages = {
+            'title': {
+                'required': 'Please, enter a training type.',
+                'unique': 'This training type already exists.',
+            }
+        }

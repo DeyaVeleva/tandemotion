@@ -1,7 +1,8 @@
 from django import forms
 from django.utils import timezone
 
-from coaching.models import Message, Competition
+from coaching.models import Message, Competition, Assignment
+
 
 class MessageForm(forms.ModelForm):
     class Meta:
@@ -88,3 +89,49 @@ class CompetitionForm(forms.ModelForm):
         if date and date <= timezone.localdate():
             raise forms.ValidationError('Please choose a date in the future!')
         return date
+
+class AssignmentForm(forms.ModelForm):
+    class Meta:
+        model = Assignment
+        exclude = ['status','created_at']
+        widgets = {
+            'title': forms.TextInput(attrs={'placeholder': 'Title'}),
+            'athletes': forms.CheckboxSelectMultiple(attrs={'class': 'form-control'}),
+            'deadline': forms.DateTimeInput(attrs={'type': 'datetime-local'}),
+            'description': forms.Textarea(attrs={'placeholder': 'Description'}),
+            'coach': forms.Select(attrs={'class': 'form-control'}),
+        }
+        labels = {
+            'title': 'Title',
+            'athletes': 'Athletes',
+            'deadline': 'Deadline',
+            'description': 'Description',
+            'coach': 'Coach',
+        }
+        help_texts = {
+            'deadline': 'Select the final date and time for athletes to complete their assignment.',
+            'description': 'Provide a detailed overview of the assignment.',
+        }
+        error_messages = {
+            'title': {
+                'required':'Please, enter a title.',
+            },
+            'coach': {
+                'required':'Please, select a coach.',
+            },
+            'deadline': {
+                'required':'Please, select a deadline.',
+            },
+            'description': {
+                'required':'Please, enter a description.',
+            },
+            'athletes': {
+                'required':'Please, select at least one athlete.',
+            },
+
+        }
+    def clean_deadline(self):
+        deadline = self.cleaned_data.get('deadline')
+        if deadline and deadline <= timezone.now():
+            raise forms.ValidationError('Please, choose a deadline in the future!')
+        return deadline

@@ -1,0 +1,68 @@
+
+{% extends "shared/base.html" %}
+
+{% block title %}Athlete Dashboard | TandeMotion{% endblock %}
+
+{% block content %}
+<section class="page-layout">
+    <div class="content-container">
+
+        <header class="page-header">
+            <p class="profile-label">TandeMotion / Athlete Area</p>
+            <h1 class="page-title">
+                Welcome, {{ athlete.first_name }}!
+            </h1>
+            <p class="page-description">
+                Your training journey, progress and communication in one place.
+            </p>
+        </header>
+
+        <div class="dashboard-grid">
+
+            <a href="{% url 'training-list' %}" class="dashboard-card">
+                <span class="dashboard-card-icon">🏃</span>
+                <h2>My Trainings</h2>
+                <p>View your training sessions and upcoming activities.</p>
+            </a>
+
+            <a href="{% url 'competition-list' %}" class="dashboard-card">
+                <span class="dashboard-card-icon">🏆</span>
+                <h2>My Competitions</h2>
+                <p>Keep track of your competitions and events.</p>
+            </a>
+
+            <a href="#" class="dashboard-card">
+                <span class="dashboard-card-icon">📋</span>
+                <h2>My Assignments</h2>
+                <p>See tasks assigned by your coaches and track your progress.</p>
+            </a>
+
+            <a href="#" class="dashboard-card">
+                <span class="dashboard-card-icon">📝</span>
+                <h2>My Reflections</h2>
+                <p>Review your submitted reflections and personal progress.</p>
+            </a>
+
+            <a href="#" class="dashboard-card">
+                <span class="dashboard-card-icon">💬</span>
+                <h2>Coach Feedback</h2>
+                <p>Read feedback from your coaches.</p>
+            </a>
+
+            <a href="#" class="dashboard-card">
+                <span class="dashboard-card-icon">✉️</span>
+                <h2>Messages</h2>
+                <p>View your inbox and sent messages.</p>
+            </a>
+
+            <a href="{% url 'athlete-details' athlete.pk %}" class="dashboard-card">
+                <span class="dashboard-card-icon">👤</span>
+                <h2>My Profile</h2>
+                <p>View your athlete profile and personal information.</p>
+            </a>
+
+        </div>
+
+    </div>
+</section>
+{% endblock %}
