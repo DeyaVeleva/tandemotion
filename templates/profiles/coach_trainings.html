@@ -1,0 +1,54 @@
+
+{% extends "shared/base.html" %}
+
+{% block title %}My Trainings | TandeMotion{% endblock %}
+
+{% block content %}
+<section class="athlete-workspace">
+
+    {% include "profiles/partials/_coach_sidebar.html" %}
+
+    <div class="workspace-content">
+
+        <header class="workspace-header">
+            <p class="profile-label">Coach Dashboard</p>
+            <h1>My Trainings</h1>
+            <p class="page-description">
+                View the training sessions you are assigned to.
+            </p>
+        </header>
+
+        {% if trainings %}
+            <div class="training-list">
+                {% for training in trainings %}
+                    <a href="{% url 'training-detail' training.pk %}"
+                       class="training-list-item">
+
+                        <div class="training-list-info">
+                            <h2>{{ training.title }}</h2>
+
+                            <p>
+                                {{ training.start|date:"F j, Y" }}
+                                at {{ training.start|time:"H:i" }}
+                            </p>
+
+                            <p>
+                                {{ training.location|default:"Location not specified" }}
+                            </p>
+                        </div>
+
+                        <span class="training-list-arrow">
+                            View details →
+                        </span>
+
+                    </a>
+                {% endfor %}
+            </div>
+
+        {% else %}
+            <p>You don't have any training sessions assigned yet.</p>
+        {% endif %}
+
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,40 @@
+ <!-- ATHLETE SIDEBAR -->
+    <aside class="workspace-sidebar">
+
+        <p class="workspace-menu-label">ATHLETE MENU</p>
+
+        <nav class="workspace-menu">
+
+            <a href="{% url 'athlete-profile-dashboard' %}"
+               class="workspace-link {% if request.resolver_match.url_name == 'athlete-profile-dashboard' %}active{% endif %}">
+                My Profile
+            </a>
+
+            <a href="{% url 'athlete-dashboard-trainings' %}"
+               class="workspace-link {% if request.resolver_match.url_name == 'athlete-dashboard-trainings' %}active{% endif %}">
+                Trainings
+            </a>
+
+            <a href="{% url 'competition-list' %}"
+               class="workspace-link">
+                Competitions
+            </a>
+
+            <a href="#"
+               class="workspace-link">
+                Assignments
+            </a>
+
+            <a href="#"
+               class="workspace-link">
+                My Reflections
+            </a>
+
+            <a href="#"
+               class="workspace-link">
+                Coach Feedback
+            </a>
+
+        </nav>
+
+    </aside>

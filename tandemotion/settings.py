@@ -43,6 +43,9 @@ INSTALLED_APPS = [
     'coaching',
     'reviews',
     'trainings',
+    'api',
+    'rest_framework',
+
 ]
 
 MIDDLEWARE = [

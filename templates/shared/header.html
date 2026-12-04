@@ -110,7 +110,7 @@
 
                         {% if user.athlete_profile %}
                             <a
-                                href="{% url 'athlete-details' user.athlete_profile.pk %}"
+                                href="{% url 'athlete-profile-dashboard' %}"
                                 class="dropdown-item"
                             >
                                 My Athlete Profile
@@ -119,7 +119,7 @@
 
                         {% if user.coach_profile %}
                             <a
-                                href="{% url 'coach-details' user.coach_profile.pk %}"
+                                href="{% url 'coach-profile-dashboard' %}"
                                 class="dropdown-item"
                             >
                                 My Coach Profile
@@ -209,7 +209,7 @@
             {% else %}
 
                 <div class="account-auth-links">
-                    <a href="{% url 'login' %}" class="account-link">
+                    <a href="{% url 'login' %}" class="account-link account-register">
                         Login
                     </a>
 

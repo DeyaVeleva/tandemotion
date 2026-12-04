@@ -1,0 +1,336 @@
+
+/* =====================================
+   ATHLETE PERSONAL WORKSPACE
+===================================== */
+
+.athlete-workspace {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    min-height: 75vh;
+    background: #f5f7fa;
+}
+
+
+/* =====================================
+   SIDEBAR
+===================================== */
+
+.workspace-sidebar {
+    padding: 36px 22px;
+    background: #2B4476;
+    color: #FEFEFA;
+}
+
+.workspace-menu-label {
+    margin-bottom: 25px;
+    color: #FFBF00;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.workspace-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.workspace-link {
+    display: block;
+    padding: 13px 15px;
+    border-radius: 8px;
+    color: #FEFEFA;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.2s ease;
+}
+
+.workspace-link:hover {
+    background: rgba(255,255,255,0.12);
+    color: #FFFFFF;
+}
+
+
+/* =====================================
+   ACTIVE NAVIGATION
+===================================== */
+
+.workspace-link.active {
+    background: #DCEBFA;
+    color: #011F5B;
+    font-weight: 800;
+}
+
+.workspace-link.active:hover {
+    background: #C8DDF3;
+    color: #011F5B;
+}
+
+
+/* =====================================
+   MAIN CONTENT
+===================================== */
+
+.workspace-content {
+    width: 100%;
+    max-width: 1150px;
+    padding: 42px;
+    box-sizing: border-box;
+}
+
+.workspace-header {
+    margin-bottom: 30px;
+}
+
+.workspace-header h1 {
+    margin: 8px 0;
+    color: #011F5B;
+    font-size: 32px;
+}
+
+.workspace-header > p:last-child {
+    color: #657786;
+}
+
+
+/* =====================================
+   PROFILE CARD
+===================================== */
+
+.workspace-profile-card {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 28px;
+    margin-bottom: 28px;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.05);
+}
+
+.workspace-avatar,
+.workspace-avatar-placeholder {
+    width: 105px;
+    height: 105px;
+    flex-shrink: 0;
+    border-radius: 50%;
+}
+
+.workspace-avatar {
+    object-fit: cover;
+}
+
+.workspace-avatar-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e8eef5;
+    color: #011F5B;
+    font-size: 36px;
+    font-weight: 800;
+}
+
+.workspace-profile-heading h2 {
+    margin: 0 0 8px;
+    color: #011F5B;
+    font-size: 25px;
+}
+
+.workspace-profile-heading p {
+    color: #657786;
+}
+
+.workspace-edit-link {
+    display: inline-block;
+    margin-top: 8px;
+    color: #2B4476;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+
+/* =====================================
+   INFORMATION SECTIONS
+===================================== */
+
+.workspace-section {
+    padding: 28px;
+    margin-bottom: 25px;
+    background: #fff;
+    border-radius: 14px;
+}
+
+.workspace-section h2 {
+    margin: 0 0 22px;
+    color: #011F5B;
+    font-size: 20px;
+}
+
+.workspace-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.workspace-info-item {
+    padding: 16px;
+    background: #f5f7fa;
+    border-radius: 9px;
+    overflow-wrap: anywhere;
+}
+
+.workspace-info-item span {
+    display: block;
+    margin-bottom: 8px;
+    color: #657786;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.workspace-info-item p {
+    margin: 0;
+    color: #1c2833;
+}
+
+
+/* =====================================
+   ACTIVITY CARDS
+===================================== */
+
+.workspace-activity-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.workspace-activity-card {
+    padding: 20px;
+    background: #f5f7fa;
+    border-left: 3px solid #FFBF00;
+    border-radius: 9px;
+    text-decoration: none;
+    transition: transform 0.2s ease;
+}
+
+.workspace-activity-card:hover {
+    transform: translateY(-3px);
+}
+
+.workspace-activity-card span {
+    color: #011F5B;
+    font-weight: 800;
+}
+
+.workspace-activity-card p {
+    color: #657786;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* =====================================
+   TRAINING LIST
+===================================== */
+
+.training-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.training-list-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px 24px;
+    background: #fff;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #1c2833;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.training-list-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 16px rgba(0, 0, 0, 0.08);
+}
+
+.training-list-info h2 {
+    margin: 0 0 10px;
+    color: #011F5B;
+    font-size: 19px;
+}
+
+.training-list-info p {
+    margin: 4px 0;
+    color: #657786;
+    font-size: 14px;
+}
+
+.training-list-arrow {
+    flex-shrink: 0;
+    color: #2B4476;
+    font-weight: 700;
+}
+
+
+/* =====================================
+   RESPONSIVE DESIGN - TABLETS
+===================================== */
+
+@media (max-width: 850px) {
+
+    .athlete-workspace {
+        grid-template-columns: 200px minmax(0, 1fr);
+    }
+
+    .workspace-content {
+        padding: 28px;
+    }
+
+    .workspace-activity-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =====================================
+   RESPONSIVE DESIGN - MOBILE
+===================================== */
+
+@media (max-width: 600px) {
+
+    .athlete-workspace {
+        grid-template-columns: 1fr;
+    }
+
+    .workspace-sidebar {
+        padding: 22px;
+    }
+
+    .workspace-menu {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .workspace-content {
+        padding: 22px 16px;
+    }
+
+    .workspace-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .workspace-profile-card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .training-list-item {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

@@ -12,6 +12,7 @@ urlpatterns = [
     path('', include('trainings.urls')),
     path('', include('coaching.urls')),
     path('', include('reviews.urls')),
+    path('', include('api.urls')),
 ]
 
 handler404 = 'profiles.views.custom_404'

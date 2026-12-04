@@ -8,6 +8,8 @@ from django.contrib.auth import login
 from django.contrib.auth.models import Group
 from django.contrib.auth.decorators import login_required
 
+from trainings.models import Training
+
 
 def home_page_view(request):
 
@@ -25,6 +27,7 @@ class AthleteProfileDetailView(DetailView):
         context['edit_url_name'] = 'athlete-edit'
         context['delete_url_name'] = 'athlete-delete'
         context['is_coach'] = False
+        context['is_owner'] = (self.request.user.is_authenticated and self.request.user.pk ==self.object.user_id)
         return context
 
 class AthleteProfileListView(ListView):
@@ -36,8 +39,6 @@ class AthleteProfileListView(ListView):
         context['page_title'] = 'Our Athletes'
         context['page_description'] = 'Meet our athletes.'
         context['detail_url_name'] = 'athlete-details'
-        context['create_url_name'] = 'athlete-add'
-        context['create_button_label'] = 'Add Athlete'
 
         return context
 
@@ -72,7 +73,7 @@ class AthleteProfileUpdateView(LoginRequiredMixin, UpdateView):
     def get_queryset(self):
         return super().get_queryset().filter(user=self.request.user)
     def get_success_url(self):
-        return reverse_lazy('athlete-details', kwargs={'pk': self.object.pk})
+        return reverse_lazy('athlete-profile-dashboard')
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['is_coach'] = False
@@ -101,8 +102,6 @@ class CoachProfileListView(ListView):
         context['page_title'] = 'Our Coaches'
         context['page_description'] = 'Meet our coaches.'
         context['detail_url_name'] = 'coach-details'
-        context['create_url_name'] = 'coach-add'
-        context['create_button_label'] = 'Add Coach'
         return context
 
 class CoachProfileDetailView(DetailView):
@@ -115,6 +114,7 @@ class CoachProfileDetailView(DetailView):
         context['edit_url_name'] = 'coach-edit'
         context['delete_url_name'] = 'coach-delete'
         context['is_coach'] = True
+        context['is_owner'] = (self.request.user.is_authenticated and self.request.user.pk == self.object.user_id)
         return context
 
 class CoachProfileCreateView( LoginRequiredMixin, UserPassesTestMixin, CreateView):
@@ -145,7 +145,7 @@ class CoachProfileUpdateView(LoginRequiredMixin, UpdateView):
     def get_queryset(self):
         return super().get_queryset().filter(user=self.request.user)
     def get_success_url(self):
-        return reverse_lazy('coach-details', kwargs={'pk': self.object.pk})
+        return reverse_lazy('coach-profile-dashboard')
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['is_coach'] = True
@@ -256,6 +256,7 @@ def add_role_view(request):
 
 class AthleteDashboardView(LoginRequiredMixin, TemplateView):
     template_name = 'profiles/athlete_dashboard.html'
+
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['athlete'] = self.request.user.athlete_profile
@@ -266,4 +267,21 @@ class CoachDashboardView(LoginRequiredMixin, TemplateView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['coach'] = self.request.user.coach_profile
+        return context
+
+class AthleteTrainingsView(LoginRequiredMixin, TemplateView):
+    template_name = 'profiles/athlete_trainings.html'
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['athlete'] = self.request.user.athlete_profile
+        context['trainings'] = Training.objects.filter(athletes = self.request.user.athlete_profile)
+        return context
+
+class CoachTrainingsView(LoginRequiredMixin, TemplateView):
+    template_name = 'profiles/coach_trainings.html'
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['coach'] = self.request.user.coach_profile
+        context['trainings'] = Training.objects.filter(coaches=self.request.user.coach_profile)
         return context

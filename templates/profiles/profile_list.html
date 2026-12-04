@@ -1,3 +1,4 @@
+
 {% extends "shared/base.html" %}
 {% block title %}{{ page_title }} | TandeMotion{% endblock %}
 
@@ -12,15 +13,6 @@
 
             <p class="page-description">{{ page_description }}</p>
         </header>
-
-        <div class="list-actions">
-            <a
-                href="{% url create_url_name %}"
-                class="button button-primary"
-            >
-                + {{ create_button_label }}
-            </a>
-        </div>
 
         {% if profiles %}
             <div class="card-grid">
@@ -65,6 +57,7 @@
                     </article>
                 {% endfor %}
             </div>
+
         {% else %}
             <div class="content-panel">
                 <p>No profiles are available yet.</p>

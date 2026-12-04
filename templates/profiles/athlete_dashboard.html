@@ -1,68 +1,106 @@
 
 {% extends "shared/base.html" %}
 
-{% block title %}Athlete Dashboard | TandeMotion{% endblock %}
+{% block title %}My Profile | TandeMotion{% endblock %}
 
 {% block content %}
-<section class="page-layout">
-    <div class="content-container">
+<section class="athlete-workspace">
+    {% include "profiles/partials/_athlete_sidebar.html" %}
+    <!-- MAIN CONTENT -->
+    <div class="workspace-content">
 
-        <header class="page-header">
-            <p class="profile-label">TandeMotion / Athlete Area</p>
-            <h1 class="page-title">
-                Welcome, {{ athlete.first_name }}!
-            </h1>
-            <p class="page-description">
-                Your training journey, progress and communication in one place.
-            </p>
+        <header class="workspace-header">
+
+            <p class="profile-label">Athlete Dashboard</p>
+
+            <h1>My Profile</h1>
+
         </header>
 
-        <div class="dashboard-grid">
+        <!-- ATHLETE PROFILE -->
+        <section class="workspace-profile-card">
 
-            <a href="{% url 'training-list' %}" class="dashboard-card">
-                <span class="dashboard-card-icon">🏃</span>
-                <h2>My Trainings</h2>
-                <p>View your training sessions and upcoming activities.</p>
-            </a>
+            {% if athlete.profile_pic %}
 
-            <a href="{% url 'competition-list' %}" class="dashboard-card">
-                <span class="dashboard-card-icon">🏆</span>
-                <h2>My Competitions</h2>
-                <p>Keep track of your competitions and events.</p>
-            </a>
+                <img
+                    src="{{ athlete.profile_pic.url }}"
+                    alt="Athlete profile picture"
+                    class="workspace-avatar"
+                >
 
-            <a href="#" class="dashboard-card">
-                <span class="dashboard-card-icon">📋</span>
-                <h2>My Assignments</h2>
-                <p>See tasks assigned by your coaches and track your progress.</p>
-            </a>
+            {% else %}
 
-            <a href="#" class="dashboard-card">
-                <span class="dashboard-card-icon">📝</span>
-                <h2>My Reflections</h2>
-                <p>Review your submitted reflections and personal progress.</p>
-            </a>
+                <div class="workspace-avatar-placeholder">
+                    {{ athlete.first_name|first|upper }}
+                </div>
 
-            <a href="#" class="dashboard-card">
-                <span class="dashboard-card-icon">💬</span>
-                <h2>Coach Feedback</h2>
-                <p>Read feedback from your coaches.</p>
-            </a>
+            {% endif %}
 
-            <a href="#" class="dashboard-card">
-                <span class="dashboard-card-icon">✉️</span>
-                <h2>Messages</h2>
-                <p>View your inbox and sent messages.</p>
-            </a>
+            <div class="workspace-profile-heading">
 
-            <a href="{% url 'athlete-details' athlete.pk %}" class="dashboard-card">
-                <span class="dashboard-card-icon">👤</span>
-                <h2>My Profile</h2>
-                <p>View your athlete profile and personal information.</p>
-            </a>
+                <h2>
+                    {{ athlete.first_name }} {{ athlete.last_name }}
+                </h2>
 
-        </div>
+                <p>
+                    {{ athlete.sport }}
+                    {% if athlete.main_competition_category %}
+                        · {{ athlete.main_competition_category }}
+                    {% endif %}
+                </p>
+
+                <a href="{% url 'athlete-edit' athlete.pk %}"
+                   class="workspace-edit-link">
+                    Edit Profile
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- PERSONAL INFORMATION -->
+        <section class="workspace-section">
+
+            <h2>Personal Information</h2>
+
+            <div class="workspace-info-grid">
+
+                <div class="workspace-info-item">
+                    <span>Email</span>
+                    <p>{{ athlete.email }}</p>
+                </div>
+
+                <div class="workspace-info-item">
+                    <span>Sport</span>
+                    <p>{{ athlete.sport }}</p>
+                </div>
+
+                <div class="workspace-info-item">
+                    <span>Date of Birth</span>
+                    <p>
+                        {{ athlete.date_of_birth|date:"F j, Y" }}
+                    </p>
+                </div>
+
+                <div class="workspace-info-item">
+                    <span>Main Competition Category</span>
+                    <p>
+                        {{ athlete.main_competition_category|default:"Not specified" }}
+                    </p>
+                </div>
+
+                <div class="workspace-info-item">
+                    <span>Other Competition Categories</span>
+                    <p>
+                        {{ athlete.other_competition_categories|default:"Not specified" }}
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
 
     </div>
+
 </section>
 {% endblock %}

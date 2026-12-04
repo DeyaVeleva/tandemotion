@@ -19,14 +19,5 @@
     <a class="nav-link {% if current_url == 'message-list' or current_url == 'message-detail' or current_url == 'message-add' or current_url == 'message-edit' or current_url == 'message-delete' %}active{% endif %}"
        href="{% url 'message-list' %}">Messages</a>
 
-    {% if user.is_authenticated %}
-        <form method="post" action="{% url 'logout' %}">
-            {% csrf_token %}
-            <button type="submit">Logout</button>
-        </form>
-    {% endif %}
-
-    <a href="{% url 'add-role' %}">Add another role</a>
-
 </nav>
 {% endwith %}

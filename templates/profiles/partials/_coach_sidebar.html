@@ -1,0 +1,37 @@
+
+<!-- COACH SIDEBAR -->
+<aside class="workspace-sidebar">
+
+    <p class="workspace-menu-label">COACH MENU</p>
+
+    <nav class="workspace-menu">
+
+        <a href="{% url 'coach-profile-dashboard' %}"
+           class="workspace-link {% if request.resolver_match.url_name == 'coach-profile-dashboard' %}active{% endif %}">
+            My Profile
+        </a>
+
+        <a href="#" class="workspace-link">
+            My Athletes
+        </a>
+
+        <a href="{% url 'coach-dashboard-trainings' %}"
+           class="workspace-link {% if request.resolver_match.url_name == 'coach-dashboard-trainings' %}active{% endif %}">
+            Trainings
+        </a>
+
+        <a href="#" class="workspace-link">
+            Competitions
+        </a>
+
+        <a href="#" class="workspace-link">
+            Assignments
+        </a>
+
+        <a href="#" class="workspace-link">
+            Coach Feedback
+        </a>
+
+    </nav>
+
+</aside>

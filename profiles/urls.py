@@ -3,7 +3,7 @@ from django.urls import path, include
 from profiles.views import home_page_view, AthleteProfileDetailView, CoachProfileDetailView, AthleteProfileListView, \
     CoachProfileListView, AthleteProfileCreateView, CoachProfileCreateView, AthleteProfileUpdateView, \
     CoachProfileUpdateView, AthleteProfileDeleteView, CoachProfileDeleteView, register_view, complete_profile_view, \
-    add_role_view, AthleteDashboardView, CoachDashboardView
+    add_role_view, AthleteDashboardView, CoachDashboardView, AthleteTrainingsView, CoachTrainingsView
 from django.contrib.auth import views as auth_views
 
 urlpatterns = [
@@ -15,8 +15,14 @@ urlpatterns = [
     ), name='login'),
     path('logout/', LogoutView.as_view(), name='logout'),
 
-    path('dashboard/athlete/', AthleteDashboardView.as_view(), name='athlete-profile-dashboard'),
-    path('dashboard/coach/', CoachDashboardView.as_view(), name='coach-profile-dashboard'),
+    path('dashboard/', include([
+        path('athlete/', AthleteDashboardView.as_view(), name='athlete-profile-dashboard'),
+        path('coach/', CoachDashboardView.as_view(), name='coach-profile-dashboard'),
+        path('trainings/', include([
+            path('athlete/', AthleteTrainingsView.as_view(), name='athlete-dashboard-trainings'),
+            path('coach/', CoachTrainingsView.as_view(), name='coach-dashboard-trainings'),
+        ]))
+    ])),
     path('athletes/', include([
         path('', AthleteProfileListView.as_view(), name = 'athletes-list' ),
         path('<int:pk>/', AthleteProfileDetailView.as_view(), name="athlete-details"),

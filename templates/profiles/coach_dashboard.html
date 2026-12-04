@@ -1,80 +1,102 @@
 
 {% extends "shared/base.html" %}
+{% load static %}
 
-{% block title %}Coach Dashboard | TandeMotion{% endblock %}
+{% block title %}My Profile | TandeMotion{% endblock %}
 
 {% block content %}
-<section class="page-layout">
-    <div class="content-container">
+<section class="athlete-workspace">
 
-        <header class="page-header">
-            <p class="profile-label">TandeMotion / Coach Area</p>
-            <h1 class="page-title">
-                Welcome, {{ coach.first_name }}!
-            </h1>
-            <p class="page-description">
-                Manage your athletes, training sessions and coaching activities.
-            </p>
+    {% include 'profiles/partials/_coach_sidebar.html' %}
+
+    <!-- MAIN CONTENT -->
+    <div class="workspace-content">
+
+        <header class="workspace-header">
+
+            <p class="profile-label">Coach Dashboard</p>
+
+            <h1>My Profile</h1>
+
         </header>
 
-        <div class="dashboard-grid">
+        <!-- COACH PROFILE -->
+        <section class="workspace-profile-card">
 
-            <a href="{% url 'athletes-list' %}" class="dashboard-card">
-                <span class="dashboard-card-icon">🏃</span>
-                <h2>My Athletes</h2>
-                <p>View and manage your athletes.</p>
-            </a>
+            {% if coach.profile_pic %}
 
-            <a href="{% url 'training-list' %}" class="dashboard-card">
-                <span class="dashboard-card-icon">📅</span>
-                <h2>Trainings</h2>
-                <p>View and organise training sessions.</p>
-            </a>
+                <img
+                    src="{{ coach.profile_pic.url }}"
+                    alt="Coach profile picture"
+                    class="workspace-avatar"
+                >
 
-            <a href="{% url 'training-create' %}" class="dashboard-card">
-                <span class="dashboard-card-icon">➕</span>
-                <h2>Add Training</h2>
-                <p>Create a new training session.</p>
-            </a>
+            {% else %}
 
-            <a href="{% url 'competition-list' %}" class="dashboard-card">
-                <span class="dashboard-card-icon">🏆</span>
-                <h2>Competitions</h2>
-                <p>Manage competitions and events.</p>
-            </a>
+                <div class="workspace-avatar-placeholder">
+                    {{ coach.first_name|first|upper }}
+                </div>
 
-            <a href="#" class="dashboard-card">
-                <span class="dashboard-card-icon">📋</span>
-                <h2>Assignments</h2>
-                <p>Manage assignments and monitor completion.</p>
-            </a>
+            {% endif %}
 
-            <a href="#" class="dashboard-card">
-                <span class="dashboard-card-icon">📝</span>
-                <h2>Athlete Reflections</h2>
-                <p>Review reflections submitted by your athletes.</p>
-            </a>
+            <div class="workspace-profile-heading">
 
-            <a href="#" class="dashboard-card">
-                <span class="dashboard-card-icon">💬</span>
-                <h2>Feedback</h2>
-                <p>Write and manage feedback for your athletes.</p>
-            </a>
+                <h2>
+                    {{ coach.first_name }} {{ coach.last_name }}
+                </h2>
 
-            <a href="#" class="dashboard-card">
-                <span class="dashboard-card-icon">✉️</span>
-                <h2>Messages</h2>
-                <p>View your inbox and sent messages.</p>
-            </a>
+                <p>
+                    Coach
+                    {% if coach.sport %}
+                        · {{ coach.sport }}
+                    {% endif %}
+                </p>
 
-            <a href="{% url 'coach-details' coach.pk %}" class="dashboard-card">
-                <span class="dashboard-card-icon">👤</span>
-                <h2>My Profile</h2>
-                <p>View your coach profile and personal information.</p>
-            </a>
+                <a href="{% url 'coach-edit' coach.pk %}"
+                   class="workspace-edit-link">
+                    Edit Profile
+                </a>
 
-        </div>
+            </div>
+
+        </section>
+
+        <!-- PERSONAL INFORMATION -->
+        <section class="workspace-section">
+
+            <h2>Personal Information</h2>
+
+            <div class="workspace-info-grid">
+
+                <div class="workspace-info-item">
+                    <span>Email</span>
+                    <p>{{ coach.email }}</p>
+                </div>
+
+                <div class="workspace-info-item">
+                    <span>Sport</span>
+                    <p>{{ coach.sport|default:"Not specified" }}</p>
+                </div>
+
+                <div class="workspace-info-item">
+                    <span>Professional Title</span>
+                    <p>
+                        {{ coach.professional_title|default:"Not specified" }}
+                    </p>
+                </div>
+
+                <div class="workspace-info-item">
+                    <span>Experience</span>
+                    <p>
+                        {{ coach.years_of_experience|default:"Not specified" }}
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
 
     </div>
+
 </section>
 {% endblock %}
