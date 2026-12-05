@@ -130,7 +130,7 @@ class AthleteCompetitionReflectionCreateView(LoginRequiredMixin, CreateView):
     form_class = AthleteReflectionForm
     template_name = 'reviews/review_form.html'
     def dispatch(self, request, *args, **kwargs):
-        self.competition = get_object_or_404(Competition, pk=kwargs['competition_pk'])
+        self.competition = get_object_or_404(Competition, pk=kwargs.get('competition_pk'))
         return super().dispatch(request, *args, **kwargs)
     def get_form(self, form_class=None):
         form= super().get_form(form_class)

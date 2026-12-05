@@ -61,33 +61,6 @@
                     </div>
                 {% endif %}
             </div>
-        
-            <div class="content-actions">
-                <a href="{% url 'training-edit' training.pk %}"
-                   class="button button-primary">
-                    Edit Training
-                </a>
-            
-                <a href="{% url 'training-delete' training.pk %}"
-                   class="button button-secondary">
-                    Delete Training
-                </a>
-                
-                <a href="{% url 'reflection-list' training.pk %}"
-                   class="button button-primary">
-                    View Athletes' Reflections
-                </a>
-                
-                <a href="{% url 'reflection-create' training.pk %}"
-                   class="button button-secondary">
-                    Add a Reflection
-                </a>
-            
-                <a href="{% url 'training-list' %}"
-                   class="button button-secondary">
-                    Back to Trainings
-                </a>
-            </div>
         </div>
 
     </div>

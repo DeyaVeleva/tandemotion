@@ -1,0 +1,65 @@
+{% extends "shared/base.html" %}
+
+{% block title %}My Coaches | Athlete Dashboard{% endblock %}
+
+{% block content %}
+<section class="athlete-workspace">
+
+    {% include "profiles/partials/_athlete_sidebar.html" %}
+
+    <div class="workspace-content">
+
+        <header class="training-detail-header">
+            <div>
+                <p class="profile-label">Athlete Dashboard / My Coaches</p>
+                <h1>My Coaches</h1>
+                <p class="page-description">
+                    View the coaches connected to your athlete profile.
+                </p>
+            </div>
+        </header>
+
+        {% if coaches %}
+            <div class="card-grid">
+                {% for coach in coaches %}
+                    <article class="content-card">
+
+                        {% if coach.profile_pic %}
+                            <img src="{{ coach.profile_pic.url }}"
+                                 alt="{{ coach.first_name }} {{ coach.last_name }}"
+                                 class="profile-image">
+                        {% else %}
+                            <div class="profile-placeholder">
+                                {{ coach.first_name|first|upper }}{{ coach.last_name|first|upper }}
+                            </div>
+                        {% endif %}
+
+                        <h2>{{ coach.first_name }} {{ coach.last_name }}</h2>
+
+                        {% if coach.sport %}
+                            <p>{{ coach.sport }}</p>
+                        {% endif %}
+
+                        {% if coach.specialty %}
+                            <p>{{ coach.get_specialty_display }}</p>
+                        {% endif %}
+
+                        <a href="{% url 'coach-details' coach.pk %}"
+                           class="button button-secondary">
+                            View Profile
+                        </a>
+
+                    </article>
+                {% endfor %}
+            </div>
+
+        {% else %}
+            <div class="content-panel">
+                <h2>No coaches yet</h2>
+                <p>You don't have any coaches connected to your athlete profile yet.</p>
+            </div>
+        {% endif %}
+
+    </div>
+</section>
+{% endblock %}

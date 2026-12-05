@@ -35,6 +35,11 @@
                 Coach Feedback
             </a>
 
+            <a href="{% url 'athlete-coaches-dashboard' %}"
+               class="workspace-link {% if request.resolver_match.url_name == 'athlete-coaches-dashboard' %}active{% endif %}">
+                My Coaches
+            </a>
+
         </nav>
 
     </aside>

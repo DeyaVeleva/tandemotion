@@ -94,26 +94,7 @@
                             </div>
                         {% endif %}
                     </div>
-
-                    <div class="content-actions">
-                       {% if is_owner %}
-                            <div class="content-actions">
-                                <a
-                                    href="{% url edit_url_name profile.pk %}"
-                                    class="button button-primary"
-                                >
-                                    Edit Profile
-                                </a>
-                        
-                                <a
-                                    href="{% url delete_url_name profile.pk %}"
-                                    class="button button-secondary"
-                                >
-                                    Delete Profile
-                                </a>
-                            </div>
-                        {% endif %}
-                    </div>
+                
                 </div>
 
             </div>

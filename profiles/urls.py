@@ -4,7 +4,9 @@ from profiles.views import home_page_view, AthleteProfileDetailView, CoachProfil
     CoachProfileListView, AthleteProfileCreateView, CoachProfileCreateView, AthleteProfileUpdateView, \
     CoachProfileUpdateView, AthleteProfileDeleteView, CoachProfileDeleteView, register_view, complete_profile_view, \
     add_role_view, AthleteDashboardView, CoachDashboardView, AthleteTrainingsView, CoachTrainingsView, \
-    AthleteTrainingDetailView, CoachTrainingDetailView, AthleteCompetitionsView, AthleteCompetitionDetailView
+    AthleteTrainingDetailView, CoachTrainingDetailView, AthleteCompetitionsView, AthleteCompetitionDetailView, \
+    CoachCompetitionsView, CoachCompetitionDetailView, AthleteCoachesView, CoachAthletesView, CoachAddAthletesView, \
+    CoachRemoveAthletesView
 from django.contrib.auth import views as auth_views
 
 urlpatterns = [
@@ -18,7 +20,11 @@ urlpatterns = [
 
     path('dashboard/', include([
         path('athlete/', AthleteDashboardView.as_view(), name='athlete-profile-dashboard'),
+        path('athlete/coaches/', AthleteCoachesView.as_view(), name='athlete-coaches-dashboard'),
         path('coach/', CoachDashboardView.as_view(), name='coach-profile-dashboard'),
+        path('coach/athletes/', CoachAthletesView.as_view(), name = 'coach-athletes-dashboard'),
+        path('coach/athletes/add/', CoachAddAthletesView.as_view(), name = 'coach-athletes-add-dashboard'),
+        path('coach/athletes/delete/', CoachRemoveAthletesView.as_view(), name = 'coach-athletes-delete-dashboard'),
         path('trainings/', include([
             path('athlete/', AthleteTrainingsView.as_view(), name='athlete-dashboard-trainings'),
             path('athlete/<int:pk>/', AthleteTrainingDetailView.as_view(), name='athlete-training-details'),
@@ -28,6 +34,8 @@ urlpatterns = [
         path('competitions/', include([
             path('athlete/', AthleteCompetitionsView.as_view(), name='athlete-dashboard-competitions'),
             path('athlete/<int:pk>/', AthleteCompetitionDetailView.as_view(), name='athlete-competition-details'),
+            path('coach/', CoachCompetitionsView.as_view(), name='coach-dashboard-competitions'),
+            path('coach/<int:pk>', CoachCompetitionDetailView.as_view(), name='coach-competition-details'),
 
         ])),
     ])),

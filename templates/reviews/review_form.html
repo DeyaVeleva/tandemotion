@@ -6,9 +6,16 @@
 <section class="page-layout">
     <div class="content-container">
         
-        <a href="{% url 'reflection-list' training.pk %}" class="profile-back">
-            &larr; Back to Reviews
-        </a>
+
+        {% if training %}
+            <a href="{% url 'reflection-list' training.pk %}" class="profile-back">
+                &larr; Back to Reviews
+            </a>
+        {% elif competition %}
+            <a href="{% url 'competition-reflection-list' competition.pk %}" class="profile-back">
+                &larr; Back to Reviews
+            </a>
+        {% endif %}
 
         <div class="content-panel form-card">
             <header class="form-header">

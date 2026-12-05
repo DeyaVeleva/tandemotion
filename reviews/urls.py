@@ -14,7 +14,7 @@ urlpatterns =[
         path('edit/<int:pk>/', AthleteReflectionUpdateView.as_view(), name='reflection-edit'),
         path('delete/<int:pk>', AthleteReflectionDeleteView.as_view(), name='reflection-delete'),
     ]) ),
-    path('competition/<int:training_pk>/reflections/', include([
+    path('competition/<int:competition_pk>/reflections/', include([
         path ('', AthleteCompetitionReflectionListView.as_view(), name='competition-reflection-list'),
         path('<int:pk>/', AthleteCompetitionReflectionDetailView.as_view(), name='competition-reflection-detail'),
         path('add/', AthleteCompetitionReflectionCreateView.as_view(), name='competition-reflection-add'),

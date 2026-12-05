@@ -1,6 +1,9 @@
+
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
-from django.shortcuts import render, redirect
+from django.http import Http404, HttpResponseBadRequest
+from django.shortcuts import render, redirect, get_object_or_404
 from django.urls import reverse_lazy
+from django.views import View
 from django.views.generic import DetailView, ListView, CreateView, UpdateView, DeleteView, TemplateView
 
 from coaching.models import Competition
@@ -11,7 +14,6 @@ from django.contrib.auth.models import Group
 from django.contrib.auth.decorators import login_required
 
 from reviews.models import AthleteReflection
-from trainings.forms import TrainingAttendanceForm
 from trainings.models import Training, TrainingAttendance
 
 
@@ -304,6 +306,7 @@ class CoachTrainingDetailView(LoginRequiredMixin, UserPassesTestMixin, DetailVie
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['athletes'] = self.object.athletes.all()
+        context['reflections'] = AthleteReflection.objects.filter(training=self.object, author__coaches__user=self.request.user).distinct().order_by('-created_at')
         attendance_data = []
         for athlete in context['athletes']:
             attendance = TrainingAttendance.objects.filter(athlete=athlete, training=self.object).first()
@@ -374,3 +377,89 @@ class AthleteCompetitionDetailView(LoginRequiredMixin, UserPassesTestMixin, Deta
         context = super().get_context_data(**kwargs)
         context['reflection'] = AthleteReflection.objects.filter(competition=self.object, author = self.request.user.athlete_profile).first()
         return context
+
+class CoachCompetitionsView(LoginRequiredMixin, TemplateView):
+    template_name = 'profiles/coach_competitions.html'
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['coach'] = self.request.user.coach_profile
+        context['competitions'] = Competition.objects.filter(coaches = self.request.user.coach_profile)
+        return context
+
+class CoachCompetitionDetailView(LoginRequiredMixin, UserPassesTestMixin, DetailView):
+    model = Competition
+    context_object_name = 'competition'
+    template_name = 'profiles/coach_competition_detail.html'
+    def get_queryset(self):
+        return Competition.objects.filter(coaches=self.request.user.coach_profile)
+    def test_func(self):
+        return (
+                self.request.user.groups.filter(name='Coach').exists()
+                and hasattr(self.request.user, 'coach_profile')
+        )
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['reflections'] = AthleteReflection.objects.filter(competition=self.object, author__coaches__user=self.request.user).distinct().order_by('-created_at')
+        return context
+
+class AthleteCoachesView(LoginRequiredMixin, TemplateView):
+    template_name = 'profiles/athlete_coaches.html'
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['athlete'] = self.request.user.athlete_profile
+        context['coaches'] = self.request.user.athlete_profile.coaches.all()
+        return context
+
+class CoachAthletesView(LoginRequiredMixin,UserPassesTestMixin, TemplateView):
+    template_name = 'profiles/coach_athletes.html'
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['coach'] = self.request.user.coach_profile
+        context['athletes'] = self.request.user.coach_profile.athletes.all()
+        return context
+    def test_func(self):
+        return (self.request.user.groups.filter(name='Coach').exists()
+        and hasattr(self.request.user, 'coach_profile'))
+
+class CoachAddAthletesView(LoginRequiredMixin, UserPassesTestMixin, TemplateView):
+    template_name = 'profiles/coach_add_athletes.html'
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['athletes']= AthleteProfile.objects.all().exclude(id__in=self.request.user.coach_profile.athletes.values_list('id', flat=True))
+        context['coach'] = self.request.user.coach_profile
+        return context
+    def test_func(self):
+        return (self.request.user.groups.filter(name='Coach').exists()
+        and hasattr(self.request.user, 'coach_profile'))
+    def post(self, request, *args, **kwargs):
+        coach = request.user.coach_profile
+        athlete_id = request.POST.get('athlete_id')
+        action = request.POST.get('action')
+        if action == 'assign':
+            athlete = get_object_or_404(
+                AthleteProfile.objects.exclude(id__in=coach.athletes.values_list('id', flat=True)), pk=athlete_id)
+            coach.athletes.add(athlete)
+        else:
+            return HttpResponseBadRequest()
+        return redirect('coach-athletes-add-dashboard')
+
+
+
+class CoachRemoveAthletesView(LoginRequiredMixin, UserPassesTestMixin, View):
+
+    def test_func(self):
+        return (self.request.user.groups.filter(name='Coach').exists()
+                and hasattr(self.request.user, 'coach_profile'))
+    def post(self, request, *args, **kwargs):
+        coach = request.user.coach_profile
+        athlete_id = request.POST.get('athlete_id')
+        action = request.POST.get('action')
+        if action == 'remove':
+            athlete = get_object_or_404(
+                coach.athletes.all(), pk=athlete_id)
+            coach.athletes.remove(athlete)
+        else:
+            return HttpResponseBadRequest()
+        return redirect('coach-athletes-dashboard')
+

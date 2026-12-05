@@ -16,8 +16,5 @@
     <a class="nav-link {% if current_url == 'competition-list' or current_url == 'competition-detail' or current_url == 'competition-add' or current_url == 'competition-edit' or current_url == 'competition-delete' %}active{% endif %}"
        href="{% url 'competition-list' %}">Competitions</a>
 
-    <a class="nav-link {% if current_url == 'message-list' or current_url == 'message-detail' or current_url == 'message-add' or current_url == 'message-edit' or current_url == 'message-delete' %}active{% endif %}"
-       href="{% url 'message-list' %}">Messages</a>
-
 </nav>
 {% endwith %}

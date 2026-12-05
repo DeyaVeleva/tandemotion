@@ -131,7 +131,7 @@
 
         </div>
 
-        
+
         <!-- Attendance -->
         <section class="training-management-card">
             <div class="training-card-heading">
@@ -141,25 +141,25 @@
                 </div>
                 <span class="training-card-icon">✓</span>
             </div>
-        
+
             <p>Check the athletes who attended this training session.</p>
-        
+
             <form method="post">
                 {% csrf_token %}
                 <input type="hidden" name="action" value="attendance">
-        
+
                 <div class="training-people-list">
                     {% for item in attendance_data %}
                         <label class="training-person">
                             <div class="training-person-avatar athlete-avatar">
                                 {{ item.athlete.first_name|first|upper }}
                             </div>
-                        
+
                             <div>
                                 <strong>{{ item.athlete.first_name }} {{ item.athlete.last_name }}</strong>
                                 <span>Mark as attended</span>
                             </div>
-                        
+
                             <input
                                 type="checkbox"
                                 name="athletes"
@@ -171,31 +171,74 @@
                         <p class="training-empty">No athletes assigned yet.</p>
                     {% endfor %}
                 </div>
-        
+
                 <button type="submit" class="button button-secondary ">
                     Save Attendance
                 </button>
             </form>
         </section>
 
+        <!-- Athlete reflections -->
+        <section class="training-management-card">
+            <div class="training-card-heading">
+                <div>
+                    <span class="training-card-label">ATHLETE DEVELOPMENT</span>
+                    <h2>Athlete Reflections</h2>
+                </div>
+                <span class="training-card-icon">✎</span>
+            </div>
 
-        
+            {% if reflections %}
+                <div class="training-people-list">
+                    {% for reflection in reflections %}
+                        <div class="training-person">
+                            <div class="training-person-avatar athlete-avatar">
+                                {{ reflection.author.first_name|first|upper }}
+                            </div>
+
+                            <div>
+                                <strong>
+                                    {{ reflection.author.first_name }}
+                                    {{ reflection.author.last_name }}
+                                </strong>
+
+                                <span>
+                                    {{ reflection.title }} ·
+                                    {{ reflection.created_at|date:"F j, Y" }}
+                                </span>
+
+                                <a href="{% url 'reflection-detail' training.pk reflection.pk %}"
+                                   class="training-person-link">
+                                    View reflection →
+                                </a>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="training-empty">
+                    No reflections from your athletes for this training yet.
+                </p>
+            {% endif %}
+        </section>
+
+
         <!-- Completion -->
         <section class="training-completion-card">
             <div>
                 <span class="training-card-label">SESSION PROGRESS</span>
                 <h2>Training Completion</h2>
-        
+
                 {% if training.is_completed %}
                     <p>This training session has been completed.</p>
                     <span class="training-status completed">Completed</span>
                 {% else %}
                     <p>Once the training session is finished, you can mark it as completed.</p>
-        
+
                     <form method="post">
                         {% csrf_token %}
                         <input type="hidden" name="action" value="complete">
-        
+
                         <button type="submit" class="btn-primary">
                             Mark as Completed
                         </button>

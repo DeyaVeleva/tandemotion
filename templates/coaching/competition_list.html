@@ -16,13 +16,6 @@
             </p>
         </header>
 
-        <div class="list-actions">
-            <a href="{% url 'competition-add' %}"
-               class="button button-primary">
-                + Add Competition
-            </a>
-        </div>
-
         {% if competitions %}
             <div class="card-grid">
                 {% for competition in competitions %}

@@ -11,7 +11,8 @@
             My Profile
         </a>
 
-        <a href="#" class="workspace-link">
+        <a href="{% url 'coach-athletes-dashboard' %}"
+           class="workspace-link {% if request.resolver_match.url_name == 'coach-athletes-dashboard' %}active{% endif %}">
             My Athletes
         </a>
 
@@ -20,11 +21,13 @@
             Trainings
         </a>
 
-        <a href="#" class="workspace-link">
+        <a href="{% url 'coach-dashboard-competitions' %}"
+           class="workspace-link {% if request.resolver_match.url_name == 'coach-dashboard-competitions' %}active{% endif %}">
             Competitions
         </a>
 
-        <a href="#" class="workspace-link">
+        <a href="{% url 'coach-dashboard-assignments' %}"
+           class="workspace-link {% if request.resolver_match.url_name == 'coach-dashboard-assignments' %}active{% endif %}">
             Assignments
         </a>
 
