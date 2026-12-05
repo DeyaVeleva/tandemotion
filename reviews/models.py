@@ -51,7 +51,14 @@ class AthleteReflection(BaseReview):
     reflection = models.TextField()
     author = models.ForeignKey(AthleteProfile, on_delete=models.CASCADE)
 
-
+    def clean(self):
+        super().clean()
+        if self.author and self.training:
+            if AthleteReflection.objects.filter(training=self.training, author=self.author).exclude(pk=self.pk).exists():
+                raise ValidationError( 'You have already written a reflection for this training!')
+        elif self.author and self.competition:
+            if AthleteReflection.objects.filter(competition=self.competition, author=self.author).exclude(pk=self.pk).exists():
+                raise ValidationError('You have already written a reflection for this competition!')
 
 class CoachFeedback(BaseReview):
     feedback = models.TextField()

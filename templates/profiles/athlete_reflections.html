@@ -1,0 +1,79 @@
+{% extends "shared/base.html" %}
+
+{% block title %}My Reflections | TandeMotion{% endblock %}
+
+{% block content %}
+<section class="athlete-workspace">
+
+    {% include "profiles/partials/_athlete_sidebar.html" %}
+
+    <div class="workspace-content">
+
+        <header class="workspace-header">
+            <p class="profile-label">Athlete Dashboard</p>
+            <h1>My Reflections</h1>
+            <p class="page-description">
+                Review your thoughts, progress and lessons from your training sessions and competitions.
+            </p>
+        </header>
+
+        {% if reflections %}
+
+            <div class="training-list">
+
+                {% for review in reflections %}
+
+                    {% if review.training %}
+
+                        <a href="{% url 'reflection-detail' review.training.pk review.pk %}"
+                           class="training-list-item">
+
+                            <div class="training-list-info">
+                                <h2>{{ review.title }}</h2>
+
+                                <p>{{ review.event_title }}</p>
+
+                                <p>
+                                    {{ review.created_at|date:"F j, Y" }}
+                                </p>
+                            </div>
+
+                            <span class="training-list-arrow">View details →</span>
+
+                        </a>
+
+                    {% elif review.competition %}
+
+                        <a href="{% url 'competition-reflection-detail' review.competition.pk review.pk %}"
+                           class="training-list-item">
+
+                            <div class="training-list-info">
+                                <h2>{{ review.title }}</h2>
+
+                                <p>{{ review.event_title }}</p>
+
+                                <p>
+                                    {{ review.created_at|date:"F j, Y" }}
+                                </p>
+                            </div>
+
+                            <span class="training-list-arrow">View details →</span>
+
+                        </a>
+
+                    {% endif %}
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <p>You haven't written any reflections yet.</p>
+
+        {% endif %}
+
+    </div>
+
+</section>
+{% endblock %}

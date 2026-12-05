@@ -1,0 +1,65 @@
+{% extends "shared/base.html" %}
+
+{% block title %}My Competitions | Athlete Dashboard{% endblock %}
+
+{% block content %}
+<section class="athlete-workspace">
+
+    {% include "profiles/partials/_athlete_sidebar.html" %}
+
+    <div class="workspace-content">
+
+        <header class="workspace-header">
+            <p class="profile-label">Athlete Dashboard / Competitions</p>
+            <h1>My Competitions</h1>
+            <p class="page-description">
+                View the competitions you are assigned to, including their dates,
+                locations and participating teams.
+            </p>
+        </header>
+
+        {% if competitions %}
+            <div class="training-list">
+
+                {% for competition in competitions %}
+                    <a href="{% url 'athlete-competition-details' competition.pk %}"
+                       class="training-list-item">
+
+                        <div class="training-list-info">
+                            <h2>{{ competition.name }}</h2>
+
+                            <p>
+                                {{ competition.sport }} · {{ competition.category }}
+                            </p>
+
+                            <p>
+                                {{ competition.date|date:"F j, Y" }}
+                            </p>
+
+                            <p>
+                                {{ competition.location|default:"Location not specified" }}
+                            </p>
+                        </div>
+
+                        <span class="training-list-arrow">
+                            View details →
+                        </span>
+
+                    </a>
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+            <div class="content-panel">
+                <h2>No competitions yet</h2>
+                <p>
+                    You don't have any competitions assigned to you yet.
+                    Your upcoming competitions will appear here.
+                </p>
+            </div>
+        {% endif %}
+
+    </div>
+</section>
+{% endblock %}

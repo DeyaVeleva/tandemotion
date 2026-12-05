@@ -1,47 +1,54 @@
-
 {% extends "shared/base.html" %}
 
-{% block title %}{{ page_title }} | TandeMotion{% endblock %}
+{% block title %}{{ page_title|default:"My Reflections" }} | TandeMotion{% endblock %}
 
 {% block content %}
 <section class="page-layout">
     <div class="content-container">
 
-        <a href="{% url 'training-detail' training.pk %}"
-           class="profile-back">
-            &larr; Back to Training
-        </a>
+        {% if training %}
+            <a href="{% url 'training-detail' training.pk %}"
+               class="profile-back">
+                &larr; Back to Training
+            </a>
+        {% endif %}
 
         <header class="page-header">
             <p class="profile-label">TandeMotion / Reflections</p>
-            <h1 class="page-title">{{ page_title }}</h1>
-            <p class="page-description">{{ page_description }}</p>
+            <h1 class="page-title">{{ page_title|default:"My Reflections" }}</h1>
+            <p class="page-description">{{ page_description|default:"All your training reflections in one place." }}</p>
         </header>
 
-        <div class="list-actions">
-            <a href="{% url 'reflection-create' training.pk %}"
-               class="button button-primary">
-                + Add a Reflection
-            </a>
-        </div>
+        {% if training %}
+            <div class="list-actions">
+                <a href="{% url 'reflection-add' training.pk %}"
+                   class="button button-primary">
+                    + Add a Reflection
+                </a>
+            </div>
+        {% endif %}
 
         {% if reviews %}
             <div class="card-grid">
                 {% for review in reviews %}
                     <article class="content-card">
-                        <h2>{{ review }}</h2>
+                        <h2>{{ review.title }}</h2>
+                        <p>{{ review.event_title }}</p>
+                        <p>{{ review.created_at|date:"F j, Y" }}</p>
 
-                        <a href="{% url 'reflection-detail' review.training.pk review.pk %}"
-                           class="button button-primary">
-                            View Reflection
-                        </a>
+                        {% if review.training %}
+                            <a href="{% url 'reflection-detail' review.training.pk review.pk %}"
+                               class="button button-primary">
+                                View Reflection
+                            </a>
+                        {% endif %}
                     </article>
                 {% endfor %}
             </div>
         {% else %}
             <div class="content-panel">
                 <h2>No reflections yet</h2>
-                <p>No reflections have been added for this training.</p>
+                <p>You haven't written any reflections yet.</p>
             </div>
         {% endif %}
 

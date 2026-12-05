@@ -1,0 +1,176 @@
+{% extends "shared/base.html" %}
+
+{% block title %}{{ competition.name }} | Athlete Dashboard{% endblock %}
+
+{% block content %}
+<section class="athlete-workspace">
+
+    {% include "profiles/partials/_athlete_sidebar.html" %}
+
+    <div class="workspace-content training-detail-page">
+
+        <header class="training-detail-header">
+            <div>
+                <p class="profile-label">Athlete Dashboard / Competitions</p>
+                <h1>{{ competition.name }}</h1>
+                <p class="page-description">
+                    View your competition details, assigned coaches and participating athletes.
+                </p>
+            </div>
+
+            <span class="training-status pending">
+                {% if competition.date < today %}
+                    Past competition
+                {% else %}
+                    Upcoming competition
+                {% endif %}
+            </span>
+        </header>
+
+        <!-- Competition overview -->
+        <section class="training-overview-card">
+            <div class="training-card-heading">
+                <div>
+                    <span class="training-card-label">COMPETITION INFORMATION</span>
+                    <h2>Competition Overview</h2>
+                </div>
+                <span class="training-card-icon">▤</span>
+            </div>
+
+            <div class="training-info-grid">
+                <div class="training-info-item">
+                    <span>Date</span>
+                    <strong>{{ competition.date|date:"F j, Y" }}</strong>
+                </div>
+
+                <div class="training-info-item">
+                    <span>Sport</span>
+                    <strong>{{ competition.sport }}</strong>
+                </div>
+
+                <div class="training-info-item">
+                    <span>Category</span>
+                    <strong>{{ competition.category }}</strong>
+                </div>
+
+                <div class="training-info-item">
+                    <span>Location</span>
+                    <strong>{{ competition.location|default:"Not specified" }}</strong>
+                </div>
+            </div>
+
+            <div class="training-description">
+                <span>Description</span>
+                <p>{{ competition.description|default:"No description provided." }}</p>
+            </div>
+        </section>
+
+        <!-- Assigned coaches -->
+        <section class="training-people-card">
+            <div class="training-card-heading">
+                <div>
+                    <span class="training-card-label">YOUR TEAM</span>
+                    <h2>Assigned Coaches</h2>
+                </div>
+                <span class="training-count">
+                    {{ competition.coaches.all|length }}
+                </span>
+            </div>
+
+            <div class="training-people-list">
+                {% for coach in competition.coaches.all %}
+                    <div class="training-person">
+                        <div class="training-person-avatar">
+                            {{ coach.first_name|first|upper }}
+                        </div>
+                        <div>
+                            <strong>{{ coach.first_name }} {{ coach.last_name }}</strong>
+                            <span>Coach</span>
+                        </div>
+                    </div>
+                {% empty %}
+                    <p class="training-empty">No coaches assigned yet.</p>
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- Assigned athletes -->
+        <section class="training-people-card">
+            <div class="training-card-heading">
+                <div>
+                    <span class="training-card-label">TEAM</span>
+                    <h2>Participating Athletes</h2>
+                </div>
+                <span class="training-count">
+                    {{ competition.athletes.all|length }}
+                </span>
+            </div>
+
+            <div class="training-people-list">
+                {% for athlete in competition.athletes.all %}
+                    <a href="{% url 'athlete-details' athlete.pk %}"
+                       class="training-person training-person-link">
+                        <div class="training-person-avatar athlete-avatar">
+                            {{ athlete.first_name|first|upper }}
+                        </div>
+                        <div>
+                            <strong>{{ athlete.first_name }} {{ athlete.last_name }}</strong>
+                            <span>View athlete profile →</span>
+                        </div>
+                    </a>
+                {% empty %}
+                    <p class="training-empty">No athletes assigned yet.</p>
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- Competition reflection -->
+        <section class="training-management-card">
+            <div class="training-card-heading">
+                <div>
+                    <span class="training-card-label">YOUR DEVELOPMENT</span>
+                    <h2>Competition Reflection</h2>
+                </div>
+                <span class="training-card-icon">✎</span>
+            </div>
+
+            {% if reflection %}
+                <p>You have already reflected on this competition.</p>
+
+                <div class="training-reflection-actions">
+                    <a href="{% url 'competition-reflection-detail' competition.pk reflection.pk %}"
+                       class="reflection-action-primary">
+                        View Reflection
+                    </a>
+
+                    <a href="{% url 'competition-reflection-edit' competition.pk reflection.pk %}"
+                       class="reflection-action-secondary">
+                        Edit reflection
+                    </a>
+                </div>
+            {% else %}
+                <p>
+                    Take a moment to reflect on your competition experience,
+                    what you learned and what you want to improve.
+                </p>
+
+                <div class="training-reflection-actions">
+                    <a href="{% url 'competition-reflection-add' competition.pk %}"
+                       class="reflection-action-primary">
+                        Write a Reflection
+                    </a>
+                </div>
+            {% endif %}
+
+            <a href="{% url 'my-reflection-list' %}" class="reflection-history-link">
+                View all my reflections →
+            </a>
+        </section>
+
+        <a href="{% url 'athlete-dashboard-competitions' %}" class="back-link">
+            ← Back to My Competitions
+        </a>
+
+    </div>
+</section>
+{% endblock %}

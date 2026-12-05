@@ -20,6 +20,7 @@ class Training(models.Model):
     athletes = models.ManyToManyField(
         AthleteProfile,
     )
+    is_completed = models.BooleanField(default=False)
     def __str__(self):
         return f'{self.title}'
     class Meta:
@@ -29,3 +30,16 @@ class TrainingType(models.Model):
     title = models.CharField(max_length=100, unique=True)
     def __str__(self):
         return self.title
+
+class TrainingAttendance(models.Model):
+    training = models.ForeignKey(
+        Training,
+        on_delete=models.CASCADE,
+    )
+    athlete = models.ForeignKey(
+        AthleteProfile,
+        on_delete=models.CASCADE,
+    )
+    attended = models.BooleanField(default=False)
+    class Meta:
+        unique_together = ('training', 'athlete')

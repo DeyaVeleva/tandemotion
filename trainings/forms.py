@@ -2,7 +2,7 @@ from django.utils import timezone
 
 from django import forms
 
-from trainings.models import Training, TrainingType
+from trainings.models import Training, TrainingType, TrainingAttendance
 
 
 class TrainingForm(forms.ModelForm):
@@ -89,3 +89,8 @@ class TrainingTypeForm(forms.ModelForm):
                 'unique': 'This training type already exists.',
             }
         }
+
+class TrainingAttendanceForm(forms.ModelForm):
+    class Meta:
+        model = TrainingAttendance
+        fields = ['attended']

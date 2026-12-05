@@ -334,3 +334,407 @@
         flex-direction: column;
     }
 }
+
+/* =====================================
+   COACH TRAINING DETAILS PAGE
+===================================== */
+
+.training-detail-page {
+    max-width: 1250px;
+}
+
+/* Page header */
+
+.training-detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+    margin-bottom: 30px;
+}
+
+.training-detail-header h1 {
+    margin: 8px 0 10px;
+    color: #011F5B;
+    font-size: 32px;
+    font-weight: 750;
+}
+
+.training-detail-header .page-description {
+    margin: 0;
+    color: #718096;
+    font-size: 15px;
+}
+
+/* Shared card heading */
+
+.training-card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.training-card-heading h2 {
+    margin: 6px 0 0;
+    color: #011F5B;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.training-card-label {
+    color: #8292A8;
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 1.2px;
+}
+
+/* Overview card */
+
+.training-overview-card,
+.training-people-card,
+.training-management-card {
+    padding: 30px;
+    margin-bottom: 25px;
+    background: #FFFFFF;
+    border: 1px solid #E7ECF3;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(1, 31, 91, 0.045);
+}
+
+.training-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
+    background: #EDF3FB;
+    color: #2B4476;
+    font-size: 23px;
+}
+
+.training-info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.training-info-item {
+    padding: 17px;
+    background: #F7F9FC;
+    border: 1px solid #EDF0F5;
+    border-radius: 10px;
+}
+
+.training-info-item span,
+.training-description span {
+    display: block;
+    margin-bottom: 8px;
+    color: #8290A3;
+    font-size: 12px;
+    font-weight: 650;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.training-info-item strong {
+    color: #263B5C;
+    font-size: 15px;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+.training-description {
+    margin-top: 22px;
+    padding-top: 20px;
+    border-top: 1px solid #E9EDF3;
+}
+
+.training-description p {
+    margin: 0;
+    color: #58677A;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* Coaches and athletes */
+
+.training-people-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.training-count {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    height: 34px;
+    padding: 0 9px;
+    border-radius: 10px;
+    background: #EDF3FB;
+    color: #2B4476;
+    font-size: 14px;
+    font-weight: 750;
+}
+
+.training-people-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.training-person {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px;
+    border: 1px solid #EDF0F5;
+    border-radius: 11px;
+    background: #FAFBFD;
+}
+
+.training-person-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #E5ECF8;
+    color: #2B4476;
+    font-size: 16px;
+    font-weight: 750;
+}
+
+.athlete-avatar {
+    background: #E6F1EE;
+    color: #367563;
+}
+
+.training-person strong {
+    display: block;
+    color: #263B5C;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.training-person span {
+    display: block;
+    margin-top: 4px;
+    color: #8491A3;
+    font-size: 12px;
+}
+
+.training-person-link {
+    color: inherit;
+    text-decoration: none;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.training-person-link:hover {
+    background: #F0F5FC;
+    border-color: #C9D8ED;
+}
+
+.training-empty {
+    padding: 15px;
+    color: #8491A3;
+    font-size: 14px;
+}
+
+/* Attendance management */
+
+.training-management-card > p {
+    margin: 0 0 20px;
+    color: #718096;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.training-management-placeholder {
+    padding: 22px;
+    border: 1px dashed #C9D5E5;
+    border-radius: 11px;
+    background: #F8FAFD;
+    color: #8290A3;
+    font-size: 14px;
+    text-align: center;
+}
+
+/* Completion card */
+
+.training-completion-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 26px 30px;
+    margin-bottom: 25px;
+    border: 1px solid #DCE5F1;
+    border-radius: 15px;
+    background: #F4F7FC;
+}
+
+.training-completion-card h2 {
+    margin: 7px 0;
+    color: #011F5B;
+    font-size: 20px;
+}
+
+.training-completion-card p {
+    margin: 0;
+    color: #718096;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Status labels */
+
+.training-status {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    padding: 8px 14px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.training-status.completed {
+    background: #E4F3E9;
+    color: #267044;
+}
+
+.training-status.pending {
+    background: #FFF2D9;
+    color: #8A641B;
+}
+
+/* Back navigation */
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 3px 0 15px;
+    padding: 12px 18px;
+    border: 1px solid #DCE4EF;
+    border-radius: 9px;
+    background: #FFFFFF;
+    color: #2B4476;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.back-link:hover {
+    background: #2B4476;
+    border-color: #2B4476;
+    color: #FFFFFF;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+    .training-info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .training-people-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .training-detail-header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .training-detail-header h1 {
+        font-size: 26px;
+    }
+
+    .training-overview-card,
+    .training-people-card,
+    .training-management-card {
+        padding: 21px 17px;
+    }
+
+    .training-info-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .training-completion-card {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 22px;
+    }
+
+    .training-card-heading h2 {
+        font-size: 19px;
+    }
+}
+.training-management-card input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    accent-color: #2B4476;
+    cursor: pointer;
+}
+.training-reflection-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 22px;
+}
+
+.reflection-action-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 24px;
+    background: #2B4476;
+    color: #FEFEFA;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.reflection-action-primary:hover {
+    background: #1d345f;
+    color: #FEFEFA;
+    transform: translateY(-2px);
+}
+
+.reflection-action-secondary {
+    color: #2B4476;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 10px 4px;
+}
+
+.reflection-action-secondary:hover {
+    color: #011F5B;
+    text-decoration: underline;
+}
+
+.reflection-history-link {
+    display: inline-block;
+    margin-top: 22px;
+    color: #657786;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.reflection-history-link:hover {
+    color: #2B4476;
+}

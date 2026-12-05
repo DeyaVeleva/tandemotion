@@ -3,7 +3,8 @@ from django.urls import path, include
 from profiles.views import home_page_view, AthleteProfileDetailView, CoachProfileDetailView, AthleteProfileListView, \
     CoachProfileListView, AthleteProfileCreateView, CoachProfileCreateView, AthleteProfileUpdateView, \
     CoachProfileUpdateView, AthleteProfileDeleteView, CoachProfileDeleteView, register_view, complete_profile_view, \
-    add_role_view, AthleteDashboardView, CoachDashboardView, AthleteTrainingsView, CoachTrainingsView
+    add_role_view, AthleteDashboardView, CoachDashboardView, AthleteTrainingsView, CoachTrainingsView, \
+    AthleteTrainingDetailView, CoachTrainingDetailView, AthleteCompetitionsView, AthleteCompetitionDetailView
 from django.contrib.auth import views as auth_views
 
 urlpatterns = [
@@ -20,8 +21,15 @@ urlpatterns = [
         path('coach/', CoachDashboardView.as_view(), name='coach-profile-dashboard'),
         path('trainings/', include([
             path('athlete/', AthleteTrainingsView.as_view(), name='athlete-dashboard-trainings'),
+            path('athlete/<int:pk>/', AthleteTrainingDetailView.as_view(), name='athlete-training-details'),
             path('coach/', CoachTrainingsView.as_view(), name='coach-dashboard-trainings'),
-        ]))
+            path('coach/<int:pk>/', CoachTrainingDetailView.as_view(), name='coach-training-details'),
+        ])),
+        path('competitions/', include([
+            path('athlete/', AthleteCompetitionsView.as_view(), name='athlete-dashboard-competitions'),
+            path('athlete/<int:pk>/', AthleteCompetitionDetailView.as_view(), name='athlete-competition-details'),
+
+        ])),
     ])),
     path('athletes/', include([
         path('', AthleteProfileListView.as_view(), name = 'athletes-list' ),

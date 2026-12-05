@@ -1,0 +1,214 @@
+
+{% extends "shared/base.html" %}
+
+{% block title %}{{ training.title }} | Coach Dashboard{% endblock %}
+
+{% block content %}
+<section class="athlete-workspace">
+
+    {% include "profiles/partials/_coach_sidebar.html" %}
+
+    <div class="workspace-content training-detail-page">
+
+        <header class="training-detail-header">
+            <div>
+                <p class="profile-label">Coach Dashboard / Trainings</p>
+                <h1>{{ training.title }}</h1>
+                <p class="page-description">
+                    Manage your training session, athletes and attendance.
+                </p>
+            </div>
+
+            {% if training.is_completed %}
+                <span class="training-status completed">Completed</span>
+            {% else %}
+                <span class="training-status pending">Upcoming / In progress</span>
+            {% endif %}
+        </header>
+
+        <!-- Training overview -->
+        <section class="training-overview-card">
+            <div class="training-card-heading">
+                <div>
+                    <span class="training-card-label">SESSION INFORMATION</span>
+                    <h2>Training Overview</h2>
+                </div>
+                <span class="training-card-icon">▤</span>
+            </div>
+
+            <div class="training-info-grid">
+                <div class="training-info-item">
+                    <span>Date</span>
+                    <strong>{{ training.start|date:"F j, Y" }}</strong>
+                </div>
+
+                <div class="training-info-item">
+                    <span>Start time</span>
+                    <strong>{{ training.start|time:"H:i" }}</strong>
+                </div>
+
+                <div class="training-info-item">
+                    <span>Finish time</span>
+                    <strong>{{ training.finish|time:"H:i" }}</strong>
+                </div>
+
+                <div class="training-info-item">
+                    <span>Location</span>
+                    <strong>{{ training.location|default:"Not specified" }}</strong>
+                </div>
+
+                <div class="training-info-item">
+                    <span>Training type</span>
+                    <strong>{{ training.types }}</strong>
+                </div>
+            </div>
+
+            <div class="training-description">
+                <span>Description</span>
+                <p>{{ training.description|default:"No description provided." }}</p>
+            </div>
+        </section>
+
+        <!-- Assigned people -->
+        <div class="training-people-grid">
+
+            <section class="training-people-card">
+                <div class="training-card-heading">
+                    <div>
+                        <span class="training-card-label">TEAM</span>
+                        <h2>Assigned Coaches</h2>
+                    </div>
+                    <span class="training-count">
+                        {{ training.coaches.all|length }}
+                    </span>
+                </div>
+
+                <div class="training-people-list">
+                    {% for coach in training.coaches.all %}
+                        <div class="training-person">
+                            <div class="training-person-avatar">
+                                {{ coach.first_name|first|upper }}
+                            </div>
+                            <div>
+                                <strong>{{ coach.first_name }} {{ coach.last_name }}</strong>
+                                <span>Coach</span>
+                            </div>
+                        </div>
+                    {% empty %}
+                        <p class="training-empty">No coaches assigned yet.</p>
+                    {% endfor %}
+                </div>
+            </section>
+
+            <section class="training-people-card">
+                <div class="training-card-heading">
+                    <div>
+                        <span class="training-card-label">PARTICIPANTS</span>
+                        <h2>Assigned Athletes</h2>
+                    </div>
+                    <span class="training-count">
+                        {{ training.athletes.all|length }}
+                    </span>
+                </div>
+
+                <div class="training-people-list">
+                    {% for athlete in training.athletes.all %}
+                        <a href="{% url 'athlete-details' athlete.pk %}"
+                           class="training-person training-person-link">
+                            <div class="training-person-avatar athlete-avatar">
+                                {{ athlete.first_name|first|upper }}
+                            </div>
+                            <div>
+                                <strong>{{ athlete.first_name }} {{ athlete.last_name }}</strong>
+                                <span>View athlete profile →</span>
+                            </div>
+                        </a>
+                    {% empty %}
+                        <p class="training-empty">No athletes assigned yet.</p>
+                    {% endfor %}
+                </div>
+            </section>
+
+        </div>
+
+        
+        <!-- Attendance -->
+        <section class="training-management-card">
+            <div class="training-card-heading">
+                <div>
+                    <span class="training-card-label">PARTICIPATION</span>
+                    <h2>Attendance Management</h2>
+                </div>
+                <span class="training-card-icon">✓</span>
+            </div>
+        
+            <p>Check the athletes who attended this training session.</p>
+        
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="attendance">
+        
+                <div class="training-people-list">
+                    {% for item in attendance_data %}
+                        <label class="training-person">
+                            <div class="training-person-avatar athlete-avatar">
+                                {{ item.athlete.first_name|first|upper }}
+                            </div>
+                        
+                            <div>
+                                <strong>{{ item.athlete.first_name }} {{ item.athlete.last_name }}</strong>
+                                <span>Mark as attended</span>
+                            </div>
+                        
+                            <input
+                                type="checkbox"
+                                name="athletes"
+                                value="{{ item.athlete.pk }}"
+                                {% if item.attendance and item.attendance.attended %}checked{% endif %}
+                            >
+                        </label>
+                    {% empty %}
+                        <p class="training-empty">No athletes assigned yet.</p>
+                    {% endfor %}
+                </div>
+        
+                <button type="submit" class="button button-secondary ">
+                    Save Attendance
+                </button>
+            </form>
+        </section>
+
+
+        
+        <!-- Completion -->
+        <section class="training-completion-card">
+            <div>
+                <span class="training-card-label">SESSION PROGRESS</span>
+                <h2>Training Completion</h2>
+        
+                {% if training.is_completed %}
+                    <p>This training session has been completed.</p>
+                    <span class="training-status completed">Completed</span>
+                {% else %}
+                    <p>Once the training session is finished, you can mark it as completed.</p>
+        
+                    <form method="post">
+                        {% csrf_token %}
+                        <input type="hidden" name="action" value="complete">
+        
+                        <button type="submit" class="btn-primary">
+                            Mark as Completed
+                        </button>
+                    </form>
+                {% endif %}
+            </div>
+        </section>
+
+
+        <a href="{% url 'coach-dashboard-trainings' %}" class="back-link">
+            ← Back to My Trainings
+        </a>
+
+    </div>
+</section>
+{% endblock %}

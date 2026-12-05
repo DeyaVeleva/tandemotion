@@ -21,7 +21,7 @@
         {% if trainings %}
             <div class="training-list">
                 {% for training in trainings %}
-                    <a href="{% url 'training-detail' training.pk %}"
+                    <a href="{% url 'coach-training-details' training.pk %}"
                        class="training-list-item">
 
                         <div class="training-list-info">
