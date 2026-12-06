@@ -6,7 +6,7 @@ from profiles.views import home_page_view, AthleteProfileDetailView, CoachProfil
     add_role_view, AthleteDashboardView, CoachDashboardView, AthleteTrainingsView, CoachTrainingsView, \
     AthleteTrainingDetailView, CoachTrainingDetailView, AthleteCompetitionsView, AthleteCompetitionDetailView, \
     CoachCompetitionsView, CoachCompetitionDetailView, AthleteCoachesView, CoachAthletesView, CoachAddAthletesView, \
-    CoachRemoveAthletesView
+    CoachRemoveAthletesView, CoachAssignmentsView, CoachCompetitionsCreateView
 from django.contrib.auth import views as auth_views
 
 urlpatterns = [
@@ -36,8 +36,12 @@ urlpatterns = [
             path('athlete/<int:pk>/', AthleteCompetitionDetailView.as_view(), name='athlete-competition-details'),
             path('coach/', CoachCompetitionsView.as_view(), name='coach-dashboard-competitions'),
             path('coach/<int:pk>', CoachCompetitionDetailView.as_view(), name='coach-competition-details'),
+            path('coach/create', CoachCompetitionsCreateView.as_view(), name='coach-competition-create'),
 
         ])),
+        path('assignments/', include([
+            path('coach/', CoachAssignmentsView.as_view(), name='coach-dashboard-assignments'),
+        ]))
     ])),
     path('athletes/', include([
         path('', AthleteProfileListView.as_view(), name = 'athletes-list' ),

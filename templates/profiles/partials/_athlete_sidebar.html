@@ -1,45 +1,45 @@
- <!-- ATHLETE SIDEBAR -->
-    <aside class="workspace-sidebar">
+<!-- ATHLETE SIDEBAR -->
+<aside class="workspace-sidebar">
 
-        <p class="workspace-menu-label">ATHLETE MENU</p>
+    <p class="sidebar-label">ATHLETE MENU</p>
 
-        <nav class="workspace-menu">
+    <nav class="sidebar-menu">
 
-            <a href="{% url 'athlete-profile-dashboard' %}"
-               class="workspace-link {% if request.resolver_match.url_name == 'athlete-profile-dashboard' %}active{% endif %}">
-                My Profile
-            </a>
+        <a href="{% url 'athlete-profile-dashboard' %}"
+           class="sidebar-link {% if request.resolver_match.url_name == 'athlete-profile-dashboard' %}active{% endif %}">
+            My Profile
+        </a>
 
-            <a href="{% url 'athlete-dashboard-trainings' %}"
-               class="workspace-link {% if request.resolver_match.url_name == 'athlete-dashboard-trainings' %}active{% endif %}">
-                My Trainings
-            </a>
+        <a href="{% url 'athlete-dashboard-trainings' %}"
+           class="sidebar-link {% if request.resolver_match.url_name == 'athlete-dashboard-trainings' %}active{% endif %}">
+            My Trainings
+        </a>
 
-            <a href="{% url 'athlete-dashboard-competitions' %}"
-               class="workspace-link {% if request.resolver_match.url_name == 'athlete-dashboard-competitions' %}active{% endif %}">
-                My Competitions
-            </a>
+        <a href="{% url 'athlete-dashboard-competitions' %}"
+           class="sidebar-link {% if request.resolver_match.url_name == 'athlete-dashboard-competitions' %}active{% endif %}">
+            My Competitions
+        </a>
 
-            <a href="#"
-               class="workspace-link">
-                My Assignments
-            </a>
+        <a href="#"
+           class="sidebar-link">
+            My Assignments
+        </a>
 
-            <a href="{% url 'my-reflection-list' %}"
-               class="workspace-link {% if request.resolver_match.url_name == 'my-reflection-list' %}active{% endif %}">
-                My Reflections
-            </a>
+        <a href="{% url 'my-reflection-list' %}"
+           class="sidebar-link {% if request.resolver_match.url_name == 'my-reflection-list' %}active{% endif %}">
+            My Reflections
+        </a>
 
-            <a href="#"
-               class="workspace-link">
-                Coach Feedback
-            </a>
+        <a href="#"
+           class="sidebar-link">
+            Coach Feedback
+        </a>
 
-            <a href="{% url 'athlete-coaches-dashboard' %}"
-               class="workspace-link {% if request.resolver_match.url_name == 'athlete-coaches-dashboard' %}active{% endif %}">
-                My Coaches
-            </a>
+        <a href="{% url 'athlete-coaches-dashboard' %}"
+           class="sidebar-link {% if request.resolver_match.url_name == 'athlete-coaches-dashboard' %}active{% endif %}">
+            My Coaches
+        </a>
 
-        </nav>
+    </nav>
 
-    </aside>
+</aside>

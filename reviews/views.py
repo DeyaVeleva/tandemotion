@@ -26,7 +26,7 @@ class AthleteReflectionListView(LoginRequiredMixin,ListView):
 
 class MyReflectionsListView(LoginRequiredMixin, ListView):
     model = AthleteReflection
-    template_name = 'profiles/athlete_reflections.html'
+    template_name = 'profiles/dashboards/athlete/athlete_reflections.html'
     context_object_name = 'reflections'
     def get_queryset(self):
         return AthleteReflection.objects.filter(author = self.request.user.athlete_profile).order_by('-created_at')

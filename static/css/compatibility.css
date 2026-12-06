@@ -1,0 +1,318 @@
+
+/* ========================================
+   TANDEMOTION — TEMPLATE COMPATIBILITY
+======================================== */
+
+/*
+   Temporary styles for existing template class names.
+   Remove individual rules after the corresponding
+   templates have been updated to use shared components.
+*/
+
+/* ========================================
+   FORM TEMPLATE ALIASES
+======================================== */
+
+.form-layout {
+    width: min(100% - 32px, 720px);
+    margin: 40px auto;
+}
+
+.form-panel {
+    padding: 32px;
+    border-radius: 16px;
+    background: var(--color-surface);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
+}
+
+.form-heading {
+    margin-bottom: 12px;
+}
+
+.form-fields p {
+    margin: 0 0 22px;
+    min-width: 0;
+}
+
+.form-fields label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--color-text);
+    font-weight: 600;
+}
+
+.form-fields input:not([type="checkbox"]):not([type="radio"]),
+.form-fields select,
+.form-fields textarea {
+    display: block;
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: var(--color-surface);
+    color: var(--color-text);
+    font: inherit;
+}
+
+.form-fields textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.form-fields input:focus-visible,
+.form-fields select:focus-visible,
+.form-fields textarea:focus-visible {
+    outline: none;
+    border-color: var(--color-sidebar);
+    box-shadow: 0 0 0 3px rgba(43, 68, 118, 0.14);
+}
+
+/* ========================================
+   CONFIRMATION TEMPLATE ALIASES
+======================================== */
+
+.confirmation-layout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 70vh;
+    padding: 50px 5%;
+    background: var(--color-surface-muted);
+}
+
+.confirmation-panel {
+    width: 100%;
+    max-width: 520px;
+    padding: 40px;
+    border-radius: 16px;
+    background: var(--color-surface);
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+.confirmation-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: #FDECEC;
+    color: var(--color-danger);
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.confirmation-title {
+    margin: 0 0 16px;
+    color: var(--color-text);
+    font-size: 28px;
+}
+
+.confirmation-message {
+    color: var(--color-text-muted);
+    font-size: 17px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.confirmation-warning {
+    margin-bottom: 28px;
+    color: var(--color-danger);
+    font-size: 14px;
+}
+
+.confirmation-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.confirmation-actions .button-primary {
+    background: var(--color-danger);
+    color: var(--color-white);
+}
+
+.confirmation-actions .button-secondary {
+    border-color: var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-text);
+}
+
+/* ========================================
+   LEGACY DASHBOARD TEMPLATE ALIASES
+======================================== */
+
+.workspace {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    min-height: 75vh;
+    background: var(--color-surface-muted);
+}
+
+.profile-card {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 28px;
+    margin-bottom: 28px;
+    border-radius: 14px;
+    background: var(--color-surface);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+}
+
+.profile-card-content {
+    min-width: 0;
+}
+
+.profile-card-content h2 {
+    margin: 0 0 8px;
+    color: var(--color-navy);
+    font-size: 25px;
+}
+
+.profile-card-content p {
+    color: var(--color-text-muted);
+}
+
+.activity-card {
+    padding: 20px;
+    border-left: 3px solid var(--color-gold);
+    border-radius: 9px;
+    background: var(--color-surface-muted);
+    text-decoration: none;
+    transition: transform 0.2s ease;
+}
+
+.activity-card:hover {
+    transform: translateY(-3px);
+}
+
+.activity-card span {
+    color: var(--color-navy);
+    font-weight: 800;
+}
+
+.activity-card p {
+    color: var(--color-text-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.detail-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.detail-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
+    background: var(--color-active);
+    color: var(--color-sidebar);
+    font-size: 23px;
+}
+
+.detail-description {
+    padding-top: 20px;
+    margin-top: 22px;
+    border-top: 1px solid var(--color-border);
+}
+
+.detail-description p {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.person--boxed {
+    padding: 13px;
+    border: 1px solid var(--color-border);
+    border-radius: 11px;
+    background: var(--color-surface-muted);
+}
+
+.person strong {
+    display: block;
+    color: var(--color-navy);
+    font-size: 14px;
+}
+
+.person span {
+    display: block;
+    margin-top: 4px;
+    color: var(--color-text-muted);
+    font-size: 12px;
+}
+
+.person-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.person-link:hover {
+    background: var(--color-active);
+}
+
+.placeholder {
+    padding: 22px;
+    border: 1px dashed var(--color-border);
+    border-radius: 11px;
+    background: var(--color-surface-muted);
+    color: var(--color-text-muted);
+    font-size: 14px;
+    text-align: center;
+}
+
+/* ========================================
+   RESPONSIVE COMPATIBILITY
+======================================== */
+
+@media (max-width: 900px) {
+    .workspace {
+        grid-template-columns: 210px minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .form-layout {
+        width: calc(100% - 24px);
+        margin: 24px auto;
+    }
+
+    .form-panel {
+        padding: 22px 18px;
+    }
+
+    .workspace {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .profile-card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .confirmation-panel {
+        padding: 28px 20px;
+    }
+
+    .confirmation-actions {
+        flex-direction: column;
+    }
+
+    .confirmation-actions .button {
+        width: 100%;
+    }
+}

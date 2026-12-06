@@ -1,0 +1,41 @@
+{% extends "shared/base.html" %}
+
+{% block title %}{{ page_title }} | TandeMotion{% endblock %}
+
+{% block content %}
+<section class="page-layout">
+    <div class="content-container">
+
+        {% if is_coach %}
+            <a href="{% url 'coaches-list' %}" class="profile-back">
+                &larr; Back to Coaches
+            </a>
+        {% else %}
+            <a href="{% url 'athletes-list' %}" class="profile-back">
+                &larr; Back to Athletes
+            </a>
+        {% endif %}
+
+        <div class="form-layout">
+            <div class="form-panel">
+
+                <header>
+                    <p class="profile-label">TandeMotion / Forms</p>
+
+                    <h1 class="form-heading">{{ page_title }}</h1>
+
+                    <p class="form-description">
+                        Enter the information below.
+                    </p>
+                </header>
+
+                <form method="post" enctype="multipart/form-data">
+                    {% include "shared/_form.html" %}
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+{% endblock %}

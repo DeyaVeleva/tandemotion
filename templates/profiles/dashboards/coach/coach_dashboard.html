@@ -1,45 +1,44 @@
-
 {% extends "shared/base.html" %}
 {% load static %}
 
 {% block title %}My Profile | TandeMotion{% endblock %}
 
 {% block content %}
-<section class="athlete-workspace">
+<section class="workspace-layout">
 
     {% include 'profiles/partials/_coach_sidebar.html' %}
 
     <!-- MAIN CONTENT -->
-    <div class="workspace-content">
+    <div class="workspace-main">
 
         <header class="workspace-header">
 
-            <p class="profile-label">Coach Dashboard</p>
+            <p class="eyebrow">Coach Dashboard</p>
 
             <h1>My Profile</h1>
 
         </header>
 
         <!-- COACH PROFILE -->
-        <section class="workspace-profile-card">
+        <section class="content-card--workspace">
 
             {% if coach.profile_pic %}
 
                 <img
                     src="{{ coach.profile_pic.url }}"
                     alt="Coach profile picture"
-                    class="workspace-avatar"
+                    class="summary-avatar"
                 >
 
             {% else %}
 
-                <div class="workspace-avatar-placeholder">
+                <div class="summary-avatar-placeholder">
                     {{ coach.first_name|first|upper }}
                 </div>
 
             {% endif %}
 
-            <div class="workspace-profile-heading">
+            <div class="summary-content">
 
                 <h2>
                     {{ coach.first_name }} {{ coach.last_name }}
@@ -53,7 +52,7 @@
                 </p>
 
                 <a href="{% url 'coach-edit' coach.pk %}"
-                   class="workspace-edit-link">
+                   class="action-link-primary">
                     Edit Profile
                 </a>
 
@@ -62,30 +61,30 @@
         </section>
 
         <!-- PERSONAL INFORMATION -->
-        <section class="workspace-section">
+        <section class="content-section">
 
             <h2>Personal Information</h2>
 
-            <div class="workspace-info-grid">
+            <div class="info-grid">
 
-                <div class="workspace-info-item">
+                <div class="info-item--boxed">
                     <span>Email</span>
                     <p>{{ coach.email }}</p>
                 </div>
 
-                <div class="workspace-info-item">
+                <div class="info-item--boxed">
                     <span>Sport</span>
                     <p>{{ coach.sport|default:"Not specified" }}</p>
                 </div>
 
-                <div class="workspace-info-item">
+                <div class="info-item--boxed">
                     <span>Professional Title</span>
                     <p>
                         {{ coach.professional_title|default:"Not specified" }}
                     </p>
                 </div>
 
-                <div class="workspace-info-item">
+                <div class="info-item--boxed">
                     <span>Experience</span>
                     <p>
                         {{ coach.years_of_experience|default:"Not specified" }}

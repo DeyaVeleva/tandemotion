@@ -1,30 +1,35 @@
-
 {% extends "shared/base.html" %}
 
 {% block title %}My Trainings | TandeMotion{% endblock %}
 
 {% block content %}
-<section class="athlete-workspace">
+<section class="workspace-layout">
 
     {% include "profiles/partials/_coach_sidebar.html" %}
 
-    <div class="workspace-content">
+    <div class="workspace-main">
 
-        <header class="workspace-header">
-            <p class="profile-label">Coach Dashboard</p>
-            <h1>My Trainings</h1>
-            <p class="page-description">
-                View the training sessions you are assigned to.
-            </p>
+        <header class="page-header">
+            <div>
+                <p class="eyebrow">Coach Dashboard</p>
+                <h1>My Trainings</h1>
+                <p class="page-description">
+                    View the training sessions you are assigned to.
+                </p>
+            </div>
+
+            <a href="#" class="button button-secondary">
+                + Add Training
+            </a>
         </header>
 
         {% if trainings %}
-            <div class="training-list">
+            <div class="content-list">
                 {% for training in trainings %}
                     <a href="{% url 'coach-training-details' training.pk %}"
-                       class="training-list-item">
+                       class="content-list-item content-list-item--interactive">
 
-                        <div class="training-list-info">
+                        <div>
                             <h2>{{ training.title }}</h2>
 
                             <p>
@@ -37,7 +42,7 @@
                             </p>
                         </div>
 
-                        <span class="training-list-arrow">
+                        <span class="list-arrow">
                             View details →
                         </span>
 

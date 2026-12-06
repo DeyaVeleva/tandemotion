@@ -1,5 +1,5 @@
-
 {% extends "shared/base.html" %}
+
 {% block title %}{{ page_title }} | TandeMotion{% endblock %}
 
 {% block content %}
@@ -7,15 +7,18 @@
     <div class="content-container">
 
         <header class="page-header">
-            <p class="profile-label">TandeMotion / Community</p>
+            <p class="eyebrow">TandeMotion / Community</p>
 
             <h1 class="page-title">{{ page_title }}</h1>
 
-            <p class="page-description">{{ page_description }}</p>
+            <p class="page-description">
+                {{ page_description }}
+            </p>
         </header>
 
         {% if profiles %}
             <div class="card-grid">
+
                 {% for profile in profiles %}
                     <article class="content-card">
 
@@ -23,10 +26,10 @@
                             <img
                                 src="{{ profile.profile_pic.url }}"
                                 alt="{{ profile.first_name }} {{ profile.last_name }}"
-                                class="profile-image"
+                                class="media-image"
                             >
                         {% else %}
-                            <div class="profile-placeholder">
+                            <div class="media-placeholder" aria-hidden="true">
                                 {{ profile.first_name|first }}{{ profile.last_name|first }}
                             </div>
                         {% endif %}
@@ -56,8 +59,8 @@
 
                     </article>
                 {% endfor %}
-            </div>
 
+            </div>
         {% else %}
             <div class="content-panel">
                 <p>No profiles are available yet.</p>

@@ -3,22 +3,22 @@
 {% block title %}{{ competition.name }} | Coach Dashboard{% endblock %}
 
 {% block content %}
-<section class="athlete-workspace">
+<section class="workspace-layout">
 
     {% include "profiles/partials/_coach_sidebar.html" %}
 
-    <div class="workspace-content training-detail-page">
+    <div class="workspace-main dashboard-detail-page">
 
-        <header class="training-detail-header">
+        <header class="page-header dashboard-detail-header">
             <div>
-                <p class="profile-label">Coach Dashboard / Competitions</p>
+                <p class="eyebrow">Coach Dashboard / Competitions</p>
                 <h1>{{ competition.name }}</h1>
                 <p class="page-description">
                     View competition details, participating athletes and their reflections.
                 </p>
             </div>
 
-            <span class="training-status pending">
+            <span class="status status--pending">
                 {% if competition.date < today %}
                     Past competition
                 {% else %}
@@ -28,59 +28,59 @@
         </header>
 
         <!-- Competition overview -->
-        <section class="training-overview-card">
-            <div class="training-card-heading">
+        <section class="content-panel dashboard-detail-section">
+            <div class="section-heading">
                 <div>
-                    <span class="training-card-label">COMPETITION INFORMATION</span>
+                    <span class="section-label">COMPETITION INFORMATION</span>
                     <h2>Competition Overview</h2>
                 </div>
-                <span class="training-card-icon">▤</span>
+                <span class="dashboard-detail-icon">▤</span>
             </div>
 
-            <div class="training-info-grid">
-                <div class="training-info-item">
+            <div class="info-grid">
+                <div class="info-item--boxed">
                     <span>Date</span>
                     <strong>{{ competition.date|date:"F j, Y" }}</strong>
                 </div>
 
-                <div class="training-info-item">
+                <div class="info-item--boxed">
                     <span>Sport</span>
                     <strong>{{ competition.sport }}</strong>
                 </div>
 
-                <div class="training-info-item">
+                <div class="info-item--boxed">
                     <span>Category</span>
                     <strong>{{ competition.category }}</strong>
                 </div>
 
-                <div class="training-info-item">
+                <div class="info-item--boxed">
                     <span>Location</span>
                     <strong>{{ competition.location|default:"Not specified" }}</strong>
                 </div>
             </div>
 
-            <div class="training-description">
+            <div class="description-block">
                 <span>Description</span>
                 <p>{{ competition.description|default:"No description provided." }}</p>
             </div>
         </section>
 
         <!-- Assigned coaches -->
-        <section class="training-people-card">
-            <div class="training-card-heading">
+        <section class="content-panel dashboard-detail-section">
+            <div class="section-heading">
                 <div>
-                    <span class="training-card-label">COACHING TEAM</span>
+                    <span class="section-label">COACHING TEAM</span>
                     <h2>Assigned Coaches</h2>
                 </div>
-                <span class="training-count">
+                <span class="count">
                     {{ competition.coaches.all|length }}
                 </span>
             </div>
 
-            <div class="training-people-list">
+            <div class="dashboard-people-grid">
                 {% for coach in competition.coaches.all %}
-                    <div class="training-person">
-                        <div class="training-person-avatar">
+                    <div class="content-list-item dashboard-person-row">
+                        <div class="person-avatar">
                             {{ coach.first_name|first|upper }}
                         </div>
                         <div>
@@ -89,28 +89,28 @@
                         </div>
                     </div>
                 {% empty %}
-                    <p class="training-empty">No coaches assigned yet.</p>
+                    <p class="empty-state">No coaches assigned yet.</p>
                 {% endfor %}
             </div>
         </section>
 
         <!-- Participating athletes -->
-        <section class="training-people-card">
-            <div class="training-card-heading">
+        <section class="content-panel dashboard-detail-section">
+            <div class="section-heading">
                 <div>
-                    <span class="training-card-label">COMPETITION TEAM</span>
+                    <span class="section-label">COMPETITION TEAM</span>
                     <h2>Participating Athletes</h2>
                 </div>
-                <span class="training-count">
+                <span class="count">
                     {{ competition.athletes.all|length }}
                 </span>
             </div>
 
-            <div class="training-people-list">
+            <div class="dashboard-people-grid">
                 {% for athlete in competition.athletes.all %}
                     <a href="{% url 'athlete-details' athlete.pk %}"
-                       class="training-person training-person-link">
-                        <div class="training-person-avatar athlete-avatar">
+                       class="content-list-item dashboard-person-row">
+                        <div class="person-avatar">
                             {{ athlete.first_name|first|upper }}
                         </div>
                         <div>
@@ -119,26 +119,26 @@
                         </div>
                     </a>
                 {% empty %}
-                    <p class="training-empty">No athletes assigned yet.</p>
+                    <p class="empty-state">No athletes assigned yet.</p>
                 {% endfor %}
             </div>
         </section>
 
         <!-- Athlete reflections -->
-        <section class="training-management-card">
-            <div class="training-card-heading">
+        <section class="content-panel dashboard-detail-section">
+            <div class="section-heading">
                 <div>
-                    <span class="training-card-label">ATHLETE DEVELOPMENT</span>
+                    <span class="section-label">ATHLETE DEVELOPMENT</span>
                     <h2>Athlete Reflections</h2>
                 </div>
-                <span class="training-card-icon">✎</span>
+                <span class="dashboard-detail-icon">✎</span>
             </div>
 
             {% if reflections %}
-                <div class="training-people-list">
+                <div class="dashboard-people-grid">
                     {% for reflection in reflections %}
-                        <div class="training-person">
-                            <div class="training-person-avatar athlete-avatar">
+                        <div class="content-list-item dashboard-person-row">
+                            <div class="person-avatar">
                                 {{ reflection.author.first_name|first|upper }}
                             </div>
 
@@ -153,7 +153,7 @@
                                 </span>
 
                                 <a href="{% url 'competition-reflection-detail' competition.pk reflection.pk %}"
-                                   class="training-person-link">
+                                   class="text-link">
                                     View reflection →
                                 </a>
                             </div>
@@ -161,7 +161,7 @@
                     {% endfor %}
                 </div>
             {% else %}
-                <p class="training-empty">
+                <p class="empty-state">
                     No reflections from your athletes for this competition yet.
                 </p>
             {% endif %}

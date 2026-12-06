@@ -1,9 +1,9 @@
-
 {% load static %}
 
 <header class="site-header">
     <div class="header-container">
 
+        <!-- Brand -->
         <a class="brand" href="{% url 'home' %}">
             <img
                 class="brand-logo"
@@ -19,15 +19,12 @@
             </div>
         </a>
 
-        <div class="header-accent" aria-hidden="true">
-            <span class="accent-line"></span>
-            <span class="accent-dot"></span>
-        </div>
-
+        <!-- Account -->
         <div class="header-account">
 
             {% if user.is_authenticated %}
 
+                <!-- Welcome information -->
                 <div class="account-welcome">
                     <span class="welcome-text">
                         Welcome,
@@ -55,6 +52,7 @@
                     </span>
                 </div>
 
+                <!-- Account dropdown -->
                 <div class="account-dropdown">
 
                     <button
@@ -62,9 +60,9 @@
                         class="account-dropdown-toggle"
                         aria-expanded="false"
                         aria-controls="account-dropdown-menu"
+                        aria-haspopup="true"
                         aria-label="Open account menu"
                     >
-
                         {% if user.athlete_profile and user.athlete_profile.profile_pic %}
                             <img
                                 src="{{ user.athlete_profile.profile_pic.url }}"
@@ -83,8 +81,7 @@
                             </span>
                         {% endif %}
 
-                        <span class="dropdown-arrow">▾</span>
-
+                        <span class="dropdown-arrow" aria-hidden="true">▾</span>
                     </button>
 
                     <div
@@ -92,6 +89,7 @@
                         id="account-dropdown-menu"
                     >
 
+                        <!-- User information -->
                         <div class="dropdown-profile">
                             <strong>
                                 {% if user.athlete_profile %}
@@ -108,6 +106,7 @@
                             <span>{{ user.email }}</span>
                         </div>
 
+                        <!-- Profile links -->
                         {% if user.athlete_profile %}
                             <a
                                 href="{% url 'athlete-profile-dashboard' %}"
@@ -132,6 +131,7 @@
 
                         <div class="dropdown-divider"></div>
 
+                        <!-- Role management -->
                         {% if user.athlete_profile and user.coach_profile %}
 
                             <span class="dropdown-heading">
@@ -191,6 +191,7 @@
 
                         <div class="dropdown-divider"></div>
 
+                        <!-- Logout -->
                         <form method="post" action="{% url 'logout' %}">
                             {% csrf_token %}
 
@@ -203,13 +204,16 @@
                         </form>
 
                     </div>
-
                 </div>
 
             {% else %}
 
+                <!-- Anonymous user links -->
                 <div class="account-auth-links">
-                    <a href="{% url 'login' %}" class="account-link account-register">
+                    <a
+                        href="{% url 'login' %}"
+                        class="account-link account-register"
+                    >
                         Login
                     </a>
 
@@ -224,36 +228,43 @@
             {% endif %}
 
         </div>
-
     </div>
 </header>
 
 <script>
-    const accountDropdown = document.querySelector('.account-dropdown');
+    document.addEventListener("DOMContentLoaded", function () {
+        const accountDropdown = document.querySelector(".account-dropdown");
 
-    if (accountDropdown) {
+        if (!accountDropdown) {
+            return;
+        }
+
         const dropdownToggle = accountDropdown.querySelector(
-            '.account-dropdown-toggle'
+            ".account-dropdown-toggle"
         );
 
-        dropdownToggle.addEventListener('click', function () {
-            const isOpen = accountDropdown.classList.toggle('is-open');
+        const closeDropdown = function () {
+            accountDropdown.classList.remove("is-open");
+            dropdownToggle.setAttribute("aria-expanded", "false");
+        };
 
-            dropdownToggle.setAttribute('aria-expanded', isOpen);
+        dropdownToggle.addEventListener("click", function () {
+            const isOpen = accountDropdown.classList.toggle("is-open");
+
+            dropdownToggle.setAttribute("aria-expanded", isOpen);
         });
 
-        document.addEventListener('click', function (event) {
+        document.addEventListener("click", function (event) {
             if (!accountDropdown.contains(event.target)) {
-                accountDropdown.classList.remove('is-open');
-                dropdownToggle.setAttribute('aria-expanded', 'false');
+                closeDropdown();
             }
         });
 
-        document.addEventListener('keydown', function (event) {
-            if (event.key === 'Escape') {
-                accountDropdown.classList.remove('is-open');
-                dropdownToggle.setAttribute('aria-expanded', 'false');
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape") {
+                closeDropdown();
+                dropdownToggle.focus();
             }
         });
-    }
+    });
 </script>

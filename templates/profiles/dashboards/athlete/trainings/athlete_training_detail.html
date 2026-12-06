@@ -1,0 +1,195 @@
+{% extends "shared/base.html" %}
+
+{% block title %}{{ training.title }} | Athlete Dashboard{% endblock %}
+
+{% block content %}
+<section class="workspace-layout">
+
+    {% include "profiles/partials/_athlete_sidebar.html" %}
+
+    <div class="workspace-main dashboard-detail-page">
+
+        <header class="page-header dashboard-detail-header">
+            <div>
+                <p class="eyebrow">Athlete Dashboard / Trainings</p>
+                <h1>{{ training.title }}</h1>
+                <p class="page-description">
+                    View your training session, assigned coaches and progress.
+                </p>
+            </div>
+
+            {% if training.is_completed %}
+                <span class="status status--success">Completed</span>
+            {% else %}
+                <span class="status status--pending">Upcoming / In progress</span>
+            {% endif %}
+        </header>
+
+        <!-- Training overview -->
+        <section class="content-panel dashboard-detail-section">
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">SESSION INFORMATION</span>
+                    <h2>Training Overview</h2>
+                </div>
+                <span class="dashboard-detail-icon">▤</span>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-item--boxed">
+                    <span>Date</span>
+                    <strong>{{ training.start|date:"F j, Y" }}</strong>
+                </div>
+
+                <div class="info-item--boxed">
+                    <span>Start time</span>
+                    <strong>{{ training.start|time:"H:i" }}</strong>
+                </div>
+
+                <div class="info-item--boxed">
+                    <span>Finish time</span>
+                    <strong>{{ training.finish|time:"H:i" }}</strong>
+                </div>
+
+                <div class="info-item--boxed">
+                    <span>Location</span>
+                    <strong>{{ training.location|default:"Not specified" }}</strong>
+                </div>
+
+                <div class="info-item--boxed">
+                    <span>Training type</span>
+                    <strong>{{ training.types }}</strong>
+                </div>
+            </div>
+
+            <div class="description-block">
+                <span>Description</span>
+                <p>{{ training.description|default:"No description provided." }}</p>
+            </div>
+        </section>
+
+        <!-- Assigned coaches -->
+        <section class="content-panel dashboard-detail-section">
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">YOUR TEAM</span>
+                    <h2>Assigned Coaches</h2>
+                </div>
+                <span class="count">
+                    {{ training.coaches.all|length }}
+                </span>
+            </div>
+
+            <div class="content-list">
+                {% for coach in training.coaches.all %}
+                    <div class="content-list-item dashboard-person-row">
+                        <div class="person-avatar">
+                            {{ coach.first_name|first|upper }}
+                        </div>
+                        <div>
+                            <strong>{{ coach.first_name }} {{ coach.last_name }}</strong>
+                            <span>Coach</span>
+                        </div>
+                    </div>
+                {% empty %}
+                    <p class="empty-state">No coaches assigned yet.</p>
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- Assigned athletes -->
+        <section class="content-panel dashboard-detail-section">
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">TEAM</span>
+                    <h2>Assigned Athletes</h2>
+                </div>
+                <span class="count">
+                    {{ training.athletes.all|length }}
+                </span>
+            </div>
+
+            <div class="content-list">
+                {% for athlete in training.athletes.all %}
+                    <a href="{% url 'athlete-details' athlete.pk %}"
+                       class="content-list-item content-list-item--interactive dashboard-person-row">
+                        <div class="person-avatar">
+                            {{ athlete.first_name|first|upper }}
+                        </div>
+                        <div>
+                            <strong>{{ athlete.first_name }} {{ athlete.last_name }}</strong>
+                            <span>View athlete profile →</span>
+                        </div>
+                    </a>
+                {% empty %}
+                    <p class="empty-state">No athletes assigned yet.</p>
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- Training progress -->
+        <section class="completion-panel dashboard-detail-section">
+            <div>
+                <span class="section-label">SESSION PROGRESS</span>
+                <h2>Training Completion</h2>
+
+                {% if training.is_completed %}
+                    <p>This training session has been completed.</p>
+                    <span class="status status--success">Completed</span>
+                {% else %}
+                    <p>This training session has not yet been marked as completed.</p>
+                    <span class="status status--pending">Upcoming / In progress</span>
+                {% endif %}
+            </div>
+        </section>
+
+        <!-- Reflection -->
+        <section class="content-panel dashboard-detail-section">
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">YOUR DEVELOPMENT</span>
+                    <h2>Training Reflection</h2>
+                </div>
+                <span class="dashboard-detail-icon">✎</span>
+            </div>
+
+            {% if reflection %}
+                <p>You have already reflected on this training session.</p>
+
+                <div class="content-actions">
+                    <a href="{% url 'reflection-detail' training.pk reflection.pk %}"
+                       class="button button-primary">
+                        View Reflection
+                    </a>
+
+                    <a href="{% url 'reflection-edit' training.pk reflection.pk %}"
+                       class="button button-secondary">
+                        Edit reflection
+                    </a>
+                </div>
+            {% else %}
+                <p>
+                    Take a moment to reflect on this session, what you learned
+                    and what you want to improve.
+                </p>
+
+                <div class="content-actions">
+                    <a href="{% url 'reflection-add' training.pk %}"
+                       class="button button-primary">
+                        Write a Reflection
+                    </a>
+                </div>
+            {% endif %}
+
+            <a href="{% url 'my-reflection-list' %}" class="text-link">
+                View all my reflections →
+            </a>
+        </section>
+
+        <a href="{% url 'athlete-dashboard-trainings' %}" class="back-link">
+            ← Back to My Trainings
+        </a>
+
+    </div>
+</section>
+{% endblock %}

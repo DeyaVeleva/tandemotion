@@ -1,0 +1,96 @@
+/* ========================================
+   TANDEMOTION — BASE STYLES
+   ======================================== */
+
+/* Colors */
+
+:root {
+    --color-background: #FEFEFA;
+    --color-surface: #FFFFFF;
+    --color-surface-muted: #F5F7FA;
+
+    --color-navy: #011F5B;
+    --color-sidebar: #2B4476;
+    --color-gold: #FFBF00;
+
+    --color-text: #1C2833;
+    --color-text-muted: #657786;
+
+    --color-border: #E5E7EB;
+    --color-hover: #F5F5EF;
+
+    --color-active: #DCEBFA;
+    --color-active-text: #011F5B;
+
+    --color-danger: #B42318;
+    --color-danger-hover: #922B21;
+
+    --color-white: #FFFFFF;
+}
+
+/* Reset */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: "Times New Roman", Times, serif;
+    line-height: 1.5;
+    display: flex;
+    flex-direction: column;
+}
+
+/* General elements */
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Headings */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: var(--color-navy);
+    line-height: 1.2;
+}
+
+/* Paragraphs */
+
+p {
+    line-height: 1.6;
+}
+
+/* Accessibility */
+
+:focus-visible {
+    outline: 3px solid var(--color-gold);
+    outline-offset: 3px;
+}

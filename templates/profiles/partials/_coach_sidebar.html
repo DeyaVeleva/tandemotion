@@ -1,37 +1,36 @@
-
 <!-- COACH SIDEBAR -->
 <aside class="workspace-sidebar">
 
-    <p class="workspace-menu-label">COACH MENU</p>
+    <p class="sidebar-label">COACH MENU</p>
 
-    <nav class="workspace-menu">
+    <nav class="sidebar-menu">
 
         <a href="{% url 'coach-profile-dashboard' %}"
-           class="workspace-link {% if request.resolver_match.url_name == 'coach-profile-dashboard' %}active{% endif %}">
+           class="sidebar-link {% if request.resolver_match.url_name == 'coach-profile-dashboard' %}active{% endif %}">
             My Profile
         </a>
 
         <a href="{% url 'coach-athletes-dashboard' %}"
-           class="workspace-link {% if request.resolver_match.url_name == 'coach-athletes-dashboard' %}active{% endif %}">
+           class="sidebar-link {% if request.resolver_match.url_name == 'coach-athletes-dashboard' %}active{% endif %}">
             My Athletes
         </a>
 
         <a href="{% url 'coach-dashboard-trainings' %}"
-           class="workspace-link {% if request.resolver_match.url_name == 'coach-dashboard-trainings' %}active{% endif %}">
+           class="sidebar-link {% if request.resolver_match.url_name == 'coach-dashboard-trainings' %}active{% endif %}">
             Trainings
         </a>
 
         <a href="{% url 'coach-dashboard-competitions' %}"
-           class="workspace-link {% if request.resolver_match.url_name == 'coach-dashboard-competitions' %}active{% endif %}">
+           class="sidebar-link {% if request.resolver_match.url_name == 'coach-dashboard-competitions' %}active{% endif %}">
             Competitions
         </a>
 
         <a href="{% url 'coach-dashboard-assignments' %}"
-           class="workspace-link {% if request.resolver_match.url_name == 'coach-dashboard-assignments' %}active{% endif %}">
+           class="sidebar-link {% if request.resolver_match.url_name == 'coach-dashboard-assignments' %}active{% endif %}">
             Assignments
         </a>
 
-        <a href="#" class="workspace-link">
+        <a href="#" class="sidebar-link">
             Coach Feedback
         </a>
 

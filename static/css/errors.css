@@ -1,17 +1,24 @@
+
+/* ========================================
+   TANDEMOTION — ERROR PAGES
+======================================== */
+
 .error-page {
-    min-height: 65vh;
     display: flex;
     align-items: center;
     justify-content: center;
+    min-height: 65vh;
     padding: 80px 5%;
     background-color: var(--color-background);
     text-align: center;
 }
+
 .error-content {
     width: 100%;
     max-width: 720px;
     margin: 0 auto;
 }
+
 .error-label {
     display: inline-block;
     margin: 0 0 24px;
@@ -23,6 +30,7 @@
     font-weight: 800;
     letter-spacing: 2px;
 }
+
 .error-content h1 {
     margin: 0 0 22px;
     color: var(--color-navy);
@@ -31,28 +39,54 @@
     line-height: 1.08;
     letter-spacing: -1.5px;
 }
+
 .error-description {
     max-width: 520px;
     margin: 0 auto 32px;
-    color: #596273;
+    color: var(--color-text-muted);
     font-size: 17px;
     line-height: 1.8;
 }
+
 .error-button {
     display: inline-block;
     padding: 16px 26px;
-    background-color: var(--color-navy);
     border: 2px solid var(--color-navy);
+    background-color: var(--color-navy);
     color: var(--color-background);
-    text-decoration: none;
     font-size: 14px;
     font-weight: 700;
-    transition: background-color 0.2s ease,
-                color 0.2s ease;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
+
 .error-button:hover,
 .error-button:focus-visible {
-    background-color: var(--color-gold);
     border-color: var(--color-gold);
+    background-color: var(--color-gold);
     color: var(--color-navy);
+}
+
+/* ========================================
+   RESPONSIVE ERROR PAGES
+======================================== */
+
+@media (max-width: 600px) {
+    .error-page {
+        min-height: 60vh;
+        padding: 56px 20px;
+    }
+
+    .error-label {
+        font-size: 11px;
+        letter-spacing: 1.5px;
+    }
+
+    .error-description {
+        font-size: 15px;
+    }
+
+    .error-button {
+        padding: 13px 22px;
+    }
 }

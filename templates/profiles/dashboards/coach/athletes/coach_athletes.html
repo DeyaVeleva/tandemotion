@@ -1,0 +1,94 @@
+{% extends "shared/base.html" %}
+
+{% block title %}My Athletes | Coach Dashboard{% endblock %}
+
+{% block content %}
+<section class="workspace-layout">
+
+    {% include "profiles/partials/_coach_sidebar.html" %}
+
+    <div class="workspace-main">
+
+        <header class="page-header">
+            <p class="eyebrow">Coach Dashboard / My Athletes</p>
+
+            <h1 class="page-title">My Athletes</h1>
+
+            <p class="page-description">
+                Manage the athletes connected to your coaching profile.
+            </p>
+
+            <a href="{% url 'coach-athletes-add-dashboard' %}"
+               class="button button-primary">
+                Add Athletes
+            </a>
+        </header>
+
+        {% if athletes %}
+            <div class="card-grid">
+
+                {% for athlete in athletes %}
+                    <article class="content-card">
+
+                        {% if athlete.profile_pic %}
+                            <img
+                                src="{{ athlete.profile_pic.url }}"
+                                alt="{{ athlete.first_name }} {{ athlete.last_name }}"
+                                class="media-image"
+                            >
+                        {% else %}
+                            <div class="media-placeholder" aria-hidden="true">
+                                {{ athlete.first_name|first }}{{ athlete.last_name|first }}
+                            </div>
+                        {% endif %}
+
+                        <h2>
+                            {{ athlete.first_name }} {{ athlete.last_name }}
+                        </h2>
+
+                        {% if athlete.sport %}
+                            <p>{{ athlete.sport }}</p>
+                        {% endif %}
+
+                        {% if athlete.main_competition_category %}
+                            <p>{{ athlete.main_competition_category }}</p>
+                        {% endif %}
+
+                        <a style="width: 160px;"
+                            href="{% url 'athlete-details' athlete.pk %}"
+                            class="button button-primary"
+                        >
+                            View Profile
+                        </a>
+
+                        <form method="post"
+                              action="{% url 'coach-athletes-delete-dashboard' %}"
+                              style="margin-top: 12px;">
+                            {% csrf_token %}
+                            <input type="hidden" name="athlete_id" value="{{ athlete.pk }}">
+                            <input type="hidden" name="action" value="remove">
+
+                            <button type="submit" class="button button-secondary" style="width: 160px;">
+                                Remove Athlete
+                            </button>
+                        </form>
+
+                    </article>
+                {% endfor %}
+
+            </div>
+        {% else %}
+            <div class="content-panel">
+                <p>You haven't assigned any athletes to your coaching profile yet.</p>
+
+                <a href="{% url 'coach-athletes-add-dashboard' %}"
+                   class="button button-primary">
+                    Find Athletes
+                </a>
+            </div>
+        {% endif %}
+
+    </div>
+
+</section>
+{% endblock %}

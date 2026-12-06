@@ -1,53 +1,59 @@
 {% extends "shared/base.html" %}
 
-{% block title %}{{ profile.first_name }} {{ profile.last_name }} | TandeMotion{% endblock %}
+{% block title %}
+    {{ profile.first_name }} {{ profile.last_name }} | TandeMotion
+{% endblock %}
+
 {% block content %}
 <section class="page-layout">
     <div class="content-container">
 
         {% if is_coach %}
-            <a href="{% url 'coaches-list' %}" class="profile-back">
+            <a href="{% url 'coaches-list' %}" class="back-link">
                 &larr; Back to Coaches
             </a>
         {% else %}
-            <a href="{% url 'athletes-list' %}" class="profile-back">
+            <a href="{% url 'athletes-list' %}" class="back-link">
                 &larr; Back to Athletes
             </a>
         {% endif %}
 
-        <div class="content-panel">
-            <div class="profile-details-layout">
+        <div class="content-card">
+            <div class="details-layout">
 
                 {% if profile.profile_pic %}
                     <img
                         src="{{ profile.profile_pic.url }}"
                         alt="{{ profile.first_name }} {{ profile.last_name }}"
-                        class="profile-image"
+                        class="media-image"
                     >
                 {% else %}
-                    <div class="profile-placeholder">
+                    <div class="media-placeholder">
                         {{ profile.first_name|first }}{{ profile.last_name|first }}
                     </div>
                 {% endif %}
 
-                <div class="profile-info">
-                    <p class="profile-label">TandeMotion / Profile</p>
+                <div class="details-content">
+                    <p class="eyebrow">TandeMotion / Profile</p>
 
                     <h1 class="page-title">
                         {{ profile.first_name }} {{ profile.last_name }}
                     </h1>
 
                     {% if profile.sport %}
-                        <p class="page-description">{{ profile.sport }}</p>
+                        <p class="page-description">
+                            {{ profile.sport }}
+                        </p>
                     {% endif %}
 
-                    <div class="profile-fields">
-                        <div class="profile-field">
+                    <div class="info-grid">
+
+                        <div class="info-item--boxed">
                             <span>Email</span>
                             <p>{{ profile.email|default:"Not provided" }}</p>
                         </div>
 
-                        <div class="profile-field">
+                        <div class="info-item--boxed">
                             <span>Date of birth</span>
                             <p>
                                 {% if profile.date_of_birth %}
@@ -59,31 +65,30 @@
                         </div>
 
                         {% if profile.main_competition_category %}
-                            <div class="profile-field">
+                            <div class="info-item--boxed">
                                 <span>Main competition category</span>
                                 <p>{{ profile.main_competition_category }}</p>
                             </div>
                         {% endif %}
 
                         {% if profile.other_competition_categories %}
-                            <div class="profile-field">
+                            <div class="info-item--boxed">
                                 <span>Other competition categories</span>
                                 <p>{{ profile.other_competition_categories }}</p>
                             </div>
                         {% endif %}
 
                         {% if profile.specialty %}
-                            <div class="profile-field">
+                            <div class="info-item--boxed">
                                 <span>Coaching specialty</span>
                                 <p>{{ profile.get_specialty_display }}</p>
                             </div>
                         {% endif %}
-                    
-                        
+
                         {% if is_coach %}
-                            <div class="profile-field">
+                            <div class="info-item--boxed">
                                 <span>Athletes</span>
-                        
+
                                 {% for athlete in profile.athletes.all %}
                                     <p>
                                         {{ athlete.first_name }} {{ athlete.last_name }}
@@ -93,12 +98,13 @@
                                 {% endfor %}
                             </div>
                         {% endif %}
+
                     </div>
-                
                 </div>
 
             </div>
         </div>
+
     </div>
 </section>
 {% endblock %}

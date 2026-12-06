@@ -1,6 +1,11 @@
-/* ==========================
-   UNIVERSAL FORM LAYOUT
-   ========================== */
+
+/* ========================================
+   TANDEMOTION — UNIVERSAL FORM COMPONENTS
+======================================== */
+
+/* ========================================
+   FORM LAYOUT
+======================================== */
 
 .form-container {
     width: min(100% - 32px, 720px);
@@ -9,26 +14,26 @@
 
 .form-card {
     padding: 32px;
-    background: #ffffff;
     border-radius: 16px;
+    background: var(--color-surface);
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
 }
 
 .form-title {
     margin: 0 0 10px;
-    color: #243447;
+    color: var(--color-navy);
     font-size: 2rem;
 }
 
 .form-description {
     margin-bottom: 28px;
-    color: #687586;
+    color: var(--color-text-muted);
     line-height: 1.6;
 }
 
-/* ==========================
+/* ========================================
    FORM FIELDS
-   ========================== */
+======================================== */
 
 .form-content p {
     margin: 0 0 22px;
@@ -37,21 +42,21 @@
 .form-content label {
     display: block;
     margin-bottom: 8px;
-    color: #243447;
+    color: var(--color-text);
     font-weight: 600;
 }
 
 .form-content input:not([type="checkbox"]):not([type="radio"]),
 .form-content select,
 .form-content textarea {
-    box-sizing: border-box;
     display: block;
     width: 100%;
+    min-width: 0;
     padding: 12px 14px;
-    border: 1px solid #d5dce5;
+    border: 1px solid var(--color-border);
     border-radius: 8px;
-    background: #ffffff;
-    color: #243447;
+    background: var(--color-surface);
+    color: var(--color-text);
     font: inherit;
 }
 
@@ -60,17 +65,17 @@
     resize: vertical;
 }
 
-.form-content input:focus,
-.form-content select:focus,
-.form-content textarea:focus {
+.form-content input:focus-visible,
+.form-content select:focus-visible,
+.form-content textarea:focus-visible {
     outline: none;
-    border-color: #2864a8;
-    box-shadow: 0 0 0 3px rgba(40, 100, 168, 0.14);
+    border-color: var(--color-sidebar);
+    box-shadow: 0 0 0 3px rgba(43, 68, 118, 0.14);
 }
 
 .form-content input[type="checkbox"],
 .form-content input[type="radio"] {
-    accent-color: #2864a8;
+    accent-color: var(--color-sidebar);
 }
 
 .form-content input[type="file"] {
@@ -81,20 +86,20 @@
 .form-content .helptext {
     display: block;
     margin-top: 6px;
-    color: #687586;
+    color: var(--color-text-muted);
     font-size: 0.875rem;
 }
 
 .form-content .errorlist {
     margin: 8px 0;
     padding-left: 20px;
-    color: #b42318;
+    color: var(--color-danger);
     font-size: 0.9rem;
 }
 
-/* ==========================
-   BUTTONS
-   ========================== */
+/* ========================================
+   FORM ACTIONS
+======================================== */
 
 .form-actions {
     display: flex;
@@ -110,31 +115,129 @@
     padding: 12px 22px;
     border: none;
     border-radius: 8px;
-    background: #2864a8;
-    color: #ffffff;
+    background: var(--color-sidebar);
+    color: var(--color-white);
     font: inherit;
     font-weight: 600;
     text-decoration: none;
     cursor: pointer;
-    transition: background-color 0.2s;
+    transition: background-color 0.2s ease;
 }
 
 .form-button:hover {
-    background: #1e4f87;
+    background: #1D345F;
 }
 
 .form-button--secondary {
-    background: #edf1f5;
-    color: #243447;
+    background: var(--color-surface-muted);
+    color: var(--color-text);
 }
 
 .form-button--secondary:hover {
-    background: #dce3eb;
+    background: #DCE3EB;
 }
 
-/* ==========================
-   RESPONSIVE DESIGN
-   ========================== */
+/* ========================================
+   DELETE CONFIRMATION
+======================================== */
+
+.delete-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 70vh;
+    padding: 50px 5%;
+    background: var(--color-surface-muted);
+}
+
+.delete-card {
+    width: 100%;
+    max-width: 520px;
+    padding: 40px;
+    border-radius: 16px;
+    background: var(--color-surface);
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+.delete-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: #FDECEC;
+    color: var(--color-danger);
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.delete-title {
+    margin: 0 0 16px;
+    color: var(--color-text);
+    font-size: 28px;
+}
+
+.delete-message {
+    color: var(--color-text-muted);
+    font-size: 17px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.delete-warning {
+    margin-bottom: 28px;
+    color: var(--color-danger);
+    font-size: 14px;
+}
+
+.delete-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.delete-button,
+.delete-cancel-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 22px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.delete-button {
+    background: var(--color-danger);
+    color: var(--color-white);
+}
+
+.delete-button:hover {
+    background: var(--color-danger-hover);
+}
+
+.delete-cancel-button {
+    border-color: var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-text);
+}
+
+.delete-cancel-button:hover {
+    background: var(--color-surface-muted);
+}
+
+/* ========================================
+   RESPONSIVE FORMS
+======================================== */
 
 @media (max-width: 600px) {
     .form-container {
@@ -150,104 +253,18 @@
         font-size: 1.6rem;
     }
 
-    .form-actions {
+    .form-actions,
+    .delete-actions {
         flex-direction: column;
     }
 
-    .form-button {
+    .form-button,
+    .delete-button,
+    .delete-cancel-button {
         width: 100%;
-        box-sizing: border-box;
     }
-}
 
-/* Delete confirmation page */
-.delete-page {
-    min-height: 70vh;
-    padding: 50px 5%;
-    background: #f5f7fa;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.delete-card {
-    box-sizing: border-box;
-    width: 100%;
-    max-width: 520px;
-    padding: 40px;
-    background: #fff;
-    border-radius: 16px;
-    text-align: center;
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
-}
-
-.delete-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 52px;
-    height: 52px;
-    margin: 0 auto 20px;
-    border-radius: 50%;
-    background: #fdecec;
-    color: #b42318;
-    font-size: 28px;
-    font-weight: 700;
-}
-
-.delete-title {
-    margin: 0 0 16px;
-    color: #1c2833;
-    font-size: 28px;
-}
-
-.delete-message {
-    color: #34495e;
-    font-size: 17px;
-    line-height: 1.6;
-    overflow-wrap: anywhere;
-}
-
-.delete-warning {
-    margin-bottom: 28px;
-    color: #b42318;
-    font-size: 14px;
-}
-
-.delete-actions {
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-}
-
-.delete-button,
-.delete-cancel-button {
-    display: inline-block;
-    padding: 12px 22px;
-    border: 1px solid transparent;
-    border-radius: 8px;
-    font: inherit;
-    font-weight: 600;
-    text-align: center;
-    text-decoration: none;
-    cursor: pointer;
-}
-
-.delete-button {
-    background: #c0392b;
-    color: #fff;
-}
-
-.delete-button:hover {
-    background: #922b21;
-}
-
-.delete-cancel-button {
-    border-color: #ccd5df;
-    background: #fff;
-    color: #34495e;
-}
-
-.delete-cancel-button:hover {
-    background: #f5f7fa;
+    .delete-card {
+        padding: 28px 20px;
+    }
 }

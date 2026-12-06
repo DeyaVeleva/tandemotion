@@ -1,38 +1,69 @@
 {% load static %}
+
 <footer class="site-footer">
     <div class="footer-container">
+
+        <!-- Brand information -->
         <div class="footer-brand">
             <a class="footer-brand-link" href="{% url 'home' %}">
-                <img class="footer-logo" src="{% static 'TandeMotion-Logo-square-offwhite.svg' %}" alt="TandeMotion logo">
+                <img
+                    class="footer-logo"
+                    src="{% static 'TandeMotion-Logo-square-offwhite.svg' %}"
+                    alt="TandeMotion logo"
+                >
+
                 <div class="footer-brand-text">
                     <span class="footer-brand-name">TandeMotion</span>
-                    <span class="footer-tagline">Train together. Improve better.</span>
+                    <span class="footer-tagline">
+                        Train together. Improve better.
+                    </span>
                 </div>
             </a>
+
             <p class="footer-description">
                 A place for athletes and coaches to connect,
                 develop skills, and reach new goals together.
             </p>
         </div>
-        <div class="footer-column">
-            <h3 class="footer-heading">Explore</h3>
-            <a class="footer-link" href="{% url 'home' %}">Home</a>
-            <a class="footer-link" href="{% url 'training-list' %}">Trainings</a>
-            <a class="footer-link" href="{% url 'competition-list' %}">Competitions</a>
-        </div>
 
-        <div class="footer-column">
+        <!-- Explore links -->
+        <nav class="footer-column" aria-label="Explore">
+            <h3 class="footer-heading">Explore</h3>
+
+            <a class="footer-link" href="{% url 'home' %}">
+                Home
+            </a>
+
+            <a class="footer-link" href="{% url 'training-list' %}">
+                Trainings
+            </a>
+
+            <a class="footer-link" href="{% url 'competition-list' %}">
+                Competitions
+            </a>
+        </nav>
+
+        <!-- Community links -->
+        <nav class="footer-column" aria-label="Community">
             <h3 class="footer-heading">Community</h3>
-            <a class="footer-link" href="{% url 'coaches-list' %}">Coaches</a>
-            <a class="footer-link" href="{% url 'athletes-list' %}">Athletes</a>
-            <a class="footer-link" href="{% url 'message-list' %}">Messages</a>
-        </div>
+
+            <a class="footer-link" href="{% url 'coaches-list' %}">
+                Coaches
+            </a>
+
+            <a class="footer-link" href="{% url 'athletes-list' %}">
+                Athletes
+            </a>
+        </nav>
 
     </div>
+
+    <!-- Copyright -->
     <div class="footer-bottom">
         <p>
-            &copy; 2026 TandeMotion. All rights reserved.
+            &copy; {% now "Y" %} TandeMotion. All rights reserved.
         </p>
+
         <p class="footer-motto">
             Train with purpose. Grow together.
         </p>

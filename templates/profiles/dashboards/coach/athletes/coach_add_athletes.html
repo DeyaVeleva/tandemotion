@@ -1,0 +1,86 @@
+{% extends "shared/base.html" %}
+
+{% block title %}Add Athletes | Coach Dashboard{% endblock %}
+
+{% block content %}
+<section class="workspace-layout">
+
+    {% include "profiles/partials/_coach_sidebar.html" %}
+
+    <div class="workspace-main">
+
+        <header class="page-header">
+            <p class="eyebrow">Coach Dashboard / My Athletes</p>
+
+            <h1 class="page-title">Add Athletes</h1>
+
+            <p class="page-description">
+                Find athletes and connect them to your coaching profile.
+            </p>
+
+            <a href="{% url 'coach-athletes-dashboard' %}"
+               class="button button-primary">
+                Back to My Athletes
+            </a>
+        </header>
+
+        {% if athletes %}
+            <div class="card-grid">
+
+                {% for athlete in athletes %}
+                    <article class="content-card">
+
+                        {% if athlete.profile_pic %}
+                            <img
+                                src="{{ athlete.profile_pic.url }}"
+                                alt="{{ athlete.first_name }} {{ athlete.last_name }}"
+                                class="media-image"
+                            >
+                        {% else %}
+                            <div class="media-placeholder" aria-hidden="true">
+                                {{ athlete.first_name|first }}{{ athlete.last_name|first }}
+                            </div>
+                        {% endif %}
+
+                        <h2>
+                            {{ athlete.first_name }} {{ athlete.last_name }}
+                        </h2>
+
+                        {% if athlete.sport %}
+                            <p>{{ athlete.sport }}</p>
+                        {% endif %}
+
+                        {% if athlete.main_competition_category %}
+                            <p>{{ athlete.main_competition_category }}</p>
+                        {% endif %}
+
+                        <form method="post"
+                              action="{% url 'coach-athletes-add-dashboard' %}">
+                            {% csrf_token %}
+                            <input type="hidden" name="athlete_id" value="{{ athlete.pk }}">
+                            <input type="hidden" name="action" value="assign">
+
+                            <button type="submit" class="button button-primary">
+                                Assign Athlete
+                            </button>
+                        </form>
+
+                    </article>
+                {% endfor %}
+
+            </div>
+        {% else %}
+            <div class="content-panel">
+                <p>There are currently no available athletes to add.</p>
+
+                <a href="{% url 'coach-athletes-dashboard' %}"
+                   class="button button-primary">
+                    Back to My Athletes
+                </a>
+            </div>
+        {% endif %}
+
+    </div>
+
+</section>
+{% endblock %}

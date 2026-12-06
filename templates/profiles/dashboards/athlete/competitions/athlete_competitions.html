@@ -3,14 +3,14 @@
 {% block title %}My Competitions | Athlete Dashboard{% endblock %}
 
 {% block content %}
-<section class="athlete-workspace">
+<section class="workspace-layout">
 
     {% include "profiles/partials/_athlete_sidebar.html" %}
 
-    <div class="workspace-content">
+    <div class="workspace-main">
 
-        <header class="workspace-header">
-            <p class="profile-label">Athlete Dashboard / Competitions</p>
+        <header class="page-header">
+            <p class="eyebrow">Athlete Dashboard / Competitions</p>
             <h1>My Competitions</h1>
             <p class="page-description">
                 View the competitions you are assigned to, including their dates,
@@ -19,13 +19,13 @@
         </header>
 
         {% if competitions %}
-            <div class="training-list">
+            <div class="content-list">
 
                 {% for competition in competitions %}
                     <a href="{% url 'athlete-competition-details' competition.pk %}"
-                       class="training-list-item">
+                       class="content-list-item content-list-item--interactive">
 
-                        <div class="training-list-info">
+                        <div>
                             <h2>{{ competition.name }}</h2>
 
                             <p>
@@ -41,7 +41,7 @@
                             </p>
                         </div>
 
-                        <span class="training-list-arrow">
+                        <span class="list-arrow">
                             View details →
                         </span>
 

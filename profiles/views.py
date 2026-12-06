@@ -6,7 +6,7 @@ from django.urls import reverse_lazy
 from django.views import View
 from django.views.generic import DetailView, ListView, CreateView, UpdateView, DeleteView, TemplateView
 
-from coaching.models import Competition
+from coaching.models import Competition, Assignment
 from profiles.forms import AthleteProfileForm, CoachProfileForm, RegistrationForm, AddRoleForm
 from profiles.models import AthleteProfile, CoachProfile
 from django.contrib.auth import login
@@ -26,7 +26,7 @@ def custom_404(request, exception):
 
 class AthleteProfileDetailView(DetailView):
     model = AthleteProfile
-    template_name = 'profiles/profile_details.html'
+    template_name = 'profiles/public/profile_details.html'
     context_object_name = 'profile'
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
@@ -38,7 +38,7 @@ class AthleteProfileDetailView(DetailView):
 
 class AthleteProfileListView(ListView):
     model = AthleteProfile
-    template_name = 'profiles/profile_list.html'
+    template_name = 'profiles/public/profile_list.html'
     context_object_name = 'profiles'
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
@@ -51,7 +51,7 @@ class AthleteProfileListView(ListView):
 class AthleteProfileCreateView(LoginRequiredMixin, UserPassesTestMixin, CreateView):
     model = AthleteProfile
     form_class = AthleteProfileForm
-    template_name = 'profiles/profile_form.html'
+    template_name = 'profiles/public/profile_form.html'
     success_url = reverse_lazy('athletes-list')
 
     def test_func(self):
@@ -74,7 +74,7 @@ class AthleteProfileCreateView(LoginRequiredMixin, UserPassesTestMixin, CreateVi
 class AthleteProfileUpdateView(LoginRequiredMixin, UpdateView):
     model = AthleteProfile
     form_class = AthleteProfileForm
-    template_name = 'profiles/profile_form.html'
+    template_name = 'profiles/public/profile_form.html'
 
     def get_queryset(self):
         return super().get_queryset().filter(user=self.request.user)
@@ -100,7 +100,7 @@ class AthleteProfileDeleteView(LoginRequiredMixin, DeleteView):
 
 class CoachProfileListView(ListView):
     model = CoachProfile
-    template_name = 'profiles/profile_list.html'
+    template_name = 'profiles/public/profile_list.html'
     context_object_name = 'profiles'
 
     def get_context_data(self, *, object_list=..., **kwargs):
@@ -112,7 +112,7 @@ class CoachProfileListView(ListView):
 
 class CoachProfileDetailView(DetailView):
     model = CoachProfile
-    template_name = 'profiles/profile_details.html'
+    template_name = 'profiles/public/profile_details.html'
     context_object_name = 'profile'
 
     def get_context_data(self, **kwargs):
@@ -126,7 +126,7 @@ class CoachProfileDetailView(DetailView):
 class CoachProfileCreateView( LoginRequiredMixin, UserPassesTestMixin, CreateView):
     model = CoachProfile
     form_class = CoachProfileForm
-    template_name = 'profiles/profile_form.html'
+    template_name = 'profiles/public/profile_form.html'
     success_url = reverse_lazy('coaches-list')
     def test_func(self):
         return (
@@ -147,7 +147,7 @@ class CoachProfileCreateView( LoginRequiredMixin, UserPassesTestMixin, CreateVie
 class CoachProfileUpdateView(LoginRequiredMixin, UpdateView):
     model = CoachProfile
     form_class = CoachProfileForm
-    template_name = 'profiles/profile_form.html'
+    template_name = 'profiles/public/profile_form.html'
     def get_queryset(self):
         return super().get_queryset().filter(user=self.request.user)
     def get_success_url(self):
@@ -233,7 +233,7 @@ def complete_profile_view(request):
 
     return render(
         request,
-        'profiles/profile_form.html',
+        'profiles/public/profile_form.html',
         {'form': form, 'submit_label': submit_label, }
     )
 
@@ -256,12 +256,12 @@ def add_role_view(request):
 
     return render(
         request,
-        'profiles/profile_form.html',
+        'profiles/public/profile_form.html',
         {'form': form, 'submit_label': 'Add Role'}
     )
 
 class AthleteDashboardView(LoginRequiredMixin, TemplateView):
-    template_name = 'profiles/athlete_dashboard.html'
+    template_name = 'profiles/dashboards/athlete/athlete_dashboard.html'
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
@@ -269,14 +269,14 @@ class AthleteDashboardView(LoginRequiredMixin, TemplateView):
         return context
 
 class CoachDashboardView(LoginRequiredMixin, TemplateView):
-    template_name = 'profiles/coach_dashboard.html'
+    template_name = 'profiles/dashboards/coach/coach_dashboard.html'
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['coach'] = self.request.user.coach_profile
         return context
 
 class AthleteTrainingsView(LoginRequiredMixin, TemplateView):
-    template_name = 'profiles/athlete_trainings.html'
+    template_name = 'profiles/dashboards/athlete/trainings/athlete_trainings.html'
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
@@ -285,7 +285,7 @@ class AthleteTrainingsView(LoginRequiredMixin, TemplateView):
         return context
 
 class CoachTrainingsView(LoginRequiredMixin, TemplateView):
-    template_name = 'profiles/coach_trainings.html'
+    template_name = 'profiles/dashboards/coach/trainings/coach_trainings.html'
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['coach'] = self.request.user.coach_profile
@@ -293,7 +293,7 @@ class CoachTrainingsView(LoginRequiredMixin, TemplateView):
         return context
 
 class CoachTrainingDetailView(LoginRequiredMixin, UserPassesTestMixin, DetailView):
-    template_name = 'profiles/coach_training_detail.html'
+    template_name = 'profiles/dashboards/coach/trainings/coach_training_detail.html'
     model = Training
     context_object_name = 'training'
     def get_queryset(self):
@@ -340,7 +340,7 @@ class CoachTrainingDetailView(LoginRequiredMixin, UserPassesTestMixin, DetailVie
 class AthleteTrainingDetailView(LoginRequiredMixin, UserPassesTestMixin, DetailView):
     model = Training
     context_object_name = 'training'
-    template_name = 'profiles/athlete_training_detail.html'
+    template_name = 'profiles/dashboards/athlete/trainings/athlete_training_detail.html'
     def get_queryset(self):
         return Training.objects.filter(athletes=self.request.user.athlete_profile)
     def test_func(self):
@@ -354,7 +354,7 @@ class AthleteTrainingDetailView(LoginRequiredMixin, UserPassesTestMixin, DetailV
         return context
 
 class AthleteCompetitionsView(LoginRequiredMixin, TemplateView):
-    template_name = 'profiles/athlete_competitions.html'
+    template_name = 'profiles/dashboards/athlete/competitions/athlete_competitions.html'
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
@@ -365,7 +365,7 @@ class AthleteCompetitionsView(LoginRequiredMixin, TemplateView):
 class AthleteCompetitionDetailView(LoginRequiredMixin, UserPassesTestMixin, DetailView):
     model = Competition
     context_object_name = 'competition'
-    template_name = 'profiles/athlete_competition_detail.html'
+    template_name = 'profiles/dashboards/athlete/competitions/athlete_competition_detail.html'
     def get_queryset(self):
         return Competition.objects.filter(athletes=self.request.user.athlete_profile)
     def test_func(self):
@@ -379,7 +379,7 @@ class AthleteCompetitionDetailView(LoginRequiredMixin, UserPassesTestMixin, Deta
         return context
 
 class CoachCompetitionsView(LoginRequiredMixin, TemplateView):
-    template_name = 'profiles/coach_competitions.html'
+    template_name = 'profiles/dashboards/coach/competitions/coach_competitions.html'
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
@@ -390,7 +390,7 @@ class CoachCompetitionsView(LoginRequiredMixin, TemplateView):
 class CoachCompetitionDetailView(LoginRequiredMixin, UserPassesTestMixin, DetailView):
     model = Competition
     context_object_name = 'competition'
-    template_name = 'profiles/coach_competition_detail.html'
+    template_name = 'profiles/dashboards/coach/competitions/coach_competition_detail.html'
     def get_queryset(self):
         return Competition.objects.filter(coaches=self.request.user.coach_profile)
     def test_func(self):
@@ -404,7 +404,7 @@ class CoachCompetitionDetailView(LoginRequiredMixin, UserPassesTestMixin, Detail
         return context
 
 class AthleteCoachesView(LoginRequiredMixin, TemplateView):
-    template_name = 'profiles/athlete_coaches.html'
+    template_name = 'profiles/dashboards/athlete/coaches/athlete_coaches.html'
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['athlete'] = self.request.user.athlete_profile
@@ -412,7 +412,7 @@ class AthleteCoachesView(LoginRequiredMixin, TemplateView):
         return context
 
 class CoachAthletesView(LoginRequiredMixin,UserPassesTestMixin, TemplateView):
-    template_name = 'profiles/coach_athletes.html'
+    template_name = 'profiles/dashboards/coach/athletes/coach_athletes.html'
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['coach'] = self.request.user.coach_profile
@@ -423,7 +423,7 @@ class CoachAthletesView(LoginRequiredMixin,UserPassesTestMixin, TemplateView):
         and hasattr(self.request.user, 'coach_profile'))
 
 class CoachAddAthletesView(LoginRequiredMixin, UserPassesTestMixin, TemplateView):
-    template_name = 'profiles/coach_add_athletes.html'
+    template_name = 'profiles/dashboards/coach/athletes/coach_add_athletes.html'
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['athletes']= AthleteProfile.objects.all().exclude(id__in=self.request.user.coach_profile.athletes.values_list('id', flat=True))
@@ -463,3 +463,14 @@ class CoachRemoveAthletesView(LoginRequiredMixin, UserPassesTestMixin, View):
             return HttpResponseBadRequest()
         return redirect('coach-athletes-dashboard')
 
+class CoachAssignmentsView(LoginRequiredMixin, UserPassesTestMixin, TemplateView):
+    template_name = 'profiles/dashboards/coach/coach_assignments.html'
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['assignments'] = Assignment.objects.filter(coach = self.request.user.coach_profile)
+        return context
+    def test_func(self):
+        return (self.request.user.groups.filter(name='Coach').exists() and hasattr(self.request.user, 'coach_profile'))
+
+class CoachCompetitionsCreateView(TemplateView):
+    ...

@@ -3,16 +3,16 @@
 {% block title %}My Coaches | Athlete Dashboard{% endblock %}
 
 {% block content %}
-<section class="athlete-workspace">
+<section class="workspace-layout">
 
     {% include "profiles/partials/_athlete_sidebar.html" %}
 
-    <div class="workspace-content">
+    <div class="workspace-main">
 
-        <header class="training-detail-header">
+        <header class="page-header">
             <div>
-                <p class="profile-label">Athlete Dashboard / My Coaches</p>
-                <h1>My Coaches</h1>
+                <p class="eyebrow">Athlete Dashboard / My Coaches</p>
+                <h1 class="page-title">My Coaches</h1>
                 <p class="page-description">
                     View the coaches connected to your athlete profile.
                 </p>
@@ -27,9 +27,9 @@
                         {% if coach.profile_pic %}
                             <img src="{{ coach.profile_pic.url }}"
                                  alt="{{ coach.first_name }} {{ coach.last_name }}"
-                                 class="profile-image">
+                                 class="media-image">
                         {% else %}
-                            <div class="profile-placeholder">
+                            <div class="media-placeholder">
                                 {{ coach.first_name|first|upper }}{{ coach.last_name|first|upper }}
                             </div>
                         {% endif %}
@@ -45,7 +45,7 @@
                         {% endif %}
 
                         <a href="{% url 'coach-details' coach.pk %}"
-                           class="button button-secondary">
+                           class="button button-primary">
                             View Profile
                         </a>
 

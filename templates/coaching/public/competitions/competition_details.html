@@ -1,0 +1,58 @@
+{% extends "shared/base.html" %}
+
+{% block title %}{{ competition.name }} | TandeMotion{% endblock %}
+
+{% block content %}
+<section class="page-layout">
+    <div class="content-container">
+
+        <a href="{% url 'competition-list' %}" class="back-link">
+            &larr; Back to Competitions
+        </a>
+
+        <article class="content-panel">
+
+            <header class="page-header">
+                <div>
+                    <p class="eyebrow">Competition Details</p>
+
+                    <h1 class="page-title">
+                        {{ competition.name }}
+                    </h1>
+
+                    {% if competition.sport and competition.category %}
+                        <p class="page-description">
+                            {{ competition.sport }} - {{ competition.category }}
+                        </p>
+                    {% endif %}
+                </div>
+            </header>
+
+            <div class="info-grid">
+
+                {% if competition.date %}
+                    <div class="info-item--boxed">
+                        <span>Date</span>
+                        <p>{{ competition.date|date:"F j, Y" }}</p>
+                    </div>
+                {% endif %}
+
+                <div class="info-item--boxed">
+                    <span>Location</span>
+                    <p>{{ competition.location|default:"Not specified" }}</p>
+                </div>
+
+                {% if competition.description %}
+                    <div class="info-item--boxed">
+                        <span>Description</span>
+                        <p>{{ competition.description|linebreaksbr }}</p>
+                    </div>
+                {% endif %}
+
+            </div>
+
+        </article>
+
+    </div>
+</section>
+{% endblock %}
