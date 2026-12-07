@@ -22,5 +22,5 @@ urlpatterns =[
         path('edit/<int:pk>/', AthleteCompetitionReflectionUpdateView.as_view(), name='competition-reflection-edit'),
         path('delete/<int:pk>', AthleteCompetitionReflectionDeleteView.as_view(), name='competition-reflection-delete'),
     ]) ),
-    path('my-reflections/', MyReflectionsListView.as_view(), name='my-reflection-list'),
+
 ]

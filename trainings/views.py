@@ -1,6 +1,6 @@
 from django.shortcuts import render
 from django.urls import reverse_lazy
-from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
+from django.views.generic import ListView, DetailView, UpdateView, DeleteView
 from trainings.forms import TrainingForm
 from trainings.models import Training
 
@@ -23,16 +23,10 @@ class TrainingDetailView(DetailView):
         context = super().get_context_data(**kwargs)
         return context
 
-class TrainingCreateView(CreateView):
-    model = Training
-    form_class = TrainingForm
-    template_name = 'trainings/public/training_form.html'
-    success_url = reverse_lazy('training-list')
-
 class TrainingUpdateView(UpdateView):
     model = Training
     form_class = TrainingForm
-    template_name = 'trainings/public/training_form.html'
+    template_name = 'trainings/public/../templates/profiles/dashboards/coach/trainings/coach_training_form.html'
     def get_success_url(self):
         return reverse_lazy('training-detail', kwargs={'pk': self.object.pk})
 

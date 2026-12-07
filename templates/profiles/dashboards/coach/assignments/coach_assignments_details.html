@@ -1,0 +1,145 @@
+
+{% extends "shared/base.html" %}
+
+{% block title %}{{ assignment.title }} | Coach Dashboard{% endblock %}
+
+{% block content %}
+<section class="workspace-layout">
+
+    {% include "profiles/partials/_coach_sidebar.html" %}
+
+    <div class="workspace-main dashboard-detail-page">
+
+        <header class="page-header dashboard-detail-header">
+            <div>
+                <p class="eyebrow">Coach Dashboard / Assignments</p>
+                <h1>{{ assignment.title }}</h1>
+                <p class="page-description">
+                    View assignment instructions, deadline and assigned athletes.
+                </p>
+            </div>
+
+            <span class="status {% if assignment.status %}status--success{% else %}status--pending{% endif %}">
+                {% if assignment.status %}
+                    Completed
+                {% else %}
+                    Pending
+                {% endif %}
+            </span>
+        </header>
+
+        <!-- Assignment overview -->
+        <section class="content-panel dashboard-detail-section">
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">ASSIGNMENT INFORMATION</span>
+                    <h2>Assignment Overview</h2>
+                </div>
+                <span class="dashboard-detail-icon">▤</span>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-item info-item--boxed">
+                    <span>Deadline</span>
+                    <strong>{{ assignment.deadline|date:"F j, Y, H:i" }}</strong>
+                </div>
+
+                <div class="info-item info-item--boxed">
+                    <span>Status</span>
+                    <strong>
+                        {% if assignment.status %}
+                            Completed
+                        {% else %}
+                            Pending
+                        {% endif %}
+                    </strong>
+                </div>
+
+                <div class="info-item info-item--boxed">
+                    <span>Assigned Athletes</span>
+                    <strong>{{ assignment.athletes.count }}</strong>
+                </div>
+
+                <div class="info-item info-item--boxed">
+                    <span>Created</span>
+                    <strong>{{ assignment.created_at|date:"F j, Y" }}</strong>
+                </div>
+            </div>
+
+            <div class="description-block description-block--large">
+                <span>Description</span>
+                <p>{{ assignment.description|default:"No description provided." }}</p>
+            </div>
+        </section>
+
+        <!-- Pending athletes -->
+        <section class="content-panel dashboard-detail-section">
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">AWAITING COMPLETION</span>
+                    <h2>Pending Athletes</h2>
+                </div>
+            </div>
+
+            <div class="dashboard-people-grid">
+                {% for item in completed_data %}
+                    {% if not item.completed %}
+                        <a href="{% url 'athlete-details' item.athlete.pk %}"
+                           class="content-list-item dashboard-person-row">
+
+                            <div class="person-avatar">
+                                {{ item.athlete.first_name|first|upper }}
+                            </div>
+
+                            <div>
+                                <strong>
+                                    {{ item.athlete.first_name }} {{ item.athlete.last_name }}
+                                </strong>
+                                <span>Pending</span>
+                                <span>View athlete profile →</span>
+                            </div>
+                        </a>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- Completed athletes -->
+        <section class="content-panel dashboard-detail-section">
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">TASK COMPLETED</span>
+                    <h2>Completed Athletes</h2>
+                </div>
+            </div>
+
+            <div class="dashboard-people-grid">
+                {% for item in completed_data %}
+                    {% if item.completed %}
+                        <a href="{% url 'athlete-details' item.athlete.pk %}"
+                           class="content-list-item dashboard-person-row">
+
+                            <div class="person-avatar">
+                                {{ item.athlete.first_name|first|upper }}
+                            </div>
+
+                            <div>
+                                <strong>
+                                    {{ item.athlete.first_name }} {{ item.athlete.last_name }}
+                                </strong>
+                                <span>Completed</span>
+                                <span>View athlete profile →</span>
+                            </div>
+                        </a>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </section>
+
+        <a href="{% url 'coach-dashboard-assignments' %}" class="back-link">
+            ← Back to My Assignments
+        </a>
+
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,95 @@
+
+{% extends "shared/base.html" %}
+
+{% block title %}Athlete Reflections | TandeMotion{% endblock %}
+
+{% block content %}
+<section class="workspace-layout">
+
+    {% include "profiles/partials/_coach_sidebar.html" %}
+
+    <div class="workspace-main">
+
+        <header class="page-header">
+            <p class="eyebrow">Coach Dashboard</p>
+            <h1>Athlete Reflections</h1>
+            <p class="page-description">
+                Review your athletes' thoughts, progress and lessons
+                from their training sessions and competitions.
+            </p>
+        </header>
+
+        {% if reflections %}
+
+            <div class="content-list">
+
+                {% for review in reflections %}
+
+                    {% if review.training %}
+
+                        <a href="{% url 'coach-training-reflection' review.training.pk review.pk %}"
+                        class="content-list-item content-list-item--interactive">
+
+                            <div>
+                                <h2>{{ review.title }}</h2>
+
+                                <p>
+                                    Athlete:
+                                    {{ review.author.first_name }}
+                                    {{ review.author.last_name }}
+                                </p>
+
+                                <p>{{ review.event_title }}</p>
+
+                                <p>
+                                    {{ review.created_at|date:"F j, Y" }}
+                                </p>
+                            </div>
+
+                            <span class="list-arrow">View details →</span>
+
+                        </a>
+
+                    {% elif review.competition %}
+
+                        <a href="{% url 'coach-competition-reflection' review.competition.pk review.pk %}"
+                           class="content-list-item content-list-item--interactive">
+
+                            <div>
+                                <h2>{{ review.title }}</h2>
+
+                                <p>
+                                    Athlete:
+                                    {{ review.author.first_name }}
+                                    {{ review.author.last_name }}
+                                </p>
+
+                                <p>{{ review.event_title }}</p>
+
+                                <p>
+                                    {{ review.created_at|date:"F j, Y" }}
+                                </p>
+                            </div>
+
+                            <span class="list-arrow">View details →</span>
+
+                        </a>
+
+                    {% endif %}
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <p class="empty-state">
+                Your athletes haven't submitted any reflections yet.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+</section>
+{% endblock %}

@@ -35,3 +35,16 @@ class Assignment(models.Model):
 
     def __str__(self):
         return self.title
+
+class AssignmentCompletion(models.Model):
+    assignment = models.ForeignKey(
+        Assignment,
+        on_delete=models.CASCADE,
+    )
+    athlete = models.ForeignKey(
+        AthleteProfile,
+        on_delete=models.CASCADE,
+    )
+    completed = models.BooleanField(default=False)
+    class Meta:
+        unique_together = ('assignment', 'athlete')

@@ -20,8 +20,8 @@
             My Competitions
         </a>
 
-        <a href="#"
-           class="sidebar-link">
+        <a href="{% url 'athlete-dashboard-assignments' %}"
+            class="sidebar-link {% if request.resolver_match.url_name == 'athlete-dashboard-assignments' %}active{% endif %}">
             My Assignments
         </a>
 
@@ -30,8 +30,8 @@
             My Reflections
         </a>
 
-        <a href="#"
-           class="sidebar-link">
+        <a href="{% url 'athlete-dashboard-feedbacks' %}"
+           class="sidebar-link {% if request.resolver_match.url_name == 'athlete-dashboard-feedbacks' %}active{% endif %}">
             Coach Feedback
         </a>
 

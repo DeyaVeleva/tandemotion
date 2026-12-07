@@ -1,0 +1,181 @@
+
+{% extends "shared/base.html" %}
+
+{% block title %}{{ review.title }} | Feedback Details{% endblock %}
+
+{% block content %}
+<section class="workspace-layout">
+
+    {% include "profiles/partials/_coach_sidebar.html" %}
+
+    <div class="workspace-main dashboard-detail-page">
+
+        <!-- Header -->
+        <header class="page-header dashboard-detail-header">
+            <div>
+                <p class="eyebrow">
+                    Coach Dashboard / Feedback
+                </p>
+
+                <h1>{{ review.title }}</h1>
+
+                <p class="page-description">
+                    Review your feedback and guidance provided to your athlete.
+                </p>
+            </div>
+
+            {% if review.training %}
+                <span class="status status--success">Training Feedback</span>
+            {% elif review.competition %}
+                <span class="status status--success">Competition Feedback</span>
+            {% endif %}
+        </header>
+
+        <!-- Feedback overview -->
+        <section class="content-panel dashboard-detail-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">FEEDBACK INFORMATION</span>
+                    <h2>Feedback Overview</h2>
+                </div>
+
+                <span class="dashboard-detail-icon">✎</span>
+            </div>
+
+            <div class="info-grid">
+
+                <div class="info-item--boxed">
+                    <span>Event</span>
+
+                    {% if review.training %}
+                        <strong>{{ review.training.title }}</strong>
+                    {% elif review.competition %}
+                        <strong>{{ review.competition.name }}</strong>
+                    {% endif %}
+                </div>
+
+                <div class="info-item--boxed">
+                    <span>Athlete</span>
+                    <strong>
+                        {{ review.to_athlete.first_name }}
+                        {{ review.to_athlete.last_name }}
+                    </strong>
+                </div>
+
+                <div class="info-item--boxed">
+                    <span>Coach</span>
+                    <strong>
+                        {{ review.author.first_name }}
+                        {{ review.author.last_name }}
+                    </strong>
+                </div>
+
+                <div class="info-item--boxed">
+                    <span>Date Created</span>
+                    <strong>{{ review.created_at|date:"F j, Y" }}</strong>
+                </div>
+
+                <div class="info-item--boxed">
+                    <span>Last Updated</span>
+                    <strong>{{ review.updated_at|date:"F j, Y" }}</strong>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Feedback content -->
+        <section class="content-panel dashboard-detail-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">COACH GUIDANCE</span>
+                    <h2>Your Feedback</h2>
+                </div>
+
+                <span class="dashboard-detail-icon">◎</span>
+            </div>
+
+            <div class="description-block">
+                <p>
+                    {{ review.feedback|default:"No feedback provided."|linebreaksbr }}
+                </p>
+            </div>
+
+        </section>
+
+        <!-- Related reflection -->
+        {% if review.reflection %}
+
+            <section class="content-panel dashboard-detail-section">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="section-label">ATHLETE DEVELOPMENT</span>
+                        <h2>Related Reflection</h2>
+                    </div>
+
+                    <span class="dashboard-detail-icon">✎</span>
+                </div>
+
+                <div class="info-grid">
+
+                    <div class="info-item--boxed">
+                        <span>Reflection Title</span>
+                        <strong>{{ review.reflection.title }}</strong>
+                    </div>
+
+                    <div class="info-item--boxed">
+                        <span>Athlete Rating</span>
+                        <strong>{{ review.reflection.rating }}/10</strong>
+                    </div>
+
+                </div>
+
+                <div class="description-block">
+                    <p>
+                        {{ review.reflection.reflection|default:"No reflection provided."|linebreaksbr }}
+                    </p>
+                </div>
+
+            </section>
+
+        {% endif %}
+
+        <!-- Actions -->
+        {% if request.user == review.author.user %}
+
+            <section class="content-panel dashboard-detail-section">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="section-label">MANAGE FEEDBACK</span>
+                        <h2>Feedback Actions</h2>
+                    </div>
+                </div>
+
+                <div class="content-actions">
+
+                    <a href="{% url 'coach-feedback-edit' review.pk %}"
+                       class="button button-primary">
+                        Edit Feedback
+                    </a>
+
+                    <a href="{% url 'coach-feedback-delete' review.pk %}"
+                       class="button button-secondary">
+                        Delete Feedback
+                    </a>
+
+                </div>
+
+            </section>
+
+        {% endif %}
+        <!-- Back link -->
+        <a href="{% url 'coach-dashboard-feedbacks' %}" class="back-link">
+            ← Back to My Feedback
+        </a>
+
+    </div>
+</section>
+{% endblock %}

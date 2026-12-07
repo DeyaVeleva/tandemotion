@@ -1,0 +1,46 @@
+{% extends "shared/base.html" %}
+
+{% block title %}{{ page_title }} | Coach Dashboard{% endblock %}
+
+{% block content %}
+<section class="workspace-layout">
+
+    {% include "profiles/partials/_coach_sidebar.html" %}
+
+    <div class="workspace-main dashboard-detail-page">
+
+        <header class="page-header dashboard-detail-header">
+            <div>
+                <p class="eyebrow">Coach Dashboard / Assignments</p>
+
+                <h1>{{ page_title }}</h1>
+
+                <p class="page-description">
+                    Create an assignment and provide instructions for your athletes.
+                </p>
+            </div>
+        </header>
+
+        <section class="content-panel dashboard-detail-section">
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">ATHLETE DEVELOPMENT</span>
+                    <h2>Assignment Details</h2>
+                </div>
+
+                <span class="dashboard-detail-icon">＋</span>
+            </div>
+
+            <form method="post" class="profile-form">
+                {% csrf_token %}
+                {% include "shared/_form.html" %}
+            </form>
+        </section>
+
+        <a href="{% url 'coach-dashboard-assignments' %}" class="back-link">
+            &larr; Back to My Assignments
+        </a>
+
+    </div>
+</section>
+{% endblock %}

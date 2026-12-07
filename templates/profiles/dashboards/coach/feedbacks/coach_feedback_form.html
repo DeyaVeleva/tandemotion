@@ -1,0 +1,49 @@
+{% extends "shared/base.html" %}
+
+{% block title %}{{ page_title }} | Coach Dashboard{% endblock %}
+
+{% block content %}
+<section class="workspace-layout">
+
+    {% include "profiles/partials/_coach_sidebar.html" %}
+
+    <div class="workspace-main">
+        <div class="content-container">
+
+            {% if review.training %}
+                <a href="{% url 'coach-training-reflection' review.training.pk review.pk %}"
+                   class="back-link">
+                    &larr; Back to Reflection
+                </a>
+            {% elif review.competition %}
+                <a href="{% url 'coach-competition-reflection' review.competition.pk review.pk %}"
+                   class="back-link">
+                    &larr; Back to Reflection
+                </a>
+            {% endif %}
+
+            <div class="content-panel form-card">
+
+                <header class="form-header">
+                    <p class="eyebrow">Coach Dashboard / Feedback</p>
+
+                    <h1 class="page-title">{{ page_title }}</h1>
+
+                    <p class="page-description">
+                        Share your feedback and guidance with your athlete.
+                    </p>
+                </header>
+
+                <form method="post"
+                      enctype="multipart/form-data"
+                      class="profile-form">
+                    {% include "shared/_form.html" %}
+                </form>
+
+            </div>
+
+        </div>
+    </div>
+
+</section>
+{% endblock %}

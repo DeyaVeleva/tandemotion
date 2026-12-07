@@ -1,5 +1,5 @@
 from django.urls import reverse_lazy
-from django.views.generic import ListView, CreateView, UpdateView, DeleteView, DetailView
+from django.views.generic import ListView, UpdateView, DeleteView, DetailView
 from coaching.forms import CompetitionForm
 from coaching.models import Competition
 
@@ -22,20 +22,10 @@ class CompetitionDetailView(DetailView):
         context=super().get_context_data(**kwargs)
         return context
 
-class CompetitionCreateView(CreateView):
-    model = Competition
-    form_class = CompetitionForm
-    template_name = 'coaching/public/competitions/competition_form.html'
-    success_url = reverse_lazy('competition-list')
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        return context
-
-
 class CompetitionUpdateView(UpdateView):
     model = Competition
     form_class = CompetitionForm
-    template_name = 'coaching/public/competitions/competition_form.html'
+    template_name = 'coaching/public/competitions/../templates/profiles/dashboards/coach/competitions/coach_competition_form.html'
     def get_success_url(self):
         return reverse_lazy('competition-detail', kwargs={'pk': self.object.pk})
 

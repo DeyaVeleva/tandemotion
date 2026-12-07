@@ -2,6 +2,7 @@ from django import forms
 from django.utils import timezone
 
 from coaching.models import Message, Competition, Assignment
+from profiles.models import AthleteProfile
 
 
 class MessageForm(forms.ModelForm):
@@ -91,9 +92,13 @@ class CompetitionForm(forms.ModelForm):
         return date
 
 class AssignmentForm(forms.ModelForm):
+    def __init__(self, *args, **kwargs):
+        coach = kwargs.pop('coach')
+        super(AssignmentForm, self).__init__(*args, **kwargs)
+        self.fields['athletes'].queryset = AthleteProfile.objects.filter(coaches = coach)
     class Meta:
         model = Assignment
-        exclude = ['status','created_at']
+        exclude = ['status','created_at', 'coach']
         widgets = {
             'title': forms.TextInput(attrs={'placeholder': 'Title'}),
             'athletes': forms.CheckboxSelectMultiple(attrs={'class': 'form-control'}),

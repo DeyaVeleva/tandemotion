@@ -1,0 +1,70 @@
+
+{% extends "shared/base.html" %}
+
+{% block title %}My Assignments | Athlete Dashboard{% endblock %}
+
+{% block content %}
+<section class="workspace-layout">
+
+    {% include "profiles/partials/_athlete_sidebar.html" %}
+
+    <div class="workspace-main">
+
+        <header class="page-header">
+            <p class="eyebrow">Athlete Dashboard / Assignments</p>
+            <h1>My Assignments</h1>
+            <p class="page-description">
+                View the assignments given to you by your coach,
+                including instructions and deadlines.
+            </p>
+        </header>
+
+        {% if assignments %}
+            <div class="content-list">
+
+                {% for assignment in assignments %}
+                    <a href="{% url 'athlete-assignment-details' assignment.pk %}"
+                       class="content-list-item content-list-item--interactive">
+
+                        <div>
+                            <h2>{{ assignment.title }}</h2>
+
+                            <p>
+                                {{ assignment.description|truncatewords:25 }}
+                            </p>
+
+                            <p>
+                                Deadline:
+                                {{ assignment.deadline|date:"F j, Y, H:i" }}
+                            </p>
+
+                            <p>
+                                Status:
+                                {% if assignment.is_completed %}
+                                    Completed
+                                {% else %}
+                                    Pending
+                                {% endif %}
+                            </p>
+                        </div>
+
+                        <span class="list-arrow">View details →</span>
+
+                    </a>
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+            <div class="content-panel">
+                <h2>No assignments yet</h2>
+                <p>
+                    You don't have any assignments from your coach yet.
+                    New assignments will appear here.
+                </p>
+            </div>
+        {% endif %}
+
+    </div>
+</section>
+{% endblock %}

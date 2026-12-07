@@ -1,0 +1,64 @@
+{% extends "shared/base.html" %}
+
+{% block title %}My Coach Feedback | TandeMotion{% endblock %}
+
+{% block content %}
+<section class="workspace-layout">
+
+    {% include "profiles/partials/_coach_sidebar.html" %}
+
+    <div class="workspace-main">
+
+        <header class="page-header">
+            <p class="eyebrow">Coach Dashboard</p>
+            <h1>My Feedback</h1>
+            <p class="page-description">
+                Review the feedback you have shared with athletes
+                and follow the guidance you have provided throughout their development.
+            </p>
+        </header>
+
+        {% if feedbacks %}
+
+            <div class="content-list">
+
+                {% for feedback in feedbacks %}
+
+                    <a href="{% url 'coach-feedback-details' feedback.pk %}"
+                       class="content-list-item content-list-link">
+
+                        <div>
+                            <h2>{{ feedback.title }}</h2>
+
+                            <p>
+                                Athlete: {{ feedback.to_athlete }}
+                            </p>
+
+                            <p>{{ feedback.event_title }}</p>
+
+                            <p>
+                                {{ feedback.created_at|date:"F j, Y" }}
+                            </p>
+
+                            <p>
+                                {{ feedback.feedback|truncatewords:30 }}
+                            </p>
+                        </div>
+
+                    </a>
+
+                {% endfor %}
+            </div>
+
+        {% else %}
+
+            <p class="empty-state">
+                You haven't provided any feedback to athletes yet.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+</section>
+{% endblock %}

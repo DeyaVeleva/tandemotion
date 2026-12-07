@@ -8,13 +8,13 @@
 
         {% if training %}
             <a href="{% url 'training-detail' training.pk %}"
-               class="profile-back">
+               class="back-link">
                 &larr; Back to Training
             </a>
         {% endif %}
 
         <header class="page-header">
-            <p class="profile-label">TandeMotion / Reflections</p>
+            <p class="eyebrow">TandeMotion / Reflections</p>
             <h1 class="page-title">{{ page_title|default:"My Reflections" }}</h1>
             <p class="page-description">{{ page_description|default:"All your training reflections in one place." }}</p>
         </header>

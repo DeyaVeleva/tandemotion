@@ -48,16 +48,14 @@ class AthleteReflectionForm(forms.ModelForm):
 class CoachFeedbackForm(forms.ModelForm):
     class Meta:
         model = CoachFeedback
-        exclude = ['created_at', 'updated_at', 'training', 'competition', 'to_athlete'] #click on the athletes reflection
+        exclude = ['created_at', 'updated_at', 'training', 'competition', 'to_athlete', 'author', 'reflection'] #click on the athletes reflection
         widgets = {
             'title': forms.TextInput(attrs={'placeholder': 'Title'}),
             'feedback': forms.Textarea(attrs={'placeholder': 'Feedback'}),
-            'author': forms.Select(attrs={'placeholder': 'Coach'}),
         }
         labels = {
             'title': 'Title',
             'feedback': 'Feedback',
-            'author': 'Coach',
         }
         help_texts = {
             'feedback': 'Type what your feedback is.',
@@ -69,7 +67,4 @@ class CoachFeedbackForm(forms.ModelForm):
             'feedback': {
                 'required': 'Please, enter a feedback.',
             },
-            'author': {
-                'required': 'Please, select a coach.',
-            }
         }

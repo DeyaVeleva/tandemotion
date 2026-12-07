@@ -1,0 +1,105 @@
+
+{% extends "shared/base.html" %}
+
+{% block title %}{{ assignment.title }} | Athlete Dashboard{% endblock %}
+
+{% block content %}
+<section class="workspace-layout">
+
+    {% include "profiles/partials/_athlete_sidebar.html" %}
+
+    <div class="workspace-main dashboard-detail-page">
+
+        <header class="page-header dashboard-detail-header">
+            <div>
+                <p class="eyebrow">Athlete Dashboard / Assignments</p>
+                <h1>{{ assignment.title }}</h1>
+                <p class="page-description">
+                    View your assignment instructions, deadline and coach information.
+                </p>
+            </div>
+
+            <span class="status {% if completion_record and completion_record.completed %}status--success{% else %}status--pending{% endif %}">
+                {% if completion_record and completion_record.completed %}
+                    Completed
+                {% else %}
+                    Pending
+                {% endif %}
+            </span>
+        </header>
+
+        <!-- Assignment overview -->
+        <section class="content-panel dashboard-detail-section">
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">ASSIGNMENT INFORMATION</span>
+                    <h2>Assignment Overview</h2>
+                </div>
+                <span class="dashboard-detail-icon">▤</span>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-item info-item--boxed">
+                    <span>Deadline</span>
+                    <strong>{{ assignment.deadline|date:"F j, Y, H:i" }}</strong>
+                </div>
+
+                <div class="info-item info-item--boxed">
+                    <span>Status</span>
+                    <strong>
+                        {% if completion_record and completion_record.completed %}
+                            Completed
+                        {% else %}
+                            Pending
+                        {% endif %}
+                    </strong>
+                </div>
+
+                <div class="info-item info-item--boxed">
+                    <span>Assigned By</span>
+                    <strong>
+                        {{ assignment.coach.first_name }} {{ assignment.coach.last_name }}
+                    </strong>
+                </div>
+
+                <div class="info-item info-item--boxed">
+                    <span>Created</span>
+                    <strong>{{ assignment.created_at|date:"F j, Y" }}</strong>
+                </div>
+            </div>
+
+            {% if not completion_record or not completion_record.completed %}
+                <form method="post">
+                    {% csrf_token %}
+                    <button type="submit" name="action" value="complete" class="button button-primary">
+                        Mark as Completed
+                    </button>
+                </form>
+            {% else %}
+                <p class="status status--success">You have completed this assignment!</p>
+            {% endif %}
+
+        </section>
+
+        <!-- Assignment instructions -->
+        <section class="content-panel dashboard-detail-section">
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">YOUR TASK</span>
+                    <h2>Instructions</h2>
+                </div>
+                <span class="dashboard-detail-icon">☰</span>
+            </div>
+
+            <div class="description-block description-block--large">
+                <p>{{ assignment.description|default:"No instructions provided." }}</p>
+            </div>
+        </section>
+
+        <a href="{% url 'athlete-dashboard-assignments' %}" class="back-link">
+            ← Back to My Assignments
+        </a>
+
+    </div>
+</section>
+{% endblock %}

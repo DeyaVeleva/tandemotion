@@ -3,7 +3,7 @@
 {% block title %}{{ review.title }} | Reflection Details{% endblock %}
 
 {% block content %}
-<section class="athlete-workspace">
+<section class="workspace-layout">
 
     {% if request.user.athlete_profile %}
         {% include "profiles/partials/_athlete_sidebar.html" %}
@@ -11,12 +11,12 @@
         {% include "profiles/partials/_coach_sidebar.html" %}
     {% endif %}
 
-    <div class="workspace-content training-detail-page">
+    <div class="workspace-main dashboard-detail-page">
 
         <!-- Header -->
-        <header class="training-detail-header">
+        <header class="page-header dashboard-detail-header">
             <div>
-                <p class="profile-label">
+                <p class="eyebrow">
                     Dashboard / Reflections
                 </p>
 
@@ -28,27 +28,27 @@
             </div>
 
             {% if review.training %}
-                <span class="training-status completed">Training Reflection</span>
+                <span class="status status--success">Training Reflection</span>
             {% elif review.competition %}
-                <span class="training-status completed">Competition Reflection</span>
+                <span class="status status--success">Competition Reflection</span>
             {% endif %}
         </header>
 
         <!-- Reflection overview -->
-        <section class="training-overview-card">
+        <section class="content-panel dashboard-detail-section">
 
-            <div class="training-card-heading">
+            <div class="section-heading">
                 <div>
-                    <span class="training-card-label">REFLECTION INFORMATION</span>
+                    <span class="section-label">REFLECTION INFORMATION</span>
                     <h2>Reflection Overview</h2>
                 </div>
 
-                <span class="training-card-icon">✎</span>
+                <span class="dashboard-detail-icon">✎</span>
             </div>
 
-            <div class="training-info-grid">
+            <div class="info-grid">
 
-                <div class="training-info-item">
+                <div class="info-item--boxed">
                     <span>Event</span>
 
                     {% if review.training %}
@@ -58,7 +58,7 @@
                     {% endif %}
                 </div>
 
-                <div class="training-info-item">
+                <div class="info-item--boxed">
                     <span>Author</span>
                     <strong>
                         {{ review.author.first_name }}
@@ -66,17 +66,17 @@
                     </strong>
                 </div>
 
-                <div class="training-info-item">
+                <div class="info-item--boxed">
                     <span>Rating</span>
                     <strong>{{ review.rating }}/10</strong>
                 </div>
 
-                <div class="training-info-item">
+                <div class="info-item--boxed">
                     <span>Date Created</span>
                     <strong>{{ review.created_at|date:"F j, Y" }}</strong>
                 </div>
 
-                <div class="training-info-item">
+                <div class="info-item--boxed">
                     <span>Last Updated</span>
                     <strong>{{ review.updated_at|date:"F j, Y" }}</strong>
                 </div>
@@ -85,18 +85,18 @@
         </section>
 
         <!-- Main goals -->
-        <section class="training-management-card">
+        <section class="content-panel dashboard-detail-section">
 
-            <div class="training-card-heading">
+            <div class="section-heading">
                 <div>
-                    <span class="training-card-label">YOUR DEVELOPMENT</span>
+                    <span class="section-label">YOUR DEVELOPMENT</span>
                     <h2>Main Goals</h2>
                 </div>
 
-                <span class="training-card-icon">◎</span>
+                <span class="dashboard-detail-icon">◎</span>
             </div>
 
-            <div class="training-description">
+            <div class="description-block">
                 <p>
                     {{ review.main_goals|default:"No main goals provided."|linebreaksbr }}
                 </p>
@@ -105,18 +105,18 @@
         </section>
 
         <!-- Reflection -->
-        <section class="training-management-card">
+        <section class="content-panel dashboard-detail-section">
 
-            <div class="training-card-heading">
+            <div class="section-heading">
                 <div>
-                    <span class="training-card-label">PERSONAL REFLECTION</span>
+                    <span class="section-label">PERSONAL REFLECTION</span>
                     <h2>What I Learned</h2>
                 </div>
 
-                <span class="training-card-icon">✎</span>
+                <span class="dashboard-detail-icon">✎</span>
             </div>
 
-            <div class="training-description">
+            <div class="description-block">
                 <p>
                     {{ review.reflection|default:"No reflection provided."|linebreaksbr }}
                 </p>
@@ -127,38 +127,38 @@
         <!-- Actions -->
         {% if request.user == review.author.user %}
 
-            <section class="training-management-card">
+            <section class="content-panel dashboard-detail-section">
 
-                <div class="training-card-heading">
+                <div class="section-heading">
                     <div>
-                        <span class="training-card-label">MANAGE REFLECTION</span>
+                        <span class="section-label">MANAGE REFLECTION</span>
                         <h2>Reflection Actions</h2>
                     </div>
                 </div>
 
-                <div class="training-reflection-actions">
+                <div class="content-actions">
 
                     {% if review.training %}
 
                         <a href="{% url 'reflection-edit' review.training.pk review.pk %}"
-                           class="reflection-action-primary">
+                           class="button button-primary">
                             Edit Reflection
                         </a>
 
                         <a href="{% url 'reflection-delete' review.training.pk review.pk %}"
-                           class="reflection-action-secondary">
+                           class="button button-secondary">
                             Delete Reflection
                         </a>
 
                     {% elif review.competition %}
 
                         <a href="{% url 'competition-reflection-edit' review.competition.pk review.pk %}"
-                           class="reflection-action-primary">
+                           class="button button-primary">
                             Edit Reflection
                         </a>
 
                         <a href="{% url 'competition-reflection-delete' review.competition.pk review.pk %}"
-                           class="reflection-action-secondary">
+                           class="button button-secondary">
                             Delete Reflection
                         </a>
 

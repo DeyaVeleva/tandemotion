@@ -6,8 +6,14 @@ from profiles.views import home_page_view, AthleteProfileDetailView, CoachProfil
     add_role_view, AthleteDashboardView, CoachDashboardView, AthleteTrainingsView, CoachTrainingsView, \
     AthleteTrainingDetailView, CoachTrainingDetailView, AthleteCompetitionsView, AthleteCompetitionDetailView, \
     CoachCompetitionsView, CoachCompetitionDetailView, AthleteCoachesView, CoachAthletesView, CoachAddAthletesView, \
-    CoachRemoveAthletesView, CoachAssignmentsView, CoachCompetitionsCreateView
+    CoachRemoveAthletesView, CoachAssignmentsView, CoachCompetitionsCreateView, CoachTrainingsCreateView, \
+    CoachAssignmentsCreateView, CoachAssignmentsDetailView, AthleteAssignmentsView, AthleteAssignmentsDetailView
 from django.contrib.auth import views as auth_views
+
+from reviews.views import MyReflectionsListView, CoachReflectionsListView, \
+    CoachTrainingReflectionDetailView, CoachCompetitionReflectionDetailView, CoachFeedbackListView, \
+    AthleteCoachFeedbackListView, CoachFeedbackDetailView, CoachFeedbackCreateView, CoachFeedbackUpdateView, \
+    CoachFeedbackDeleteView, AthleteCoachFeedbackDetailView
 
 urlpatterns = [
     path('register/', register_view, name='register'),
@@ -30,17 +36,39 @@ urlpatterns = [
             path('athlete/<int:pk>/', AthleteTrainingDetailView.as_view(), name='athlete-training-details'),
             path('coach/', CoachTrainingsView.as_view(), name='coach-dashboard-trainings'),
             path('coach/<int:pk>/', CoachTrainingDetailView.as_view(), name='coach-training-details'),
+            path('coach/create', CoachTrainingsCreateView.as_view(), name='coach-training-create'),
         ])),
         path('competitions/', include([
             path('athlete/', AthleteCompetitionsView.as_view(), name='athlete-dashboard-competitions'),
             path('athlete/<int:pk>/', AthleteCompetitionDetailView.as_view(), name='athlete-competition-details'),
             path('coach/', CoachCompetitionsView.as_view(), name='coach-dashboard-competitions'),
-            path('coach/<int:pk>', CoachCompetitionDetailView.as_view(), name='coach-competition-details'),
-            path('coach/create', CoachCompetitionsCreateView.as_view(), name='coach-competition-create'),
+            path('coach/<int:pk>/', CoachCompetitionDetailView.as_view(), name='coach-competition-details'),
+            path('coach/create/', CoachCompetitionsCreateView.as_view(), name='coach-competition-create'),
 
         ])),
         path('assignments/', include([
             path('coach/', CoachAssignmentsView.as_view(), name='coach-dashboard-assignments'),
+            path('coach/create/', CoachAssignmentsCreateView.as_view(), name='coach-assignments-create' ),
+            path('coach/<int:pk>/', CoachAssignmentsDetailView.as_view(), name='coach-assignments-details' ),
+
+            path('athlete/', AthleteAssignmentsView.as_view(), name='athlete-dashboard-assignments'),
+            path('athlete/<int:pk>/', AthleteAssignmentsDetailView.as_view(), name='athlete-assignment-details' ),
+        ])),
+        path('my-reflections/', MyReflectionsListView.as_view(), name='my-reflection-list'),
+        path('reflections/', include([
+            path('coach/', CoachReflectionsListView.as_view(), name='coach-reflection-list'),
+            path('coach/training_reflection/<int:training_pk>/<int:pk>/', CoachTrainingReflectionDetailView.as_view(), name='coach-training-reflection'),
+            path('coach/competition_reflection/<int:competition_pk>/<int:pk>/', CoachCompetitionReflectionDetailView.as_view(), name='coach-competition-reflection'),
+        ])),
+
+        path('feedbacks/', include([
+            path('coach', CoachFeedbackListView.as_view(), name='coach-dashboard-feedbacks'),
+            path('coach/<int:pk>/', CoachFeedbackDetailView.as_view(), name='coach-feedback-details'),
+            path('coach/create/<int:pk>/', CoachFeedbackCreateView.as_view(), name='coach-feedback-create'),
+            path('coach/edit/<int:pk>/', CoachFeedbackUpdateView.as_view(), name='coach-feedback-edit'),
+            path('coach/delete/<int:pk>/', CoachFeedbackDeleteView.as_view(), name='coach-feedback-delete'),
+            path('athlete/', AthleteCoachFeedbackListView.as_view(), name='athlete-dashboard-feedbacks'),
+            path('athlete/<int:pk>', AthleteCoachFeedbackDetailView.as_view(), name='athlete-feedback-details'),
         ]))
     ])),
     path('athletes/', include([

@@ -1,0 +1,72 @@
+
+{% extends "shared/base.html" %}
+
+{% block title %}My Assignments | Coach Dashboard{% endblock %}
+
+{% block content %}
+<section class="workspace-layout">
+
+    {% include "profiles/partials/_coach_sidebar.html" %}
+
+    <div class="workspace-main">
+
+        <header class="page-header">
+            <p class="eyebrow">Coach Dashboard / Assignments</p>
+            <h1>My Assignments</h1>
+            <p class="page-description">
+                Manage the assignments you have given to your athletes,
+                including deadlines and completion status.
+            </p>
+            <a href="{% url 'coach-assignments-create' %}" class="button button-secondary">
+                + Add Assignment
+            </a>
+        </header>
+
+        {% if assignments %}
+            <div class="content-list">
+
+                {% for assignment in assignments %}
+                    <a href="{% url 'coach-assignments-details' assignment.pk %}"
+                       class="content-list-item content-list-item--interactive">
+
+                        <div>
+                            <h2>{{ assignment.title }}</h2>
+
+                            <p>
+                                {{ assignment.description|truncatewords:25 }}
+                            </p>
+
+                            <p>
+                                Deadline: {{ assignment.deadline|date:"F j, Y, H:i" }}
+                            </p>
+
+                            <p>
+                                Completion:
+                                {{ assignment.completed_count }} of {{ assignment.athlete_count }} athletes completed
+                            </p>
+
+                            <p>
+                                Assigned athletes: {{ assignment.athletes.count }}
+                            </p>
+                        </div>
+
+                        <span class="list-arrow">View details →</span>
+
+                    </a>
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+            <div class="content-panel">
+                <h2>No assignments yet</h2>
+                <p>
+                    You haven't created any assignments for your athletes yet.
+                    Your assignments will appear here.
+                </p>
+            </div>
+        {% endif %}
+
+    </div>
+</section>
+{% endblock %}

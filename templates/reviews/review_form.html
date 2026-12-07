@@ -5,21 +5,21 @@
 {% block content %}
 <section class="page-layout">
     <div class="content-container">
-        
+
 
         {% if training %}
-            <a href="{% url 'reflection-list' training.pk %}" class="profile-back">
+            <a href="{% url 'reflection-list' training.pk %}" class="back-link">
                 &larr; Back to Reviews
             </a>
         {% elif competition %}
-            <a href="{% url 'competition-reflection-list' competition.pk %}" class="profile-back">
+            <a href="{% url 'competition-reflection-list' competition.pk %}" class="back-link">
                 &larr; Back to Reviews
             </a>
         {% endif %}
 
         <div class="content-panel form-card">
             <header class="form-header">
-                <p class="profile-label">TandeMotion / Forms</p>
+                <p class="eyebrow">TandeMotion / Forms</p>
 
                 <h1 class="page-title">{{ page_title }}</h1>
 

@@ -30,8 +30,14 @@
             Assignments
         </a>
 
-        <a href="#" class="sidebar-link">
+        <a href="{% url 'coach-dashboard-feedbacks' %}"
+           class="sidebar-link {% if request.resolver_match.url_name == 'coach-dashboard-feedbacks' %}active{% endif %}">
             Coach Feedback
+        </a>
+
+        <a href="{% url 'coach-reflection-list' %}"
+           class="sidebar-link {% if request.resolver_match.url_name == 'coach-reflection-list' %}active{% endif %}">
+            Athlete Reflections
         </a>
 
     </nav>
