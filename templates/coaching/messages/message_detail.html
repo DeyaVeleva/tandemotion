@@ -1,0 +1,124 @@
+
+{% extends "shared/base.html" %}
+
+{% block title %}{{ message.title }} | Messages{% endblock %}
+
+{% block content %}
+<section class="workspace-layout">
+
+    {% if request.user.athlete_profile %}
+        {% include "profiles/partials/_athlete_sidebar.html" %}
+    {% elif request.user.coach_profile %}
+        {% include "profiles/partials/_coach_sidebar.html" %}
+    {% endif %}
+
+    <div class="workspace-main dashboard-detail-page">
+
+        <header class="page-header dashboard-detail-header">
+            <div>
+                <p class="eyebrow">
+                    {% if request.user.athlete_profile %}
+                        Athlete Dashboard / Messages
+                    {% else %}
+                        Coach Dashboard / Messages
+                    {% endif %}
+                </p>
+
+                <h1>{{ message.title }}</h1>
+
+                <p class="page-description">
+                    View the full message and its details.
+                </p>
+            </div>
+
+            <span class="status status--pending">
+                {{ message.created_at|date:"F j, Y" }}
+            </span>
+        </header>
+
+        <!-- Message information -->
+        <section class="content-panel dashboard-detail-section">
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">MESSAGE INFORMATION</span>
+                    <h2>Message Details</h2>
+                </div>
+
+                <span class="dashboard-detail-icon">✉</span>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-item--boxed">
+                    <span>From</span>
+                    <strong>
+                        {{ message.coach.first_name }}
+                        {{ message.coach.last_name }}
+                    </strong>
+                </div>
+
+                <div class="info-item--boxed">
+                    <span>Date sent</span>
+                    <strong>{{ message.created_at|date:"F j, Y" }}</strong>
+                </div>
+
+                <div class="info-item--boxed">
+                    <span>Time sent</span>
+                    <strong>{{ message.created_at|date:"H:i" }}</strong>
+                </div>
+
+                <div class="info-item--boxed">
+                    <span>Recipients</span>
+                    <strong>{{ message.athletes.count }}</strong>
+                </div>
+            </div>
+
+            <div class="description-block">
+                <span>Message</span>
+                <p>{{ message.message|linebreaksbr }}</p>
+            </div>
+        </section>
+
+        <!-- Recipients -->
+        {% if request.user.coach_profile %}
+            <section class="content-panel dashboard-detail-section">
+                <div class="section-heading">
+                    <div>
+                        <span class="section-label">RECIPIENTS</span>
+                        <h2>Sent To</h2>
+                    </div>
+
+                    <span class="count">
+                        {{ message.athletes.count }}
+                    </span>
+                </div>
+
+                <div class="dashboard-people-grid">
+                    {% for athlete in message.athletes.all %}
+                        <a href="{% url 'athlete-details' athlete.pk %}"
+                           class="content-list-item dashboard-person-row">
+
+                            <div class="person-avatar">
+                                {{ athlete.first_name|first|upper }}
+                            </div>
+
+                            <div>
+                                <strong>
+                                    {{ athlete.first_name }} {{ athlete.last_name }}
+                                </strong>
+                                <span>View athlete profile →</span>
+                            </div>
+                        </a>
+                    {% empty %}
+                        <p class="empty-state">No recipients found.</p>
+                    {% endfor %}
+                </div>
+            </section>
+        {% endif %}
+
+        <a href="{% url 'message-list' %}" class="back-link">
+            ← Back to Messages
+        </a>
+
+    </div>
+</section>
+{% endblock %}

@@ -14,6 +14,15 @@
             <p class="page-description">{{ page_description }}</p>
         </header>
 
+        <div class="training-summary">
+            <p>
+                <strong>{{ training_summary.total }}</strong> Total trainings
+                <span>·</span>
+                <strong>{{ training_summary.upcoming }}</strong> Upcoming
+                <span>·</span>
+                <strong>{{ training_summary.completed }}</strong> Completed
+            </p>
+        </div>
         {% if trainings %}
             <div class="card-grid">
                 {% for training in trainings %}

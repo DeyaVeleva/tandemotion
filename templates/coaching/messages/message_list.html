@@ -1,0 +1,94 @@
+
+{% extends "shared/base.html" %}
+
+{% block title %}Messages | Dashboard{% endblock %}
+
+{% block content %}
+<section class="workspace-layout">
+
+    {% if request.user.athlete_profile %}
+        {% include "profiles/partials/_athlete_sidebar.html" %}
+    {% elif request.user.coach_profile %}
+        {% include "profiles/partials/_coach_sidebar.html" %}
+    {% endif %}
+
+    <div class="workspace-main">
+
+        <header class="page-header">
+            <p class="eyebrow">
+                {% if request.user.athlete_profile %}
+                    Athlete Dashboard / Messages
+                {% else %}
+                    Coach Dashboard / Messages
+                {% endif %}
+            </p>
+
+            <h1>Messages</h1>
+
+            <p class="page-description">
+                {% if request.user.athlete_profile %}
+                    View messages and feedback from your coaches.
+                {% else %}
+                    View messages sent to your athletes.
+                {% endif %}
+            </p>
+        </header>
+
+        {% if messages %}
+            <div class="content-list">
+
+                {% for message in messages %}
+                    <a href="{% url 'message-detail' message.pk %}"
+                       class="content-list-item content-list-item--interactive">
+
+                        <div>
+                            <h2>{{ message.title }}</h2>
+
+                            {% if request.user.athlete_profile %}
+                                <p>
+                                    From: {{ message.coach.first_name }}
+                                    {{ message.coach.last_name }}
+                                </p>
+                            {% else %}
+                                <p>
+                                    To:
+                                    {% for athlete in message.athletes.all %}
+                                        {{ athlete.first_name }} {{ athlete.last_name }}{% if not forloop.last %}, {% endif %}
+                                    {% endfor %}
+                                </p>
+                            {% endif %}
+
+                            <p>
+                                {{ message.created_at|date:"F j, Y · H:i" }}
+                            </p>
+
+                            <p>
+                                {{ message.message|truncatewords:20 }}
+                            </p>
+                        </div>
+
+                        <span class="list-arrow">
+                            View message →
+                        </span>
+
+                    </a>
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+            <div class="content-panel">
+                <h2>No messages yet</h2>
+                <p>
+                    {% if request.user.athlete_profile %}
+                        Messages from your coaches will appear here.
+                    {% else %}
+                        Messages sent to your athletes will appear here.
+                    {% endif %}
+                </p>
+            </div>
+        {% endif %}
+
+    </div>
+</section>
+{% endblock %}

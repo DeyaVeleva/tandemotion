@@ -7,7 +7,8 @@ from profiles.views import home_page_view, AthleteProfileDetailView, CoachProfil
     AthleteTrainingDetailView, CoachTrainingDetailView, AthleteCompetitionsView, AthleteCompetitionDetailView, \
     CoachCompetitionsView, CoachCompetitionDetailView, AthleteCoachesView, CoachAthletesView, CoachAddAthletesView, \
     CoachRemoveAthletesView, CoachAssignmentsView, CoachCompetitionsCreateView, CoachTrainingsCreateView, \
-    CoachAssignmentsCreateView, CoachAssignmentsDetailView, AthleteAssignmentsView, AthleteAssignmentsDetailView
+    CoachAssignmentsCreateView, CoachAssignmentsDetailView, AthleteAssignmentsView, AthleteAssignmentsDetailView, \
+    CoachTrainingsUpdateView, CoachTrainingsDeleteView, ConfirmDeleteView
 from django.contrib.auth import views as auth_views
 
 from reviews.views import MyReflectionsListView, CoachReflectionsListView, \
@@ -16,6 +17,7 @@ from reviews.views import MyReflectionsListView, CoachReflectionsListView, \
     CoachFeedbackDeleteView, AthleteCoachFeedbackDetailView
 
 urlpatterns = [
+    path('delete/<int:pk>/confirm/', ConfirmDeleteView.as_view(), name='confirm-delete'),
     path('register/', register_view, name='register'),
     path('complete-profile/', complete_profile_view, name='complete-profile'),
     path('add-role/',  add_role_view, name='add-role'),
@@ -34,9 +36,13 @@ urlpatterns = [
         path('trainings/', include([
             path('athlete/', AthleteTrainingsView.as_view(), name='athlete-dashboard-trainings'),
             path('athlete/<int:pk>/', AthleteTrainingDetailView.as_view(), name='athlete-training-details'),
-            path('coach/', CoachTrainingsView.as_view(), name='coach-dashboard-trainings'),
-            path('coach/<int:pk>/', CoachTrainingDetailView.as_view(), name='coach-training-details'),
-            path('coach/create', CoachTrainingsCreateView.as_view(), name='coach-training-create'),
+            path('coach/', include([
+                path('', CoachTrainingsView.as_view(), name='coach-dashboard-trainings'),
+                path('<int:pk>/', CoachTrainingDetailView.as_view(), name='coach-training-details'),
+                path('create/', CoachTrainingsCreateView.as_view(), name='coach-training-create'),
+                path('edit/<int:pk>/', CoachTrainingsUpdateView.as_view(), name='coach-trainings-update'),
+                path('delete/<int:pk>/', CoachTrainingsDeleteView.as_view(), name='coach-trainings-delete'),
+            ])),
         ])),
         path('competitions/', include([
             path('athlete/', AthleteCompetitionsView.as_view(), name='athlete-dashboard-competitions'),

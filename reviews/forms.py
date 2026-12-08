@@ -6,20 +6,18 @@ from reviews.models import AthleteReflection, CoachFeedback
 class AthleteReflectionForm(forms.ModelForm):
     class Meta:
         model = AthleteReflection
-        exclude = ['created_at', 'updated_at', 'training', 'competition'] # when you click on it you can write reflection about it so you shouldnt choose which training or competition your writing about
+        exclude = ['created_at', 'updated_at', 'training', 'competition', 'author']
         widgets = {
             'title': forms.TextInput(attrs={'placeholder': 'Title'}),
             'rating':forms.NumberInput(attrs={ 'placeholder': 'Rating'}),
             'main_goals': forms.Textarea(attrs={'placeholder': 'Main Goals'}),
             'reflection': forms.Textarea(attrs={'placeholder': 'Reflection'}),
-            'author': forms.Select(attrs={'placeholder': 'Athlete'}),
         }
         labels = {
             'title': 'Title',
             'rating': 'Rating',
             'main_goals': 'Main Goals',
             'reflection': 'Reflection',
-            'author': 'Athlete',
         }
         help_texts = {
             'rating': 'Rate your experience from 1 to 10.',
@@ -39,16 +37,13 @@ class AthleteReflectionForm(forms.ModelForm):
             'reflection': {
                 'required': 'Please, enter your reflection.',
             },
-            'author': {
-                'required': 'Please, select an athlete.',
-            }
 
         }
 
 class CoachFeedbackForm(forms.ModelForm):
     class Meta:
         model = CoachFeedback
-        exclude = ['created_at', 'updated_at', 'training', 'competition', 'to_athlete', 'author', 'reflection'] #click on the athletes reflection
+        exclude = ['created_at', 'updated_at', 'training', 'competition', 'to_athlete', 'author', 'reflection']
         widgets = {
             'title': forms.TextInput(attrs={'placeholder': 'Title'}),
             'feedback': forms.Textarea(attrs={'placeholder': 'Feedback'}),

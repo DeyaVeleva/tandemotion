@@ -27,7 +27,7 @@ SECRET_KEY = os.getenv('SECRET_KEY')
 AUTH_USER_MODEL = 'profiles.User'
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.getenv('DEBUG') == 'True'
-
+CELERY_BROKER_URL = os.getenv('CELERY_BROKER_URL')
 ALLOWED_HOSTS = os.getenv('ALLOWED_HOSTS').strip().split(',')
 
 CSRF_TRUSTED_ORIGINS = [

@@ -33,3 +33,5 @@ htmlcov/
 .pytest_cache/
 
 /staticfiles/
+
+celerybeat-schedule*

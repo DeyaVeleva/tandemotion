@@ -1,11 +1,14 @@
 from http.client import responses
 
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
+from django.contrib import messages
 from django.db.models import Exists, OuterRef, Q, When, F, Value, IntegerField, Case
 from django.db.models.aggregates import Count
 from django.http import Http404, HttpResponseBadRequest
 from django.shortcuts import render, redirect, get_object_or_404
-from django.urls import reverse_lazy
+from django.urls import reverse_lazy, reverse
+from django.utils import timezone
+from django.utils.http import urlencode
 from django.views import View
 from django.views.generic import DetailView, ListView, CreateView, UpdateView, DeleteView, TemplateView
 
@@ -17,7 +20,7 @@ from django.contrib.auth import login
 from django.contrib.auth.models import Group
 from django.contrib.auth.decorators import login_required
 from reviews.models import AthleteReflection
-from trainings.forms import TrainingForm
+from trainings.forms import TrainingForm, TrainingDeleteForm
 from trainings.models import Training, TrainingAttendance
 
 # Home Page:
@@ -29,6 +32,44 @@ def home_page_view(request):
 def custom_404(request, exception):
     return render(request, '404.html', status=404)
 
+class ConfirmDeleteView(LoginRequiredMixin, DeleteView):
+    template_name = 'shared/confirm_delete.html'
+
+    model_map = {
+        'training': (Training, 'coaches__user'),
+    }
+    allowed_cancel_urls = {
+        'coach-training-details': 'coach-training-details',
+    }
+    allowed_success_urls = {
+        'coach-dashboard-trainings': 'coach-dashboard-trainings',
+    }
+
+    def get_model(self):
+        model_key = self.request.GET.get('model')
+        entry = self.model_map.get(model_key)
+        if not entry:
+            raise Http404("Invalid or missing model parameter.")
+        return entry
+
+    def get_queryset(self):
+        model_class, owner_field = self.get_model()
+        return model_class.objects.filter(**{owner_field: self.request.user}).distinct()
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        cancel_url_name = self.request.GET.get('cancel_url_name')
+        if cancel_url_name not in self.allowed_cancel_urls:
+            raise Http404("Invalid or missing cancel_url_name.")
+        context['cancel_url_name'] = self.allowed_cancel_urls[cancel_url_name]
+        return context
+
+    def get_success_url(self):
+        success_url_name = self.request.GET.get('success_url_name')
+        return reverse(self.allowed_success_urls.get(success_url_name, 'home'))
+
+    def post(self, request, *args, **kwargs):
+        return self.delete(request, *args, **kwargs)
 # Athlete Profile Views:
 class AthleteProfileDetailView(DetailView):
     model = AthleteProfile
@@ -441,9 +482,12 @@ class CoachTrainingDetailView(LoginRequiredMixin, UserPassesTestMixin, DetailVie
                 attendance.attended = str(athlete.pk) in athlete_ids
                 attendance.save()
         if action == 'complete':
-            self.object.is_completed = True
-            self.object.save()
-
+            if self.object.start > timezone.now():
+                messages.error(request, 'You cannot complete a training before it started!')
+            else:
+                self.object.is_completed = True
+                self.object.save()
+                messages.success(request, 'Training Completed!')
         return redirect ('coach-training-details', pk=self.object.pk)
 
 class CoachTrainingsCreateView(LoginRequiredMixin, UserPassesTestMixin, CreateView):
@@ -460,6 +504,49 @@ class CoachTrainingsCreateView(LoginRequiredMixin, UserPassesTestMixin, CreateVi
         response = super().form_valid(form)
         self.object.coaches.add(self.request.user.coach_profile)
         return response
+
+class CoachTrainingsUpdateView(LoginRequiredMixin, UserPassesTestMixin, UpdateView):
+    form_class = TrainingForm
+    context_object_name = 'training'
+    template_name = 'profiles/dashboards/coach/trainings/coach_training_form.html'
+
+    def get_success_url(self):
+        if self.object.coaches.filter(pk=self.request.user.coach_profile.pk).exists():
+            return reverse('coach-training-details', kwargs={'pk':self.object.pk})
+        return reverse('coach-dashboard-trainings')
+    def test_func(self):
+        return (
+                self.request.user.groups.filter(name='Coach').exists()
+                and hasattr(self.request.user, 'coach_profile')
+        )
+    def get_queryset(self):
+        return Training.objects.filter(coaches=self.request.user.coach_profile)
+
+class CoachTrainingsDeleteView(LoginRequiredMixin, UserPassesTestMixin, DetailView):
+    model = Training
+    context_object_name = 'training'
+    template_name = 'profiles/dashboards/coach/trainings/coach_training_form.html'
+    def get_queryset(self):
+        return Training.objects.filter(coaches=self.request.user.coach_profile)
+    def test_func(self):
+        return (
+                self.request.user.groups.filter(name='Coach').exists()
+                and hasattr(self.request.user, 'coach_profile')
+        )
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['form']= TrainingDeleteForm(instance=self.object)
+        context['is_delete']=True
+        context['cancel_url_name']='coach-training-details'
+        context['object'] = self.object
+        base_url = reverse('confirm-delete', kwargs={'pk':self.object.pk})
+        params = urlencode({
+            'model':'training',
+            'cancel_url_name':'coach-training-details',
+            'success_url_name':'coach-dashboard-trainings',
+        })
+        context['confirm_url'] = base_url + '?' + params
+        return context
 
 class CoachCompetitionsView(LoginRequiredMixin, TemplateView):
     template_name = 'profiles/dashboards/coach/competitions/coach_competitions.html'

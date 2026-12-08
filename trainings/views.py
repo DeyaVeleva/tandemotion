@@ -3,6 +3,8 @@ from django.urls import reverse_lazy
 from django.views.generic import ListView, DetailView, UpdateView, DeleteView
 from trainings.forms import TrainingForm
 from trainings.models import Training
+from asgiref.sync import async_to_sync
+from trainings.tasks import get_training_summary
 
 
 class TrainingListView(ListView):
@@ -13,6 +15,7 @@ class TrainingListView(ListView):
         context = super(TrainingListView, self).get_context_data(**kwargs)
         context[ 'page_title'] = 'Trainings'
         context['page_description'] = 'Training list.'
+        context['training_summary'] = async_to_sync(get_training_summary)()
         return context
 
 class TrainingDetailView(DetailView):

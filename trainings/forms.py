@@ -8,7 +8,7 @@ from trainings.models import Training, TrainingType, TrainingAttendance
 class TrainingForm(forms.ModelForm):
     class Meta:
         model = Training
-        fields = '__all__'
+        exclude = ['is_completed', 'reminder_sent']
         widgets = {
             'title': forms.TextInput(attrs={'placeholder': 'Title'}),
             'start': forms.DateTimeInput(attrs={'type': 'datetime-local'}),
@@ -55,14 +55,24 @@ class TrainingForm(forms.ModelForm):
 
     def clean_start(self):
         start = self.cleaned_data.get('start')
-        if start and start<timezone.now():
-            raise forms.ValidationError('Start time must be in the future!')
+        if not start:
+            return start
+        if not self.instance.pk:
+            if start<timezone.now():
+                raise forms.ValidationError('Start time must be in the future!')
+        elif start !=self.instance.start:
+            if start<timezone.now():
+                raise forms.ValidationError('Start time must be in the future!')
         return start
 
     def clean(self):
         cleaned_data = super().clean()
-        start = self.cleaned_data.get('start')
-        finish = self.cleaned_data.get('finish')
+        now = timezone.now()
+        start = cleaned_data.get('start')
+        finish = cleaned_data.get('finish')
+        is_completed = cleaned_data.get('is_completed')
+        if is_completed and start and start>now:
+            raise forms.ValidationError('The training cannot be completed before it started! ')
         if start and finish and start.time() >= finish:
             raise forms.ValidationError('The finish time must be later than the start time!')
         return cleaned_data
@@ -94,3 +104,13 @@ class TrainingAttendanceForm(forms.ModelForm):
     class Meta:
         model = TrainingAttendance
         fields = ['attended']
+
+class TrainingDeleteForm(forms.ModelForm):
+    class Meta:
+        model = Training
+        exclude = ['is_completed', 'reminder_sent']
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        for field in self.fields.values():
+            field.disabled = True

@@ -200,7 +200,6 @@
     gap: 12px;
 }
 
-.delete-button,
 .delete-cancel-button {
     display: inline-flex;
     align-items: center;
@@ -219,6 +218,16 @@
 .delete-button {
     background: var(--color-danger);
     color: var(--color-white);
+    justify-content: center;
+    padding: 12px 22px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
 }
 
 .delete-button:hover {

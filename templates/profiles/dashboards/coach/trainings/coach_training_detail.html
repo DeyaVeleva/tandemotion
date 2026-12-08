@@ -10,6 +10,17 @@
 
     <div class="workspace-main dashboard-detail-page">
 
+        <!-- Django messages -->
+        {% if messages %}
+            <div class="messages-container" >
+                {% for message in messages %}
+                    <div style="color: red" class="alert alert-{{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
         <header class="page-header dashboard-detail-header">
             <div>
                 <p class="eyebrow">Coach Dashboard / Trainings</p>
@@ -24,7 +35,6 @@
             {% else %}
                 <span class="status status--pending">Upcoming / In progress</span>
             {% endif %}
-
         </header>
 
         <!-- Training overview -->
@@ -245,6 +255,18 @@
                 {% endif %}
             </div>
         </section>
+
+        <div class="form-actions">
+            <a href="{% url 'coach-trainings-update' training.pk %}"
+               class="form-button">
+                Edit Training
+            </a>
+
+            <a href="{% url 'coach-trainings-delete' training.pk %}"
+               class="delete-button">
+                Delete Training
+            </a>
+        </div>
 
         <a href="{% url 'coach-dashboard-trainings' %}" class="back-link">
             ← Back to My Trainings

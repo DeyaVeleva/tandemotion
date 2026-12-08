@@ -21,6 +21,7 @@ class Training(models.Model):
         AthleteProfile,
     )
     is_completed = models.BooleanField(default=False)
+    reminder_sent = models.BooleanField(default=False)
     def __str__(self):
         return f'{self.title}'
     class Meta:

@@ -1,3 +1,4 @@
+
 {% extends "shared/base.html" %}
 
 {% block title %}{{ page_title }} | Coach Dashboard{% endblock %}
@@ -16,7 +17,11 @@
                 <h1>{{ page_title }}</h1>
 
                 <p class="page-description">
-                    Enter the training details below.
+                    {% if is_delete %}
+                        Review the training details before deleting.
+                    {% else %}
+                        Enter the training details below.
+                    {% endif %}
                 </p>
             </div>
         </header>
@@ -27,7 +32,10 @@
                     <span class="section-label">TRAINING INFORMATION</span>
                     <h2>Training Details</h2>
                 </div>
-                <span class="dashboard-detail-icon">＋</span>
+
+                <span class="dashboard-detail-icon">
+                    {% if is_delete %}⌫{% else %}＋{% endif %}
+                </span>
             </div>
 
             <form
@@ -36,11 +44,29 @@
                 class="profile-form"
             >
                 {% csrf_token %}
-                {% include "shared/_form.html" %}
+
+                {% include "shared/_form.html" with hide_submit_button=True %}
+
+                <div class="form-actions">
+                    {% if is_delete %}
+                        <a href="{{ confirm_url }}" class="delete-button">
+                            Delete
+                        </a>
+
+                        <a href="{% url cancel_url_name object.pk %}"
+                           class="form-button form-button--secondary">
+                            Cancel
+                        </a>
+                    {% else %}
+                        <button type="submit" class="form-button">
+                            Submit
+                        </button>
+                    {% endif %}
+                </div>
             </form>
         </section>
 
-        <a href="{% url 'training-list' %}" class="back-link">
+        <a href="{% url 'coach-dashboard-trainings' %}" class="back-link">
             &larr; Back to Trainings
         </a>
 

@@ -1,5 +1,6 @@
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.core.exceptions import PermissionDenied
+from django.db import transaction
 from django.shortcuts import render, get_object_or_404
 from django.urls import reverse_lazy, reverse
 from django.views.generic import ListView, CreateView, DetailView, UpdateView, DeleteView
@@ -7,6 +8,7 @@ from django.db.models import Q
 from coaching.models import Competition
 from reviews.forms import AthleteReflectionForm, CoachFeedbackForm
 from reviews.models import AthleteReflection, CoachFeedback
+from reviews.tasks import send_feedback_notification
 from trainings.models import Training
 
 # Athlete Views:
@@ -71,6 +73,7 @@ class AthleteReflectionCreateView(LoginRequiredMixin,CreateView):
     def get_context_data(self, **kwargs):
         context =super().get_context_data(**kwargs)
         context['training'] = self.training
+        context['author'] = self.request.user.athlete_profile
         context['page_title'] = 'Add Reflection'
         return context
 
@@ -151,6 +154,7 @@ class AthleteCompetitionReflectionCreateView(LoginRequiredMixin, CreateView):
     def get_context_data(self, **kwargs):
         context =super().get_context_data(**kwargs)
         context['competition'] = self.competition
+        context['author']= self.request.user.athlete_profile
         context['page_title'] = 'Add Reflection'
         return context
 
@@ -319,7 +323,14 @@ class CoachFeedbackCreateView(LoginRequiredMixin, CreateView):
             form.instance.training = self.reflection.training
         return form
     def form_valid(self, form):
-        return super().form_valid(form)
+        response = super().form_valid(form)
+        transaction.on_commit(
+            lambda :send_feedback_notification.delay(
+                self.object.author.pk,
+                self.object.to_athlete.pk,
+            )
+        )
+        return response
 
 class CoachFeedbackUpdateView(LoginRequiredMixin, UserPassesTestMixin, UpdateView):
     model = CoachFeedback

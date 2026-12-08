@@ -10,7 +10,6 @@ class BaseProfile(models.Model):
     first_name = models.CharField(max_length=100)
     last_name = models.CharField(max_length=100)
     profile_pic = models.ImageField(upload_to='profile_pics/', blank=True)
-    email = models.EmailField(max_length = 100, unique = True)
     sport = models.CharField(max_length = 100)
     date_of_birth = models.DateField()
     #class Meta:
