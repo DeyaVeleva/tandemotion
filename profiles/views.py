@@ -1,5 +1,6 @@
 from http.client import responses
 
+from django import forms
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.contrib import messages
 from django.db.models import Exists, OuterRef, Q, When, F, Value, IntegerField, Case
@@ -12,7 +13,7 @@ from django.utils.http import urlencode
 from django.views import View
 from django.views.generic import DetailView, ListView, CreateView, UpdateView, DeleteView, TemplateView
 
-from coaching.forms import CompetitionForm, AssignmentForm
+from coaching.forms import CompetitionForm, AssignmentForm, CompetitionDeleteForm
 from coaching.models import Competition, Assignment, AssignmentCompletion
 from profiles.forms import AthleteProfileForm, CoachProfileForm, RegistrationForm, AddRoleForm
 from profiles.models import AthleteProfile, CoachProfile
@@ -32,43 +33,125 @@ def home_page_view(request):
 def custom_404(request, exception):
     return render(request, '404.html', status=404)
 
-class ConfirmDeleteView(LoginRequiredMixin, DeleteView):
+class ConfirmDeleteView(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
     template_name = 'shared/confirm_delete.html'
 
     model_map = {
         'training': (Training, 'coaches__user'),
+        'competition': (Competition, 'coaches__user'),
+        'coach': (CoachProfile, 'user'),
+        'athlete-profile': (AthleteProfile, 'user'),
     }
+
     allowed_cancel_urls = {
-        'coach-training-details': 'coach-training-details',
+        'coach-training-details': ('coach-training-details', True),
+        'coach-athletes-dashboard': ('coach-athletes-dashboard', False),
+        'coach-competition-details': ('coach-competition-details', True),
+        'coach-profile-dashboard': ('coach-profile-dashboard', False),
+        'athlete-profile-dashboard': ('athlete-profile-dashboard', False),
     }
+
     allowed_success_urls = {
         'coach-dashboard-trainings': 'coach-dashboard-trainings',
+        'coach-athletes-dashboard': 'coach-athletes-dashboard',
+        'coach-dashboard-competitions': 'coach-dashboard-competitions',
+        'coach-profile-dashboard': 'home',
+        'athlete-profile-dashboard': 'home',
     }
+
+    def test_func(self):
+        if self.request.GET.get('model') == 'athlete':
+            return (
+                self.request.user.groups.filter(name='Coach').exists()
+                and hasattr(self.request.user, 'coach_profile')
+            )
+
+        return self.request.user.is_authenticated
 
     def get_model(self):
         model_key = self.request.GET.get('model')
         entry = self.model_map.get(model_key)
+
         if not entry:
             raise Http404("Invalid or missing model parameter.")
+
         return entry
 
     def get_queryset(self):
+        if self.request.GET.get('model') == 'athlete':
+            return self.request.user.coach_profile.athletes.all()
+
         model_class, owner_field = self.get_model()
-        return model_class.objects.filter(**{owner_field: self.request.user}).distinct()
+
+        return model_class.objects.filter(
+            **{owner_field: self.request.user}
+        ).distinct()
+
+    def get_object(self, queryset=None):
+        if self.request.GET.get('model') == 'athlete':
+            queryset = self.get_queryset()
+            return get_object_or_404(
+                queryset,
+                pk=self.kwargs['pk']
+            )
+
+        return super().get_object(queryset)
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        cancel_url_name = self.request.GET.get('cancel_url_name')
-        if cancel_url_name not in self.allowed_cancel_urls:
-            raise Http404("Invalid or missing cancel_url_name.")
-        context['cancel_url_name'] = self.allowed_cancel_urls[cancel_url_name]
-        return context
 
+        model_key = self.request.GET.get('model')
+        cancel_url_name = self.request.GET.get('cancel_url_name')
+
+        if cancel_url_name not in self.allowed_cancel_urls:
+            raise Http404("Invalid cancel URL.")
+
+        url_name, needs_pk = self.allowed_cancel_urls[cancel_url_name]
+
+        context['cancel_url'] = (
+            reverse(url_name, kwargs={'pk': self.object.pk})
+            if needs_pk
+            else reverse(url_name)
+        )
+
+        if model_key == 'athlete':
+            context['page_title'] = 'Remove Athlete'
+            context['confirmation_message'] = 'Are you sure you want to remove'
+            context['warning_message'] = (
+                'This will disconnect the athlete from your coaching profile. '
+                'Their account will not be deleted.'
+            )
+            context['confirm_button_text'] = 'Yes, remove athlete'
+
+        elif model_key == 'competition':
+            context['page_title'] = 'Delete Competition'
+            context['confirmation_message'] = 'Are you sure you want to delete'
+            context['warning_message'] = (
+                'This competition will be permanently deleted.'
+            )
+            context['confirm_button_text'] = 'Yes, delete competition'
+
+        else:
+            context['page_title'] = 'Delete Training'
+            context['confirmation_message'] = 'Are you sure you want to delete'
+            context['warning_message'] = 'This action cannot be undone.'
+            context['confirm_button_text'] = 'Yes, delete training'
+        return context
     def get_success_url(self):
         success_url_name = self.request.GET.get('success_url_name')
-        return reverse(self.allowed_success_urls.get(success_url_name, 'home'))
+
+        return reverse(
+            self.allowed_success_urls.get(success_url_name, 'home')
+        )
 
     def post(self, request, *args, **kwargs):
+        if request.GET.get('model') == 'athlete':
+            athlete = self.get_object()
+
+            request.user.coach_profile.athletes.remove(athlete)
+
+            return redirect(self.get_success_url())
+
         return self.delete(request, *args, **kwargs)
 # Athlete Profile Views:
 class AthleteProfileDetailView(DetailView):
@@ -98,7 +181,7 @@ class AthleteProfileListView(ListView):
 class AthleteProfileCreateView(LoginRequiredMixin, UserPassesTestMixin, CreateView):
     model = AthleteProfile
     form_class = AthleteProfileForm
-    template_name = 'profiles/public/profile_form.html'
+    template_name = 'profiles/dashboards/athlete/athlete_form.html'
     success_url = reverse_lazy('athletes-list')
 
     def test_func(self):
@@ -121,7 +204,8 @@ class AthleteProfileCreateView(LoginRequiredMixin, UserPassesTestMixin, CreateVi
 class AthleteProfileUpdateView(LoginRequiredMixin, UpdateView):
     model = AthleteProfile
     form_class = AthleteProfileForm
-    template_name = 'profiles/public/profile_form.html'
+    context_object_name = 'athlete'
+    template_name = 'profiles/dashboards/athlete/athlete_form.html'
 
     def get_queryset(self):
         return super().get_queryset().filter(user=self.request.user)
@@ -173,7 +257,7 @@ class CoachProfileDetailView(DetailView):
 class CoachProfileCreateView( LoginRequiredMixin, UserPassesTestMixin, CreateView):
     model = CoachProfile
     form_class = CoachProfileForm
-    template_name = 'profiles/public/profile_form.html'
+    template_name = 'profiles/dashboards/coach/coach_form.html'
     success_url = reverse_lazy('coaches-list')
     def test_func(self):
         return (
@@ -193,8 +277,9 @@ class CoachProfileCreateView( LoginRequiredMixin, UserPassesTestMixin, CreateVie
 
 class CoachProfileUpdateView(LoginRequiredMixin, UpdateView):
     model = CoachProfile
+    context_object_name = 'coach'
     form_class = CoachProfileForm
-    template_name = 'profiles/public/profile_form.html'
+    template_name = 'profiles/dashboards/coach/coach_form.html'
     def get_queryset(self):
         return super().get_queryset().filter(user=self.request.user)
     def get_success_url(self):
@@ -241,40 +326,37 @@ def complete_profile_view(request):
     submit_label = 'Complete Profile'
     has_coach_profile = hasattr(request.user, 'coach_profile')
     has_athlete_profile = hasattr(request.user, 'athlete_profile')
-    has_coach_role = request.user.groups.filter(name='Coach').exists()
-    has_athlete_role = request.user.groups.filter(name='Athlete').exists()
-    if ((not has_athlete_role and not has_coach_role)
-        or (has_athlete_profile and not has_coach_role)
-        or (not has_athlete_role and has_coach_profile)):
-        form_class = AddRoleForm
-        submit_label = 'Choose Role'
 
-    elif not has_coach_profile and has_coach_role:
+    if not has_athlete_profile and not has_coach_profile:
+        form_class = AddRoleForm
+        submit_label = 'Add Role'
+        redirect_url_name = None
+    elif not has_coach_profile:
         form_class = CoachProfileForm
-        redirect_url_name = 'coach-details'
-    elif not has_athlete_profile and has_athlete_role:
+        submit_label = 'Add Coach'
+        redirect_url_name = 'coach-profile-dashboard'
+    elif not has_athlete_profile:
         form_class = AthleteProfileForm
-        redirect_url_name ='athlete-details'
+        submit_label = 'Add Athlete'
+        redirect_url_name = 'athlete-profile-dashboard'
     else:
         return redirect('home')
 
-    print('Athlete role:', has_athlete_role)
-    print('Coach role:', has_coach_role)
-    print('Athlete profile:', has_athlete_profile)
-    print('Coach profile:', has_coach_profile)
     if request.method == 'POST':
         form = form_class(request.POST, request.FILES)
         if form.is_valid():
             if form_class == AddRoleForm:
                 role = form.cleaned_data['role']
-                if not request.user.groups.filter(name=role).exists():
-                    group, created = Group.objects.get_or_create(name=role)
-                    request.user.groups.add(group)
+                group, created = Group.objects.get_or_create(name=role)
+                request.user.groups.add(group)
                 return redirect('complete-profile')
             profile = form.save(commit=False)
             profile.user = request.user
-            profile.email = request.user.email
             profile.save()
+            group_name = (
+                'Coach' if form_class == CoachProfileForm else 'Athlete'
+            )
+            group, created = Group.objects.get_or_create(name=group_name)
             return redirect(redirect_url_name, pk=profile.pk)
     else:
         form = form_class()
@@ -292,15 +374,13 @@ def add_role_view(request):
 
         if form.is_valid():
             role = form.cleaned_data['role']
-            if request.user.groups.filter(name=role.capitalize()).exists():
-                form.add_error('role', 'Role already exists')
-            else:
-                group, created = Group.objects.get_or_create(name=role.capitalize())
-                request.user.groups.add(group)
-                return redirect('complete-profile')
+
+            group, created = Group.objects.get_or_create(name=role)
+            request.user.groups.add(group)
+            return redirect('complete-profile')
 
     else:
-        form = AddRoleForm()
+        form = AddRoleForm(user = request.user)
 
     return render(
         request,
@@ -558,9 +638,9 @@ class CoachCompetitionsView(LoginRequiredMixin, TemplateView):
         return context
 
 class CoachCompetitionDetailView(LoginRequiredMixin, UserPassesTestMixin, DetailView):
+    template_name = 'profiles/dashboards/coach/competitions/coach_competition_detail.html'
     model = Competition
     context_object_name = 'competition'
-    template_name = 'profiles/dashboards/coach/competitions/coach_competition_detail.html'
     def get_queryset(self):
         return Competition.objects.filter(coaches=self.request.user.coach_profile)
     def test_func(self):
@@ -570,6 +650,7 @@ class CoachCompetitionDetailView(LoginRequiredMixin, UserPassesTestMixin, Detail
         )
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
+        context['athletes'] = self.object.athletes.all()
         context['reflections'] = AthleteReflection.objects.filter(competition=self.object, author__in=self.object.athletes.all()).select_related('author').order_by('-created_at')
         return context
 
@@ -588,6 +669,48 @@ class CoachCompetitionsCreateView(LoginRequiredMixin, UserPassesTestMixin, Creat
         self.object.coaches.add(self.request.user.coach_profile)
         return response
 
+class CoachCompetitionUpdateView(LoginRequiredMixin, UserPassesTestMixin, UpdateView):
+    form_class = CompetitionForm
+    context_object_name = 'competition'
+    template_name = 'profiles/dashboards/coach/competitions/coach_competition_form.html'
+
+    def get_success_url(self):
+        if self.object.coaches.filter(pk=self.request.user.coach_profile.pk).exists():
+            return reverse('coach-competition-details', kwargs={'pk':self.object.pk})
+        return reverse('coach-dashboard-competitions')
+    def test_func(self):
+        return (
+                self.request.user.groups.filter(name='Coach').exists()
+                and hasattr(self.request.user, 'coach_profile')
+        )
+    def get_queryset(self):
+        return Competition.objects.filter(coaches=self.request.user.coach_profile)
+
+class CoachCompetitionDeleteView(LoginRequiredMixin, UserPassesTestMixin, DetailView):
+    model = Competition
+    context_object_name = 'competition'
+    template_name = 'profiles/dashboards/coach/competitions/coach_competition_form.html'
+    def get_queryset(self):
+        return Competition.objects.filter(coaches=self.request.user.coach_profile)
+    def test_func(self):
+        return (
+                self.request.user.groups.filter(name='Coach').exists()
+                and hasattr(self.request.user, 'coach_profile')
+        )
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['form']= CompetitionDeleteForm(instance=self.object)
+        context['is_delete']=True
+        context['cancel_url_name']='coach-competition-details'
+        context['object'] = self.object
+        base_url = reverse('confirm-delete', kwargs={'pk':self.object.pk})
+        params = urlencode({
+            'model':'competition',
+            'cancel_url_name':'coach-competition-details',
+            'success_url_name':'coach-dashboard-competitions',
+        })
+        context['confirm_url'] = base_url + '?' + params
+        return context
 
 class CoachAthletesView(LoginRequiredMixin,UserPassesTestMixin, TemplateView):
     template_name = 'profiles/dashboards/coach/athletes/coach_athletes.html'
@@ -627,7 +750,7 @@ class CoachAddAthletesView(LoginRequiredMixin, UserPassesTestMixin, TemplateView
 class CoachRemoveAthletesView(LoginRequiredMixin, UserPassesTestMixin, View):
 
     def test_func(self):
-        return (self.request.user.groups.filter(name='Coach').exists()
+            return (self.request.user.groups.filter(name='Coach').exists()
                 and hasattr(self.request.user, 'coach_profile'))
     def post(self, request, *args, **kwargs):
         coach = request.user.coach_profile

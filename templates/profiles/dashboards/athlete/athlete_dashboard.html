@@ -4,35 +4,30 @@
 
 {% block content %}
 <section class="workspace-layout">
+
     {% include "profiles/partials/_athlete_sidebar.html" %}
+
     <!-- MAIN CONTENT -->
     <div class="workspace-main">
 
         <header class="workspace-header">
-
             <p class="eyebrow">Athlete Dashboard</p>
-
             <h1>My Profile</h1>
-
         </header>
 
         <!-- ATHLETE PROFILE -->
         <section class="content-card--workspace">
 
             {% if athlete.profile_pic %}
-
                 <img
                     src="{{ athlete.profile_pic.url }}"
                     alt="Athlete profile picture"
                     class="summary-avatar"
                 >
-
             {% else %}
-
                 <div class="summary-avatar-placeholder">
                     {{ athlete.first_name|first|upper }}
                 </div>
-
             {% endif %}
 
             <div class="summary-content">
@@ -48,10 +43,23 @@
                     {% endif %}
                 </p>
 
-                <a href="{% url 'athlete-edit' athlete.pk %}"
-                   class="action-link-primary">
-                    Edit Profile
-                </a>
+                <div class="profile-actions">
+
+                    <a
+                        href="{% url 'athlete-edit' athlete.pk %}"
+                        class="action-link-primary"
+                    >
+                        Edit Profile
+                    </a>
+
+                    <a
+                        href="{% url 'confirm-delete' athlete.pk %}?model=athlete-profile&cancel_url_name=athlete-profile-dashboard&success_url_name=home"
+                        class="delete-button"
+                    >
+                        Delete Profile
+                    </a>
+
+                </div>
 
             </div>
 
@@ -71,14 +79,12 @@
 
                 <div class="info-item--boxed">
                     <span>Sport</span>
-                    <p>{{ athlete.sport }}</p>
+                    <p>{{ athlete.sport|default:"Not specified" }}</p>
                 </div>
 
                 <div class="info-item--boxed">
                     <span>Date of Birth</span>
-                    <p>
-                        {{ athlete.date_of_birth|date:"F j, Y" }}
-                    </p>
+                    <p>{{ athlete.date_of_birth|date:"F j, Y"|default:"Not specified" }}</p>
                 </div>
 
                 <div class="info-item--boxed">

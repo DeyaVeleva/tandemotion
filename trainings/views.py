@@ -29,7 +29,7 @@ class TrainingDetailView(DetailView):
 class TrainingUpdateView(UpdateView):
     model = Training
     form_class = TrainingForm
-    template_name = 'trainings/public/../templates/profiles/dashboards/coach/trainings/coach_training_form.html'
+    template_name = 'profiles/dashboards/coach/trainings/coach_training_form.html'
     def get_success_url(self):
         return reverse_lazy('training-detail', kwargs={'pk': self.object.pk})
 

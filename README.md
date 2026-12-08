@@ -300,6 +300,7 @@ Celery workers and periodic task scheduling are potential additions to the curre
 
 Potential improvements for TandeMotion include:
 
+- Adding User Account Management and Settings.
 - Deploying a dedicated Celery worker and scheduler for automatic background task execution.
 - Expanding notification functionality.
 - Improving athlete progress tracking and statistics.

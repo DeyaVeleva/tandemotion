@@ -8,7 +8,8 @@ from profiles.views import home_page_view, AthleteProfileDetailView, CoachProfil
     CoachCompetitionsView, CoachCompetitionDetailView, AthleteCoachesView, CoachAthletesView, CoachAddAthletesView, \
     CoachRemoveAthletesView, CoachAssignmentsView, CoachCompetitionsCreateView, CoachTrainingsCreateView, \
     CoachAssignmentsCreateView, CoachAssignmentsDetailView, AthleteAssignmentsView, AthleteAssignmentsDetailView, \
-    CoachTrainingsUpdateView, CoachTrainingsDeleteView, ConfirmDeleteView
+    CoachTrainingsUpdateView, CoachTrainingsDeleteView, ConfirmDeleteView, CoachCompetitionUpdateView, \
+    CoachCompetitionDeleteView
 from django.contrib.auth import views as auth_views
 
 from reviews.views import MyReflectionsListView, CoachReflectionsListView, \
@@ -49,6 +50,8 @@ urlpatterns = [
             path('athlete/<int:pk>/', AthleteCompetitionDetailView.as_view(), name='athlete-competition-details'),
             path('coach/', CoachCompetitionsView.as_view(), name='coach-dashboard-competitions'),
             path('coach/<int:pk>/', CoachCompetitionDetailView.as_view(), name='coach-competition-details'),
+            path('coach/edit/<int:pk>/', CoachCompetitionUpdateView.as_view(), name='coach-competition-update'),
+            path('coach/delete/<int:pk>', CoachCompetitionDeleteView.as_view(), name='coach-competition-delete'),
             path('coach/create/', CoachCompetitionsCreateView.as_view(), name='coach-competition-create'),
 
         ])),

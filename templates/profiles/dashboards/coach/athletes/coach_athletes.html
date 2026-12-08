@@ -19,7 +19,7 @@
             </p>
 
             <a href="{% url 'coach-athletes-add-dashboard' %}"
-               class="button button-primary">
+               class="button button-secondary">
                 Add Athletes
             </a>
         </header>
@@ -68,9 +68,10 @@
                             <input type="hidden" name="athlete_id" value="{{ athlete.pk }}">
                             <input type="hidden" name="action" value="remove">
 
-                            <button type="submit" class="button button-secondary" style="width: 160px;">
+                            <a href="{% url 'confirm-delete' athlete.pk %}?model=athlete&cancel_url_name=coach-athletes-dashboard&success_url_name=coach-athletes-dashboard"
+                               class="button button-secondary">
                                 Remove Athlete
-                            </button>
+                            </a>
                         </form>
 
                     </article>

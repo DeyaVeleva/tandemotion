@@ -167,6 +167,18 @@
             {% endif %}
         </section>
 
+        <div class="form-actions">
+            <a href="{% url 'coach-competition-update' competition.pk %}"
+               class="form-button">
+                Edit Training
+            </a>
+
+            <a href="{% url 'coach-competition-delete' competition.pk %}"
+               class="delete-button">
+                Delete Training
+            </a>
+        </div>
+
         <a href="{% url 'coach-dashboard-competitions' %}" class="back-link">
             ← Back to My Competitions
         </a>

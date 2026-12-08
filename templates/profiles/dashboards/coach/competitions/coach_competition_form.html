@@ -29,7 +29,23 @@
             </div>
 
             <form method="post" enctype="multipart/form-data" class="profile-form">
-                {% include "shared/_form.html" %}
+                {% include "shared/_form.html" with hide_submit_button=True %}
+                <div class="form-actions">
+                    {% if is_delete %}
+                        <a href="{{ confirm_url }}" class="delete-button">
+                            Delete
+                        </a>
+
+                        <a href="{% url cancel_url_name object.pk %}"
+                           class="form-button form-button--secondary">
+                            Cancel
+                        </a>
+                    {% else %}
+                        <button type="submit" class="form-button">
+                            Submit
+                        </button>
+                    {% endif %}
+                </div>
             </form>
         </section>
 

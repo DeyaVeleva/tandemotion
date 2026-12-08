@@ -1,5 +1,6 @@
 {% extends "shared/base.html" %}
 {% load static %}
+{% load profile_tags %}
 
 {% block title %}My Profile | TandeMotion{% endblock %}
 
@@ -12,30 +13,23 @@
     <div class="workspace-main">
 
         <header class="workspace-header">
-
             <p class="eyebrow">Coach Dashboard</p>
-
             <h1>My Profile</h1>
-
         </header>
 
         <!-- COACH PROFILE -->
         <section class="content-card--workspace">
 
             {% if coach.profile_pic %}
-
                 <img
                     src="{{ coach.profile_pic.url }}"
                     alt="Coach profile picture"
                     class="summary-avatar"
                 >
-
             {% else %}
-
                 <div class="summary-avatar-placeholder">
-                    {{ coach.first_name|first|upper }}
+                    {{ coach|initials }}
                 </div>
-
             {% endif %}
 
             <div class="summary-content">
@@ -45,16 +39,29 @@
                 </h2>
 
                 <p>
-                    Coach
+                    {% profile_role coach %}
                     {% if coach.sport %}
                         · {{ coach.sport }}
                     {% endif %}
                 </p>
 
-                <a href="{% url 'coach-edit' coach.pk %}"
-                   class="action-link-primary">
-                    Edit Profile
-                </a>
+                <div class="profile-actions">
+
+                    <a
+                        href="{% url 'coach-edit' coach.pk %}"
+                        class="action-link-primary"
+                    >
+                        Edit Profile
+                    </a>
+
+                    <a
+                        href="{% url 'confirm-delete' coach.pk %}?model=coach&cancel_url_name=coach-profile-dashboard&success_url_name=coach-profile-dashboard"
+                        class="delete-button"
+                    >
+                        Delete Profile
+                    </a>
+
+                </div>
 
             </div>
 

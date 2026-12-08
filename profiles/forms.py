@@ -33,13 +33,24 @@ class RegistrationForm(UserCreationForm):
         return email
 
 class AddRoleForm(forms.Form):
-    role = forms.ChoiceField(
-        choices=[
-            ('Athlete', 'Athlete'),
-            ('Coach', 'Coach'),
-        ],
-        label = 'Choose a role',
-    )
+    ROLE_CHOICES =  [
+        ('Athlete', 'Athlete'),
+        ('Coach', 'Coach'),
+    ]
+    role = forms.ChoiceField(choices=ROLE_CHOICES,
+                             label = 'Choose a role',)
+
+    def __init__(self, *args, user=None,  **kwargs):
+        super().__init__(*args, **kwargs)
+        if user:
+            existing_roles = user.groups.values_list('name', flat=True)
+            available_roles = [
+                (value,label)
+                for value, label in self.ROLE_CHOICES
+                if value not in existing_roles
+            ]
+            self.fields['role'].choices = available_roles
+
 class AthleteProfileForm(forms.ModelForm):
     class Meta:
         model = AthleteProfile
@@ -117,6 +128,7 @@ class CoachProfileForm(forms.ModelForm):
         widgets = {
             'first_name': forms.TextInput(attrs={'placeholder': "Coach's first name"}),
             'last_name': forms.TextInput(attrs={'placeholder': "Coach's last name"}),
+            'profile_pic': forms.FileInput(attrs={'placeholder': "Upload a profile picture"}),
             'date_of_birth': forms.DateInput(attrs={'type': 'date'}),
             'sport': forms.TextInput(attrs={'placeholder': "Primary sport"}),
             'specialty': forms.Select(attrs={'placeholder': "Specialty"}),

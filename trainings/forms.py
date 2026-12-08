@@ -50,7 +50,10 @@ class TrainingForm(forms.ModelForm):
             },
             'athletes': {
                 'required': 'Please, select athletes.',
-            }
+            },
+            'location': {
+                'required': 'Please enter a location.',
+            },
         }
 
     def clean_start(self):

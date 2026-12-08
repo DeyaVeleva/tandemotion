@@ -155,10 +155,10 @@
                             </span>
 
                             <a
-                                href="{% url 'add-role' %}"
+                                href="{% url 'complete-profile' %}"
                                 class="dropdown-item"
                             >
-                                Add Coach role
+                                Create Coach Profile
                             </a>
 
                         {% elif user.coach_profile %}
@@ -168,19 +168,19 @@
                             </span>
 
                             <a
-                                href="{% url 'add-role' %}"
+                                href="{% url 'complete-profile' %}"
                                 class="dropdown-item"
                             >
-                                Add Athlete role
+                                Create Athlete Profile
                             </a>
 
                         {% else %}
 
                             <a
-                                href="{% url 'add-role' %}"
+                                href="{% url 'complete-profile' %}"
                                 class="dropdown-item"
                             >
-                                Add a role
+                                Choose a role
                             </a>
 
                         {% endif %}
