@@ -69,7 +69,14 @@
 
                 <div class="info-item--boxed">
                     <span>Email</span>
-                    <p>{{ coach.email }}</p>
+                    <p>{{ coach.user.email }}</p>
+                </div>
+
+                <div class="info-item--boxed">
+                    <span>Date of Birth</span>
+                    <p>
+                        {{ coach.date_of_birth|default:"Not specified" }}
+                    </p>
                 </div>
 
                 <div class="info-item--boxed">
@@ -78,16 +85,9 @@
                 </div>
 
                 <div class="info-item--boxed">
-                    <span>Professional Title</span>
+                    <span>Specialty</span>
                     <p>
-                        {{ coach.professional_title|default:"Not specified" }}
-                    </p>
-                </div>
-
-                <div class="info-item--boxed">
-                    <span>Experience</span>
-                    <p>
-                        {{ coach.years_of_experience|default:"Not specified" }}
+                        {{ coach.get_specialty_display|default:"Not specified" }}
                     </p>
                 </div>
 
